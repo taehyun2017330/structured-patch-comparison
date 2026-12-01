@@ -1,0 +1,221 @@
+{
+  "contrasts": [
+    {
+      "behavioral_difference_type": "transformation",
+      "candidate_alternatives": [
+        {
+          "behavior": "Builds a symbolic Piecewise with sin(x)/x when x != 0 and 1 otherwise; adds relational printing so the generated guard uses a C operator.",
+          "candidate_id": "C01"
+        },
+        {
+          "behavior": "Registers a conditional-expression template as a C function name. The existing function printer inserts this string literally and appends the argument list, without substituting its %(x)s placeholders.",
+          "candidate_id": "C02"
+        }
+      ],
+      "contrast_id": "sinc_executable_conditional",
+      "evidence_source_and_span": [
+        {
+          "end_line": 10,
+          "quote": "I don't think `math.h` has `sinc`, but it could print\n\n```\nIn [38]: ccode(Piecewise((sin(theta)/theta, Ne(theta, 0)), (1, True)))",
+          "source_id": "issue",
+          "start_line": 7
+        },
+        {
+          "end_line": 5,
+          "quote": "The CCodePrinter converts single sympy expressions into single C expressions,\nusing the functions defined in math.h where possible.",
+          "source_id": "context00",
+          "start_line": 4
+        },
+        {
+          "end_line": 246,
+          "quote": "    def _print_Relational(self, expr):\n        lhs_code = self._print(expr.lhs)\n        rhs_code = self._print(expr.rhs)\n        op = expr.rel_op\n        return (\"{0} {1} {2}\").format(lhs_code, op, rhs_code)\n\n    def _print_sinc(self, expr):\n        from sympy.functions.elementary.trigonometric import sin\n        from sympy.core.relational import Ne\n        from sympy.functions import Piecewise\n        _piecewise = Piecewise(\n            (sin(expr.args[0]) / expr.args[0], Ne(expr.args[0], 0)), (1, True))\n        return self._print(_piecewise)",
+          "source_id": "C01:sympy/printing/ccode.py:0",
+          "start_line": 234
+        },
+        {
+          "end_line": 46,
+          "quote": "    \"sinc\": [(lambda x: True, \"((%(x)s != 0) ? (sin(%(x)s)/%(x)s) : (1))\")],",
+          "source_id": "C02:sympy/printing/ccode.py:0",
+          "start_line": 46
+        },
+        {
+          "end_line": 320,
+          "quote": "    def _print_Function(self, expr):\n        if expr.func.__name__ in self.known_functions:\n            cond_func = self.known_functions[expr.func.__name__]\n            func = None\n            if isinstance(cond_func, str):\n                func = cond_func\n            else:\n                for cond, func in cond_func:\n                    if cond(*expr.args):\n                        break\n            if func is not None:\n                return \"%s(%s)\" % (func, self.stringify(expr.args, \", \"))",
+          "source_id": "context01",
+          "start_line": 309
+        },
+        {
+          "end_line": 214,
+          "quote": "            ecpairs = [\"((%s) ? (\\n%s\\n)\\n\" % (self._print(c), self._print(e))\n                    for e, c in expr.args[:-1]]\n            last_line = \": (\\n%s\\n)\" % self._print(expr.args[-1].expr)\n            return \": \".join(ecpairs) + last_line + \" \".join([\")\"*len(ecpairs)])",
+          "source_id": "context00",
+          "start_line": 211
+        },
+        {
+          "end_line": 53,
+          "quote": "Observe numeric behavior instead of comparing code formatting or requiring one\n equivalent implementation structure. Test both branches of a C conditional by\nputting different numeric argument rows into the same helper call.",
+          "source_id": "shared-c-execution-helper-v1",
+          "start_line": 51
+        }
+      ],
+      "exclusion_or_priority_reason": "Highest priority: directly exercises the reported operation, covers both new C01 methods through their explicit Piecewise connection, and exposes C02's template/function-name mismatch within the single-test limit.",
+      "issue_or_regression_requirement": "ccode(sinc(x)) should produce executable C implementing sin(x)/x for nonzero x and 1 at zero, rather than an unsupported sinc call or malformed C.",
+      "mapped_hunks_and_symbols": [
+        "C01:sympy/printing/ccode.py:0 \u2014 CCodePrinter._print_sinc, new lines 240\u2013246",
+        "C01:sympy/printing/ccode.py:0 \u2014 CCodePrinter._print_Relational, new lines 234\u2013238",
+        "C02:sympy/printing/ccode.py:0 \u2014 known_functions['sinc'], new line 46",
+        "context01 \u2014 CodePrinter._print_Function",
+        "context00 \u2014 CCodePrinter._print_Piecewise"
+      ],
+      "predicted_effect_per_candidate": [
+        {
+          "candidate_id": "C01",
+          "effect": "Expected to generate a valid conditional and return 1 at zero, approximately 0.8414709848078965 at both 1 and -1, and approximately 0.45464871341284085 at 2."
+        },
+        {
+          "candidate_id": "C02",
+          "effect": "Expected to return ((%(x)s != 0) ? (sin(%(x)s)/%(x)s) : (1))(x). The placeholders remain literal and the conditional is followed by a call suffix, so native C compilation should fail."
+        }
+      ],
+      "proposed_observation": "Use one boolean property requiring successful native compilation/execution and all four values to match the issue-derived formula within relative and absolute tolerance 1e-12. This checks both branches without requiring particular formatting. Trace the public ccode entry; do not require both candidates to execute the same internal printer method.",
+      "relevance_status": "supported",
+      "required_state_or_call_sequence": [
+        "Create an unconstrained symbolic x and call ccode(sinc(x)) with default settings, preserving the symbolic expression until printing.",
+        "Evaluate the returned expression unchanged in one batched evaluate_c call with double-valued x equal to 0, 1, -1, and 2.",
+        "Observe successful compilation and execution together with agreement with the issue's piecewise formula."
+      ],
+      "unresolved_assumptions": [
+        "Predictions are static; no candidate or native C execution was performed.",
+        "The general printer dispatch implementation is not supplied, so selection of the newly named specialized methods is inferred rather than directly verified."
+      ]
+    },
+    {
+      "behavioral_difference_type": "interaction",
+      "candidate_alternatives": [
+        {
+          "behavior": "The specialized sinc printer unconditionally expands to Piecewise and contains no check for a user-provided sinc mapping.",
+          "candidate_id": "C01"
+        },
+        {
+          "behavior": "The sinc implementation resides in known_functions, whose entries are overwritten by user_functions during printer initialization.",
+          "candidate_id": "C02"
+        }
+      ],
+      "contrast_id": "custom_sinc_mapping_precedence",
+      "evidence_source_and_span": [
+        {
+          "end_line": 303,
+          "quote": "    user_functions : dict, optional\n        A dictionary where the keys are string representations of either\n        ``FunctionClass`` or ``UndefinedFunction`` instances and the values\n        are their desired C string representations. Alternatively, the\n        dictionary value can be a list of tuples i.e. [(argument_test,\n        cfunction_string)].  See below for examples.",
+          "source_id": "context00",
+          "start_line": 298
+        },
+        {
+          "end_line": 107,
+          "quote": "    def __init__(self, settings={}):\n        CodePrinter.__init__(self, settings)\n        self.known_functions = dict(known_functions)\n        userfuncs = settings.get('user_functions', {})\n        self.known_functions.update(userfuncs)",
+          "source_id": "context00",
+          "start_line": 103
+        },
+        {
+          "end_line": 246,
+          "quote": "        _piecewise = Piecewise(\n            (sin(expr.args[0]) / expr.args[0], Ne(expr.args[0], 0)), (1, True))\n        return self._print(_piecewise)",
+          "source_id": "C01:sympy/printing/ccode.py:0",
+          "start_line": 244
+        },
+        {
+          "end_line": 314,
+          "quote": "    def _print_Function(self, expr):\n        if expr.func.__name__ in self.known_functions:\n            cond_func = self.known_functions[expr.func.__name__]\n            func = None\n            if isinstance(cond_func, str):\n                func = cond_func",
+          "source_id": "context01",
+          "start_line": 309
+        }
+      ],
+      "exclusion_or_priority_reason": "Potential documented-setting interaction, but less direct than the reported default operation and insufficiently established to classify as a confirmed regression.",
+      "issue_or_regression_requirement": "The documented user_functions setting supplies desired C representations for function classes. Whether that promise also overrides newly introduced specialized sinc printing requires checking dispatch precedence.",
+      "mapped_hunks_and_symbols": [
+        "C01:sympy/printing/ccode.py:0 \u2014 CCodePrinter._print_sinc",
+        "C02:sympy/printing/ccode.py:0 \u2014 known_functions['sinc']",
+        "context00 \u2014 CCodePrinter.__init__",
+        "context01 \u2014 CodePrinter._print_Function"
+      ],
+      "predicted_effect_per_candidate": [
+        {
+          "candidate_id": "C01",
+          "effect": "If specialized printer dispatch takes precedence, the mapping is bypassed and a Piecewise expansion is emitted."
+        },
+        {
+          "candidate_id": "C02",
+          "effect": "Expected to replace the malformed default entry and emit custom_sinc(x) through _print_Function."
+        }
+      ],
+      "proposed_observation": "Inspect whether the public call honors the requested custom_sinc representation. Treat this as a separate interaction investigation, not an additional property in the prioritized single-test scenario.",
+      "relevance_status": "unresolved",
+      "required_state_or_call_sequence": [
+        "Call ccode(sinc(x), user_functions={'sinc': 'custom_sinc'}) with symbolic x.",
+        "Determine whether the requested function mapping is used rather than the default expansion."
+      ],
+      "unresolved_assumptions": [
+        "The supplied sources omit the general dispatch implementation and any explicit policy for user_functions versus specialized printer methods.",
+        "No supplied test specifically establishes override precedence for sinc."
+      ]
+    },
+    {
+      "behavioral_difference_type": "other",
+      "candidate_alternatives": [
+        {
+          "behavior": "Adds no reproduction script.",
+          "candidate_id": "C01"
+        },
+        {
+          "behavior": "Adds a top-level script that constructs symbols, calls ccode on sinc and its explicit Piecewise representation, and prints labels and results.",
+          "candidate_id": "C02"
+        }
+      ],
+      "contrast_id": "reproduction_script_side_effects",
+      "evidence_source_and_span": [
+        {
+          "end_line": 4,
+          "quote": "ccode(sinc(x)) doesn't work\n```\nIn [30]: ccode(sinc(x))\nOut[30]: '// Not supported in C:\\n// sinc\\nsinc(x)'",
+          "source_id": "issue",
+          "start_line": 1
+        },
+        {
+          "end_line": 14,
+          "quote": "sinc_code = ccode(sinc(x))\nprint(\"ccode(sinc(x)) output:\")\nprint(sinc_code)\n\n# Generate C code for the Piecewise representation of sinc\npiecewise_sinc_code = ccode(Piecewise((sin(theta)/theta, Ne(theta, 0)), (1, True)))\nprint(\"\\\\nccode(Piecewise((sin(theta)/theta, Ne(theta, 0)), (1, True))) output:\")\nprint(piecewise_sinc_code)",
+          "source_id": "C02:reproduce_issue.py:0",
+          "start_line": 7
+        }
+      ],
+      "exclusion_or_priority_reason": "Excluded only as an independent acceptance criterion because no issue requirement supports it, not because its automated alignment is unresolved. Its calls exercise the operation already covered by the primary contrast.",
+      "issue_or_regression_requirement": "The issue requires working C output from ccode; it specifies no reproduction-script presence or stdout contract.",
+      "mapped_hunks_and_symbols": [
+        "C02:reproduce_issue.py:0 \u2014 new module, lines 1\u201314; automated alignment reports no_original_file_anchor"
+      ],
+      "predicted_effect_per_candidate": [
+        {
+          "candidate_id": "C01",
+          "effect": "No corresponding script addition supplies these calls or stdout effects."
+        },
+        {
+          "candidate_id": "C02",
+          "effect": "Executing the script prints the generated strings; it neither compiles them nor asserts their correctness."
+        }
+      ],
+      "proposed_observation": "No independent correctness property is proposed for script presence or output labels. Test the public ccode operation directly instead.",
+      "relevance_status": "excluded",
+      "required_state_or_call_sequence": [
+        "Explicitly execute or import the added reproduction module to reach its top-level operations."
+      ],
+      "unresolved_assumptions": [
+        "No supplied evidence establishes that normal library usage imports or executes this module."
+      ]
+    }
+  ],
+  "limitations": [
+    "Only supplied sources and candidate code were analyzed; no tools, files, external sources, or execution results were used.",
+    "The issue's displayed Ne(theta, 0) output is not a C-syntax correctness oracle; the expectation comes from its proposed piecewise semantics and the documented C-expression purpose.",
+    "Generic relational-printing effects beyond the sinc guard were not established as separate regressions from the supplied evidence.",
+    "Candidate agreement, absence of unsupported-function warnings, and successful compilation alone do not establish the required numerical behavior."
+  ],
+  "unmapped_hunks": [
+    "C01:sympy/printing/ccode.py:0 retains automated alignment reason hunk_changes_multiple_or_ambiguous_base_units. Its complete additions are manually accounted for as _print_Relational and _print_sinc in the primary contrast.",
+    "C02:reproduce_issue.py:0 retains automated alignment reason no_original_file_anchor. All added module behavior is accounted for in reproduction_script_side_effects."
+  ]
+}

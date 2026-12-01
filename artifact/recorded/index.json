@@ -1,0 +1,105 @@
+{
+  "artifact_id": "experiment009-compact-public-v1",
+  "candidate_order": [
+    "C01",
+    "C02"
+  ],
+  "historical008_usage": {
+    "included_in009_totals": false,
+    "known_generation_tokens": 253147,
+    "unreported_timeout_usage": null,
+    "usage_complete": false
+  },
+  "issue_id": "sympy__sympy-11400-curated",
+  "limitations": [
+    "One deliberately curated reference-derived SymPy development pair; no held-out or superiority claim.",
+    "P has two attempts: its original invalid attempt stays in the denominator; replay alias P names the completed continuation explicitly.",
+    "Original generation had one bounded refinement opportunity; successful arms retained the reviewed test rather than rewriting its body.",
+    "Online reviews were candidate-blind; separate static audit used anonymized packets and was a session-agent proxy, not a human audit.",
+    "Public function reach is recorded separately from changed-operation reach; empty operation coverage makes no causal claim.",
+    "This projection omits OS paths, full native diagnostics, source-tree inventories, request metadata and prompts, evaluator implementation, tool binaries and historical archives.",
+    "Token figures are recorded experiment CLI usage; subscription dollar cost and backend revision are unavailable."
+  ],
+  "order_seed": "review-repair-curated-2026-10-29-r1",
+  "purpose": "Small public record projection for offline inspection, selection recomputation and exact recorded-test replay. It is not the complete original raw evidence bundle.",
+  "recorded_totals": {
+    "attempts_by_condition": {
+      "B0": 1,
+      "B1": 1,
+      "B2": 1,
+      "P": 2
+    },
+    "controlled_launches": 108,
+    "generated_test_versions": 3,
+    "generation_model_calls": 12,
+    "generation_reported_tokens": 488708,
+    "run_count": 5,
+    "test_supported_selections_by_condition": {
+      "B0": 0,
+      "B1": 1,
+      "B2": 1,
+      "P": 1
+    },
+    "worker_executions": 25
+  },
+  "replay_runs": {
+    "B1": "runs/sympy__sympy-11400-curated.B1.r1",
+    "B2": "runs/sympy__sympy-11400-curated.B2.r1",
+    "P": "runs/sympy__sympy-11400-curated.P.r1.a2"
+  },
+  "runs": [
+    {
+      "attempt_index": 1,
+      "condition": "B0",
+      "directory": "runs/sympy__sympy-11400-curated.B0.r1",
+      "original_run_source": "experiment009/live-batch-02/runs/sympy__sympy-11400-curated.B0.r1/run.json",
+      "replay_available": false,
+      "run_id": "sympy__sympy-11400-curated.B0.r1",
+      "status": "complete"
+    },
+    {
+      "attempt_index": 1,
+      "condition": "B1",
+      "directory": "runs/sympy__sympy-11400-curated.B1.r1",
+      "original_run_source": "experiment009/live-batch-02/runs/sympy__sympy-11400-curated.B1.r1/run.json",
+      "replay_available": true,
+      "run_id": "sympy__sympy-11400-curated.B1.r1",
+      "status": "complete"
+    },
+    {
+      "attempt_index": 1,
+      "condition": "B2",
+      "directory": "runs/sympy__sympy-11400-curated.B2.r1",
+      "original_run_source": "experiment009/live-batch-02/runs/sympy__sympy-11400-curated.B2.r1/run.json",
+      "replay_available": true,
+      "run_id": "sympy__sympy-11400-curated.B2.r1",
+      "status": "complete"
+    },
+    {
+      "attempt_index": 1,
+      "condition": "P",
+      "directory": "runs/sympy__sympy-11400-curated.P.r1",
+      "original_run_source": "experiment009/live-batch-02/runs/sympy__sympy-11400-curated.P.r1/run.json",
+      "replay_available": false,
+      "run_id": "sympy__sympy-11400-curated.P.r1",
+      "status": "invalid"
+    },
+    {
+      "attempt_index": 2,
+      "condition": "P",
+      "directory": "runs/sympy__sympy-11400-curated.P.r1.a2",
+      "original_run_source": "experiment009/live-batch-02/runs/sympy__sympy-11400-curated.P.r1.a2/run.json",
+      "replay_available": true,
+      "run_id": "sympy__sympy-11400-curated.P.r1.a2",
+      "status": "complete"
+    }
+  ],
+  "schema_version": 1,
+  "separate_format_preflight": {
+    "calls": 1,
+    "included_in_generation_totals": false,
+    "reported_tokens": 7598
+  },
+  "source_experiment": "009-complete-live-comparison",
+  "source_full_review_bundle_sha256": "052b15021c6b108416ad43925b1ae34473e25c968506b90b39cc6a365c6cc2d6"
+}

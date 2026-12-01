@@ -1,0 +1,84 @@
+{
+  "administrative_fallback": null,
+  "candidate_order": [
+    "C01",
+    "C02"
+  ],
+  "condition": "B1",
+  "eliminated": {
+    "C02": [
+      "sympy__sympy-11400-curated.B1.r1.ccode_sinc_native_values.v1"
+    ]
+  },
+  "fallback_recommendation": "C01",
+  "final_suite_frozen_at": "2026-10-30T17:47:17.209928+00:00",
+  "frozen_at": "2026-10-30T17:47:25.102557+00:00",
+  "id": "sympy__sympy-11400-curated.B1.r1.selection",
+  "ignored_tests": [],
+  "inconclusive": false,
+  "issue_id": "sympy__sympy-11400-curated",
+  "matrix": [
+    {
+      "evidence": {
+        "C01": {
+          "execution_ids": [
+            "sympy__sympy-11400-curated.B1.r1.execution.0016",
+            "sympy__sympy-11400-curated.B1.r1.execution.0017"
+          ],
+          "reason": "stable_reviewed_evidence",
+          "review_id": "sympy__sympy-11400-curated.B1.r1.review.0007",
+          "status": "pass"
+        },
+        "C02": {
+          "execution_ids": [
+            "sympy__sympy-11400-curated.B1.r1.execution.0018",
+            "sympy__sympy-11400-curated.B1.r1.execution.0019"
+          ],
+          "reason": "stable_reviewed_evidence",
+          "review_id": "sympy__sympy-11400-curated.B1.r1.review.0007",
+          "status": "fail"
+        }
+      },
+      "original": {
+        "execution_ids": [
+          "sympy__sympy-11400-curated.B1.r1.execution.0014",
+          "sympy__sympy-11400-curated.B1.r1.execution.0015"
+        ],
+        "reason": "stable_reviewed_evidence",
+        "review_id": "sympy__sympy-11400-curated.B1.r1.review.0007",
+        "status": "fail"
+      },
+      "outcomes": {
+        "C01": "pass",
+        "C02": "fail"
+      },
+      "test_sha256": "93f8ab933ef92d2c62295cf0e77e552c0b9672a631a850cc3fd41eab2ce0534f",
+      "test_version_id": "sympy__sympy-11400-curated.B1.r1.ccode_sinc_native_values.v1"
+    }
+  ],
+  "original_unresolved": [],
+  "producer": "script",
+  "recommendation": "C01",
+  "record_type": "selection",
+  "rejected": {
+    "C02": [
+      "sympy__sympy-11400-curated.B1.r1.ccode_sinc_native_values.v1"
+    ]
+  },
+  "repetition": 1,
+  "required_repeats": 2,
+  "rule": "reviewed-stable-v1:first-survivor-on-tie;first-frozen-on-empty;administrative-only-on-inconclusive",
+  "run_id": "sympy__sympy-11400-curated.B1.r1",
+  "run_status": "complete",
+  "schema_version": 1,
+  "selected": "C01",
+  "selected_candidate": "C01",
+  "state": "unique_survivor",
+  "status": "unique_survivor",
+  "survivors": [
+    "C01"
+  ],
+  "timestamp": "2026-10-30T17:47:25.102545+00:00",
+  "unresolved": {},
+  "used_fallback": false
+}

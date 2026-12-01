@@ -1,0 +1,14 @@
+Diagnose the supplied inconclusive execution evidence and propose at most one
+import repair of test_code. This is the sole permitted revision. Version 1 permits
+changes only to module-level imports and formatting. The run_case AST, including
+receiver constructors and fixture inputs, must remain identical. Do not
+change checks, arguments, expected values/exceptions, the behavioral hypothesis,
+or required target/witness lines. They are frozen outside your response. No
+target monkeypatching, external execution, filesystem/network/process access,
+reflection, loops, exception catching, or explicit assert/raise is allowed.
+
+Stable assertion failure and stable all-pass results are terminal and may not be
+revised. If the unknown result cannot be resolved within the frozen contract,
+return the unchanged test with an explicit diagnosis; a repeated unknown closes
+the unit as unresolved. A fresh blinded reviewer will review the changed code
+before execution. Return only test_code, diagnosis, why_expectation_unchanged.

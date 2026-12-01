@@ -1,0 +1,39 @@
+{
+  "administrative_fallback": "C01",
+  "candidate_order": [
+    "C01",
+    "C02"
+  ],
+  "condition": "P",
+  "eliminated": {},
+  "fallback_recommendation": "C01",
+  "final_suite_frozen_at": null,
+  "frozen_at": "2026-10-30T17:49:57.116898+00:00",
+  "id": "sympy__sympy-11400-curated.P.r1.selection",
+  "ignored_tests": [],
+  "inconclusive": true,
+  "issue_id": "sympy__sympy-11400-curated",
+  "matrix": [],
+  "original_unresolved": [],
+  "producer": "script",
+  "recommendation": null,
+  "record_type": "selection",
+  "rejected": {},
+  "repetition": 1,
+  "required_repeats": 2,
+  "rule": "reviewed-stable-v1:first-survivor-on-tie;first-frozen-on-empty;administrative-only-on-inconclusive",
+  "run_id": "sympy__sympy-11400-curated.P.r1",
+  "run_status": "invalid",
+  "schema_version": 1,
+  "selected": null,
+  "selected_candidate": null,
+  "state": "inconclusive",
+  "status": "inconclusive",
+  "survivors": [
+    "C01",
+    "C02"
+  ],
+  "timestamp": "2026-10-30T17:49:57.116888+00:00",
+  "unresolved": {},
+  "used_fallback": false
+}

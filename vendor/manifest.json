@@ -1,0 +1,14 @@
+{
+  "sympy-8dcb12a6cf500e8738d6729ab954a261758f49ca.tar.gz": {
+    "sha256": "b70af9f4edb289a7f834ae54eb958175db6590927c02a1d9d86b3fde5cd172b2",
+    "bytes": 4766489
+  },
+  "candidate-7f79e0c6e6909a31.patch": {
+    "sha256": "7f79e0c6e6909a311c54215f3e858f057db77bb11248853e84095261195d6c1b",
+    "bytes": 898
+  },
+  "candidate-7f91884fc20775fb.patch": {
+    "sha256": "7f91884fc20775fb942d83de5eabbaa6b48cab774bf129898ba62877ae5a1449",
+    "bytes": 1053
+  }
+}

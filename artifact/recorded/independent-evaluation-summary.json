@@ -1,0 +1,85 @@
+{
+  "candidates": [
+    {
+      "candidate_id": "C01",
+      "complete": true,
+      "components": {
+        "E1": {
+          "complete": true,
+          "scenario_ids": [
+            "sympy__sympy-11400-curated:E1:reserved"
+          ],
+          "status": "success",
+          "unresolved": [],
+          "valid_counterexamples": []
+        },
+        "E2": {
+          "complete": true,
+          "scenario_ids": [
+            "sympy__sympy-11400-curated:E2:reserved"
+          ],
+          "status": "success",
+          "unresolved": [],
+          "valid_counterexamples": []
+        },
+        "E3": {
+          "complete": true,
+          "scenario_ids": [
+            "sympy__sympy-11400-curated:E3:sinc_runtime",
+            "sympy__sympy-11400-curated:E3:sinc_composition",
+            "sympy__sympy-11400-curated:E3:ordinary_math"
+          ],
+          "status": "success",
+          "unresolved": [],
+          "valid_counterexamples": []
+        }
+      },
+      "issue_id": "sympy__sympy-11400-curated",
+      "status": "success"
+    },
+    {
+      "candidate_id": "C02",
+      "complete": true,
+      "components": {
+        "E1": {
+          "complete": true,
+          "scenario_ids": [
+            "sympy__sympy-11400-curated:E1:reserved"
+          ],
+          "status": "failure",
+          "unresolved": [],
+          "valid_counterexamples": [
+            "sympy__sympy-11400-curated:E1:reserved:sympy/printing/tests/test_ccode.py::test_ccode_Relational",
+            "sympy__sympy-11400-curated:E1:reserved:sympy/printing/tests/test_ccode.py::test_ccode_sinc"
+          ]
+        },
+        "E2": {
+          "complete": true,
+          "scenario_ids": [
+            "sympy__sympy-11400-curated:E2:reserved"
+          ],
+          "status": "success",
+          "unresolved": [],
+          "valid_counterexamples": []
+        },
+        "E3": {
+          "complete": true,
+          "scenario_ids": [
+            "sympy__sympy-11400-curated:E3:sinc_runtime",
+            "sympy__sympy-11400-curated:E3:sinc_composition",
+            "sympy__sympy-11400-curated:E3:ordinary_math"
+          ],
+          "status": "failure",
+          "unresolved": [],
+          "valid_counterexamples": [
+            "sympy__sympy-11400-curated:E3:sinc_runtime:generate_compile_execute",
+            "sympy__sympy-11400-curated:E3:sinc_composition:generate_compile_execute"
+          ]
+        }
+      },
+      "issue_id": "sympy__sympy-11400-curated",
+      "status": "failure"
+    }
+  ],
+  "scope": "Public result projection only; frozen evaluator sources and expected values are intentionally excluded from the portable generation artifact. These are finite development diagnostics, not universal correctness."
+}

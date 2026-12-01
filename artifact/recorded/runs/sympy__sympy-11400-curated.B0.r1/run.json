@@ -1,0 +1,60 @@
+{
+  "boundary": "Packet allowlists plus provider/executor isolation attestations; no universal leak proof",
+  "budgets": {
+    "final_repeats": 2,
+    "max_calls": 6,
+    "max_context_bytes": 320000,
+    "max_input_tokens": 220000,
+    "max_output_bytes": 65536,
+    "max_output_tokens": 30000,
+    "max_processes": 60,
+    "max_processes_per_scenario": 5,
+    "max_properties": 1,
+    "max_reasoning_tokens": 30000,
+    "max_rounds": 2,
+    "max_tests": 1,
+    "max_total_tokens": 250000,
+    "process_timeout_seconds": 30,
+    "run_timeout_seconds": 1800
+  },
+  "calls": 0,
+  "candidate_order": [
+    "C01",
+    "C02"
+  ],
+  "citation_resolution_ids": [],
+  "condition": "B0",
+  "contrasts": 0,
+  "elapsed_seconds": 0.004437791008967906,
+  "ended_at": "2026-10-30T17:46:11.694226+00:00",
+  "final_suite_frozen_at": "2026-10-30T17:46:11.694218+00:00",
+  "final_tests": [],
+  "invalid_run_reasons": [],
+  "issue_id": "sympy__sympy-11400-curated",
+  "no_admitted_tests": true,
+  "no_valid_tests": true,
+  "order_seed": "review-repair-curated-2026-10-29-r1:repetition:1",
+  "plans": 0,
+  "processes": 0,
+  "producer": "script",
+  "protocol_sha256": "6649d9aa0578132cf06ee8f4eefd2dd5fa5c5ffe0e04b8da9b2317b68e3e6541",
+  "repetition": 1,
+  "rounds": 0,
+  "run_id": "sympy__sympy-11400-curated.B0.r1",
+  "semantic_validity": "Online model admission only; independent audit required",
+  "stable_final_test_ids": [],
+  "started_at": "2026-10-30T17:46:11.689771+00:00",
+  "status": "complete",
+  "stop_reasons": [
+    "Existing-tests baseline; frozen-order selection with no generation"
+  ],
+  "suite_change_ids": [],
+  "total_versions": 0,
+  "usage": {
+    "accounting_kind": "no_generation",
+    "calls": 0,
+    "reported_cost_usd": 0,
+    "reported_tokens": 0,
+    "usage_complete": true
+  }
+}

@@ -1,0 +1,12 @@
+Session-agent proxy static audit
+UTC: 2026-10-30T18:37:20Z
+
+Scope: Read only anonymized packets T01.json, T02.json, and T03.json. Their public contexts are identical. No candidate labels or origins were inferred. No test, helper, compiler, generated C, or project runtime was executed, and no external API/model calls were made. One additional session subagent statically checked T03's fixture and coverage using only that packet. This is neither human review nor independent runtime validation.
+
+Verdicts: T01 supported; T02 supported; T03 supported. All five requested assessment fields are true for each, interpreted within the stated scalar-double scenario and supplied helper contract. The issue independently defines sinc as 1 at zero and sin(x)/x otherwise. Each test calls the relevant public operation, submits its unchanged result to one documented native-C batch, and checks successful execution, output count, finite values, and numerical agreement. The 1e-12 tolerance is a reasonable engineering allowance here, not a formal public accuracy guarantee. None demands a particular output spelling or internal implementation.
+
+Limits: T01/T02 use four rows each, lack near-zero samples, and never sample a negative sinc result; an absolute-value distortion could pass. T03 adds signed zero, near zero, and +/-4 (negative sinc values). However, its +/-1e-8 rows are numerically indistinguishable from 1 at the chosen tolerance, so an overly broad constant fallback can pass. All tests have substantial unsampled-domain and integration-mode gaps. No concrete false rejection of a valid equivalent scalar implementation was identified from the packet evidence.
+
+Fixture validity is static and conditional on the documented helper behavior; the helper implementation and actual receipts were not inspected. The scalar expression fixture is appropriate for the issue example but is not a general harness for ccode results containing declaration preambles. Helper infrastructure exceptions propagate instead of being classified as failures. Empty trace-target lines claim public function reach only, never execution of any changed statement; runtime reach itself remains unverified.
+
+The JSONL includes exact, verified public-source quotations and SHA-256 hashes of each packet's actual raw bytes, not the packets' embedded content-digest field.

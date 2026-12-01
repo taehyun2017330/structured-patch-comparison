@@ -1,0 +1,18 @@
+% Include this fragment after loading hyperref (or url).
+% Publication: replace the repository URL below if the final GitHub destination differs.
+\paragraph{Runnable artifact and baseline.}
+The implementation and recorded development artifact are available at
+\url{https://github.com/taehyun2017330/structured-patch-comparison}.
+The repository's \texttt{README.md} links the downloadable
+\texttt{artifact/development-evidence.zip} and \texttt{docs/RUNNING.md}, which specify
+the environment, configuration files, and exact B0/B1/B2/P commands.
+Offline verification checks hashes and recomputes recorded selections without
+executing candidate code. The setup and B0 commands execute the existing-tests
+baseline. Replay executes frozen, reviewed B1/B2/P tests in fresh processes without
+model access. Separate commands explicitly enable bounded new model generation,
+review, execution, and selection. Native execution requires the documented macOS
+sandbox, C toolchain, and historical Python runtime. Fresh generation also
+requires a compatible authenticated CLI, model access, and a frozen evaluation
+manifest. The artifact retains the failed first P attempt and its successful
+continuation. The curated case and the extra P attempt limit any comparison of
+effectiveness.

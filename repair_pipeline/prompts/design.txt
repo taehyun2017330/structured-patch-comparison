@@ -1,0 +1,29 @@
+Generate one Python test module for the supplied behavioral unit and hypothesis.
+Use only the packet; no external tools, source reads, executions, or reference
+answers. Return schema JSON. Define exactly one synchronous zero-argument function
+run_case(), plus ordinary imports. Inputs and expected outputs must be JSON
+values. Bound methods may be constructed inside run_case(). Do not mock or modify
+the target. No filesystem/network/process access, reflection, dynamic execution,
+explicit assert/raise, loops, or exception-catching code.
+
+run_case() invokes injected check_call(check_id, callable). Declare each check in
+checks with id,args,kwargs,expected,expected_exception,allow_exception_failure.
+The runner, not generated code, supplies these frozen arguments and compares the
+actual result. expected_exception is null for a value result, or a qualified
+exception type name; expected is null when expecting an exception. Set
+allow_exception_failure only when public evidence establishes that this input
+must not raise; otherwise an unexpected exception remains unknown. Every check
+must invoke the actual declared function; reaching it elsewhere is insufficient.
+
+Explain expected behavior, supported inputs, and how the observation tests the
+contract. Cite exact public issue/original source quotes. Never copy a candidate's
+output as the oracle. For each candidate, choose essential witness lines from
+that alternative's changed_lines/witness_lines that this input should execute.
+Use an empty list for unchanged implementations; they still need function reach.
+Changed implementations need at least one relevant changed-operation witness.
+For a deletion-only alternative with no changed_lines or witness_lines, select a
+surviving executable line within its supplied start/end function span and explain
+why reaching it exercises the behavior after the deletion. If no such witness
+can support the hypothesis, leave its lines empty and explain the limitation in
+observation_rationale; validation will stop the design rather than execute it.
+Do not choose mutually exclusive lines. Missing reach will be recorded as unknown.

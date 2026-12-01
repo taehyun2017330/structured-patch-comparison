@@ -1,0 +1,70 @@
+{
+  "issue_id": "sympy__sympy-11400-curated",
+  "cohort": "curated_development",
+  "issue": "ccode(sinc(x)) doesn't work\n```\nIn [30]: ccode(sinc(x))\nOut[30]: '// Not supported in C:\\n// sinc\\nsinc(x)'\n```\n\nI don't think `math.h` has `sinc`, but it could print\n\n```\nIn [38]: ccode(Piecewise((sin(theta)/theta, Ne(theta, 0)), (1, True)))\nOut[38]: '((Ne(theta, 0)) ? (\\n   sin(theta)/theta\\n)\\n: (\\n   1\\n))'\n```\n\n",
+  "base_commit": "8dcb12a6cf500e8738d6729ab954a261758f49ca",
+  "candidates": [
+    {
+      "patch": "candidate-7f79e0c6e6909a31.patch",
+      "source": "bundled anonymous development patch"
+    },
+    {
+      "patch": "candidate-7f91884fc20775fb.patch",
+      "source": "bundled anonymous development patch"
+    }
+  ],
+  "context_files": [
+    "sympy/printing/ccode.py",
+    "sympy/printing/codeprinter.py"
+  ],
+  "context_snippets": [
+    {
+      "path": "sympy/printing/tests/test_ccode.py",
+      "start_line": 1,
+      "end_line": 492
+    }
+  ],
+  "protected_paths": [
+    "sympy/printing/tests",
+    "setup.py"
+  ],
+  "visible_nodes": [
+    "sympy/printing/tests/test_ccode.py::test_printmethod",
+    "sympy/printing/tests/test_ccode.py::test_ccode_sqrt",
+    "sympy/printing/tests/test_ccode.py::test_ccode_Pow",
+    "sympy/printing/tests/test_ccode.py::test_ccode_constants_mathh",
+    "sympy/printing/tests/test_ccode.py::test_ccode_constants_other",
+    "sympy/printing/tests/test_ccode.py::test_ccode_Rational",
+    "sympy/printing/tests/test_ccode.py::test_ccode_Integer",
+    "sympy/printing/tests/test_ccode.py::test_ccode_functions",
+    "sympy/printing/tests/test_ccode.py::test_ccode_inline_function",
+    "sympy/printing/tests/test_ccode.py::test_ccode_exceptions",
+    "sympy/printing/tests/test_ccode.py::test_ccode_user_functions",
+    "sympy/printing/tests/test_ccode.py::test_ccode_boolean",
+    "sympy/printing/tests/test_ccode.py::test_ccode_Piecewise",
+    "sympy/printing/tests/test_ccode.py::test_ccode_Piecewise_deep",
+    "sympy/printing/tests/test_ccode.py::test_ccode_ITE",
+    "sympy/printing/tests/test_ccode.py::test_ccode_settings",
+    "sympy/printing/tests/test_ccode.py::test_ccode_Indexed",
+    "sympy/printing/tests/test_ccode.py::test_ccode_Indexed_without_looking_for_contraction",
+    "sympy/printing/tests/test_ccode.py::test_ccode_loops_matrix_vector",
+    "sympy/printing/tests/test_ccode.py::test_dummy_loops",
+    "sympy/printing/tests/test_ccode.py::test_ccode_loops_add",
+    "sympy/printing/tests/test_ccode.py::test_ccode_loops_multiple_contractions",
+    "sympy/printing/tests/test_ccode.py::test_ccode_loops_addfactor",
+    "sympy/printing/tests/test_ccode.py::test_ccode_loops_multiple_terms",
+    "sympy/printing/tests/test_ccode.py::test_dereference_printing",
+    "sympy/printing/tests/test_ccode.py::test_Matrix_printing",
+    "sympy/printing/tests/test_ccode.py::test_ccode_reserved_words",
+    "sympy/printing/tests/test_ccode.py::test_ccode_sign",
+    "sympy/printing/tests/test_ccode.py::test_ccode_Assignment",
+    "sympy/printing/tests/test_ccode.py::test_ccode_For"
+  ],
+  "visible_mode": "functions",
+  "network": "none",
+  "archive": {
+    "path": "sympy-8dcb12a6cf500e8738d6729ab954a261758f49ca.tar.gz",
+    "sha256": "b70af9f4edb289a7f834ae54eb958175db6590927c02a1d9d86b3fde5cd172b2"
+  },
+  "order_seed": "review-repair-curated-2026-10-29-r1"
+}

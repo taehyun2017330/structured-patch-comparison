@@ -1,0 +1,155 @@
+{
+  "boundary": "Packet allowlists plus provider/executor isolation attestations; no universal leak proof",
+  "budgets": {
+    "final_repeats": 2,
+    "max_calls": 6,
+    "max_context_bytes": 320000,
+    "max_input_tokens": 220000,
+    "max_output_bytes": 65536,
+    "max_output_tokens": 30000,
+    "max_processes": 60,
+    "max_processes_per_scenario": 5,
+    "max_properties": 1,
+    "max_reasoning_tokens": 30000,
+    "max_rounds": 2,
+    "max_tests": 1,
+    "max_total_tokens": 250000,
+    "process_timeout_seconds": 30,
+    "run_timeout_seconds": 1800
+  },
+  "calls": 3,
+  "candidate_order": [
+    "C01",
+    "C02"
+  ],
+  "citation_resolution_ids": [],
+  "condition": "B2",
+  "contrasts": 0,
+  "elapsed_seconds": 70.18625625001732,
+  "ended_at": "2026-10-30T17:48:35.526611+00:00",
+  "final_suite_frozen_at": "2026-10-30T17:48:27.479282+00:00",
+  "final_tests": [
+    {
+      "condition": "B2",
+      "id": "sympy__sympy-11400-curated.B2.r1.test_version.0004",
+      "issue_id": "sympy__sympy-11400-curated",
+      "parent_version_id": null,
+      "producer": "model",
+      "properties": [
+        {
+          "evidence": [
+            {
+              "end_line": 1,
+              "quote": "ccode(sinc(x)) doesn't work",
+              "source_id": "issue",
+              "start_line": 1
+            },
+            {
+              "end_line": 10,
+              "quote": "In [38]: ccode(Piecewise((sin(theta)/theta, Ne(theta, 0)), (1, True)))",
+              "source_id": "issue",
+              "start_line": 10
+            },
+            {
+              "end_line": 5,
+              "quote": "The CCodePrinter converts single sympy expressions into single C expressions,\nusing the functions defined in math.h where possible.",
+              "source_id": "context00",
+              "start_line": 4
+            }
+          ],
+          "expectation": "The generated expression compiles and evaluates to the issue's piecewise definition for every sampled input. A tolerance of 1e-12 times max(1, |reference|) allows floating-point division and C/Python math-library rounding differences rather than demanding bitwise equality.",
+          "expected": true,
+          "observation_description": "Observe whether actual native-C results match the specified sinc values. Ordinary generated-code compilation or execution failure yields false; helper infrastructure exceptions propagate as inconclusive.",
+          "property_id": "sinc_numeric_semantics",
+          "requirement": "ccode(sinc(x)) must produce executable C implementing 1 at zero and sin(x)/x otherwise.",
+          "requires_success": true,
+          "target_ids": [
+            "ccode_public_entry"
+          ]
+        }
+      ],
+      "property_count": 1,
+      "record_type": "test_version",
+      "repetition": 1,
+      "required_versions": [
+        "original",
+        "C01",
+        "C02"
+      ],
+      "review_id": "sympy__sympy-11400-curated.B2.r1.sinc_native_c_values.v1.review",
+      "reviewed_at": "2026-10-30T17:48:14.443886+00:00",
+      "round": 1,
+      "run_id": "sympy__sympy-11400-curated.B2.r1",
+      "scenario_description": "Generate ccode(sinc(x)) and execute the unchanged expression at zero, positive, and negative inputs in one batched C run.",
+      "source": "def test_scenario(observe):\n    import math\n    from sympy import ccode, sinc, symbols\n    from comparison_support import evaluate_c\n\n    x = symbols('x')\n    expression = ccode(sinc(x))\n    inputs = [0.0, 1.0, -2.0, 0.5]\n    reference = [1.0 if value == 0.0 else math.sin(value) / value for value in inputs]\n    result = evaluate_c(expression, [{'x': value} for value in inputs])\n    correct = False\n    if result['ok']:\n        values = result['values']\n        correct = len(values) == len(reference) and all(\n            isinstance(actual, (int, float)) and math.isfinite(actual)\n            and abs(actual - expected) <= 1e-12 * max(1.0, abs(expected))\n            for actual, expected in zip(values, reference)\n        )\n    observe('sinc_numeric_semantics', correct)\n",
+      "source_path": "generated_tests/sinc_native_c_values.v1.py",
+      "source_sha256": "b2a86efebc6420ba92f220d89843033378039c63b70fc770552d6185628e6d7a",
+      "supported_expectation": true,
+      "test_id": "sinc_native_c_values",
+      "test_sha256": "b2a86efebc6420ba92f220d89843033378039c63b70fc770552d6185628e6d7a",
+      "test_version_id": "sympy__sympy-11400-curated.B2.r1.sinc_native_c_values.v1",
+      "timestamp": "2026-10-30T17:47:58.867081+00:00",
+      "trace_targets": [
+        {
+          "lines": [],
+          "path": "sympy/printing/ccode.py",
+          "symbol": "ccode",
+          "target_id": "ccode_public_entry"
+        }
+      ],
+      "version_id": "sympy__sympy-11400-curated.B2.r1.sinc_native_c_values.v1"
+    }
+  ],
+  "invalid_run_reasons": [],
+  "issue_id": "sympy__sympy-11400-curated",
+  "no_admitted_tests": false,
+  "no_valid_tests": false,
+  "order_seed": "review-repair-curated-2026-10-29-r1:repetition:1",
+  "plans": 0,
+  "processes": 39,
+  "producer": "script",
+  "protocol_sha256": "6649d9aa0578132cf06ee8f4eefd2dd5fa5c5ffe0e04b8da9b2317b68e3e6541",
+  "repetition": 1,
+  "rounds": 2,
+  "run_id": "sympy__sympy-11400-curated.B2.r1",
+  "semantic_validity": "Online model admission only; independent audit required",
+  "stable_final_test_ids": [
+    "sympy__sympy-11400-curated.B2.r1.sinc_native_c_values.v1"
+  ],
+  "started_at": "2026-10-30T17:47:25.340417+00:00",
+  "status": "complete",
+  "stop_reasons": [
+    "The admitted test already checks actual generated C against the issue-supported sinc definition at zero and nonzero inputs, with verified public-entry reach. No setup or expectation defect requires revision, and the one-test/one-property budget is full. Retain the active suite unchanged."
+  ],
+  "suite_change_ids": [],
+  "total_versions": 1,
+  "usage": {
+    "accounting_kind": "provider_reported",
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 0,
+    "calls": 3,
+    "cost_accounting": "Unavailable from subscription CLI",
+    "input_tokens": 121909,
+    "isolation_verified": true,
+    "model": "gpt-6-astra",
+    "model_identity_evidence": "Pinned CLI --model; backend version not exposed",
+    "model_version": null,
+    "output_tokens": 1716,
+    "reasoning_effort": "high",
+    "reasoning_included_in_output": true,
+    "reasoning_included_in_output_tokens": true,
+    "reasoning_tokens": 472,
+    "recorded_subtotals_scope": "Only usage fields received from completed turns; missing usage is excluded, not zero",
+    "recorded_token_subtotals_lower_bounds": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 0,
+      "input_tokens": 121909,
+      "output_tokens": 1716,
+      "reasoning_tokens": 472,
+      "reported_tokens": 123625
+    },
+    "reported_cost_usd": null,
+    "reported_tokens": 123625,
+    "usage_complete": true
+  }
+}

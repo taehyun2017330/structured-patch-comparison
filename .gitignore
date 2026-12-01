@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv*/
+work/
+runs/
+!/artifact/recorded/runs/
+validation/
+dist/
+.env
+.env.*
+.codex/
+auth.json
+private_evaluator/
+*.log
