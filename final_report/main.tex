@@ -42,10 +42,13 @@ patch more often than issue-only or candidate-aware test generation. Using real 
 OpenHands on SWE-bench Verified, scored by the official hidden tests, we first measure how often selection can
 matter at all. Across ten pairs of real repair systems, exactly one candidate is correct on 21\% of issues. A
 model-free patch-consensus vote already picks the correct candidate on 60.4\% of those issues, against 48.1\% for
-fixed order. On a 24-issue pilot, all LLM test generators were near ceiling (11 of 12 decisive issues). Our
-pre-registered held-out comparison of structured difference analysis (P) against candidate-aware generation (B2)
-on 36 decisive issues finds \pending{P vs B2 accuracy, ETA Wed Dec 2, 4:30am}. \pending{second-generator replication
-with Qwen3-Coder-30B, ETA Wed Dec 2, 7am}
+fixed order. On a 24-issue pilot, all LLM test generators were near ceiling (11 of 12 decisive issues). In our
+pre-registered held-out comparison on 36 decisive issues, structured difference analysis with justified expectations
+(P) selected correctly 29 times and candidate-aware generation (B2) 28 times (2 wins, 1 loss; sign test $p=1.0$), so
+we detect no benefit of the structured analysis. All LLM test generators beat fixed order (18 of 36) and patch
+consensus (17 of 36), an expectation-free behavioral vote matched them (31 of 36), and removing the blind assertion
+reviewer raised B2 to 33 of 36. \pending{cross-model replication with Qwen3-Coder-30B, gpt-oss-120b and Devstral, and
+three further system pairs, ETA Wed Dec 2, 7am}
 \end{abstract}
 
 % =====================================================================================
@@ -221,13 +224,13 @@ Method & Uses & Pilot (12) & Held-out (36) & Extension (58) \\
 \midrule
 B0 fixed order        & nothing                          & 8  & 18 & \pt{7am} \\
 SIM patch consensus   & 3 other systems' patches         & 7  & 17 & \pt{7am} \\
-VOTE-B2               & B2 inputs, no expected values    & 12 & \pt{4:30am} & \pt{7am} \\
-VOTE-P                & P inputs, no expected values     & 11 & \pt{4:30am} & \pt{7am} \\
-B1 issue-only tests   & LLM                              & 11 & \pt{4:30am} & \pt{7am} \\
-B2 candidate-aware    & LLM + both diffs                 & 11 & \pt{4:30am} & \pt{7am} \\
-\textbf{P justified expectations} & LLM + both diffs + analysis & \textbf{11} & \pt{4:30am} & \pt{7am} \\
-B2 without review     & ablation                         & 12 & \pt{4:30am} & \pt{7am} \\
-P without review      & ablation                         & 12 & \pt{4:30am} & \pt{7am} \\
+VOTE-B2               & B2 inputs, no expected values    & 12 & 31 & \pt{7am} \\
+VOTE-P                & P inputs, no expected values     & 11 & 29 & \pt{7am} \\
+B1 issue-only tests   & LLM                              & 11 & 30 & \pt{7am} \\
+B2 candidate-aware    & LLM + both diffs                 & 11 & 28 & \pt{7am} \\
+\textbf{P justified expectations} & LLM + both diffs + analysis & \textbf{11} & \textbf{29} & \pt{7am} \\
+B2 without review     & ablation                         & 12 & 33 & \pt{7am} \\
+P without review      & ablation                         & 12 & 32 & \pt{7am} \\
 \bottomrule
 \end{tabular}
 \caption{Correct selections on issues where exactly one candidate passes the hidden tests (chance is 50\%). The
@@ -236,15 +239,33 @@ held-out P vs B2 comparison is the pre-registered primary result. Orange cells a
 \end{table}
 
 \para{RQ2: pre-registered held-out result.}
-\pending{P vs B2 on the 36 held-out decisive issues: correct picks, wins--losses, sign-test $p$. ETA Wed Dec 2, 4:30am.}
-\pending{Secondary: P and B2 vs B1, B0, SIM and VOTE; overall accuracy on all 60 held-out issues. ETA Wed Dec 2, 4:30am.}
+On the 36 held-out issues where exactly one candidate is correct, P selected the correct candidate 29 times (80.6\%,
+Wilson 95\% CI 65.0--90.2\%) and B2 28 times (77.8\%, CI 61.9--88.3\%). The two arms disagreed on only three issues:
+P was right on \texttt{django-11333} and \texttt{pytest-7236}, B2 on \texttt{scikit-learn-14629} (2--1, exact sign test
+$p=1.0$). \textbf{The pre-registered comparison therefore finds no detectable benefit of structured difference analysis
+over candidate-aware generation at a matched budget.}
+
+The secondary comparisons are clearer. Every LLM arm beat fixed order (18/36, 50.0\%) and patch consensus (17/36): P vs
+B0 was 11--0 ($p=0.001$) and P vs SIM 16--4 ($p=0.012$). Issue-only B1 was correct 30 times, so access to the candidate
+diffs did not help either. The expectation-free vote on B2's inputs was correct 31 times, and on P's inputs 29 times,
+equal to P itself (4--4): on these issues, majority behavior across other systems' patches was as good an oracle as
+the justified expectations. Over all 60 held-out issues, where a perfect selector resolves 48, B0 resolved 30, P 41,
+B2 40 and B1 42.
 
 \para{What the generated tests did.}
 Table~\ref{tab:util} summarizes test behavior per arm. In the pilot, nearly every arm's admitted tests failed on the
 original code, i.e.\ reproduced the bug (21--22 of 24 issues), but only 13--15 issues had a test that separated the two
 candidates; the rest fell back to fixed order. Candidate-aware arms were not more likely to reject a patch that passes
 the hidden tests than B1 in the pilot (4--6 vs 4 issues), and mostly did so where both candidates were correct.
-\pending{held-out columns, ETA Wed Dec 2, 4:30am}
+The held-out set shows the same pattern: about 93\% of issues got a bug-reproducing test, but only about half got a test
+that separated the candidates, and P fell back to fixed order slightly more often than B2 (34 vs 29 issues).
+
+\para{The reviewer trade-off.} The blind reviewer was designed to admit only justified assertions. On held-out issues
+it cost correct selections: without review, B2 was correct on 33 of 36 decisive issues instead of 28 (5--0, $p=0.06$)
+and P on 32 instead of 29 (5--2). The reviewer withheld 42 of 180 B2 tests and 38 of 175 P tests, and withheld tests were
+more likely to separate the candidates than admitted ones (among usable tests: B2 51\% vs 41\%, P 61\% vs 36\%,
+B1 50\% vs 38\%). Strictness about expectations, which is the
+core of our method, is where it lost accuracy.
 
 \begin{table}[h]
 \centering\small
@@ -253,12 +274,12 @@ the hidden tests than B1 in the pilot (4--6 vs 4 issues), and mostly did so wher
 & \multicolumn{3}{c|}{Pilot (24 issues)} & \multicolumn{3}{c}{Held-out (60 issues)} \\
 Per arm & B1 & B2 & P & B1 & B2 & P \\
 \midrule
-Tests generated / admitted        & 71 / 64 & 71 / 56 & 69 / 58 & \multicolumn{3}{c}{\pt{ETA 4:30am}} \\
-Issues: admitted test fails on original & 22 & 21 & 22 & \multicolumn{3}{c}{\pt{ETA 4:30am}} \\
-Issues: a test separates C1 and C2      & 13 & 14 & 15 & \multicolumn{3}{c}{\pt{ETA 4:30am}} \\
-Issues: a correct patch is rejected     & 4  & 4  & 6  & \multicolumn{3}{c}{\pt{ETA 4:30am}} \\
-Issues: fallback to fixed order         & 11 & 10 & 10 & \multicolumn{3}{c}{\pt{ETA 4:30am}} \\
-Mean tokens per issue                   & 20.7k & 24.2k & 25.1k & \multicolumn{3}{c}{\pt{ETA 4:30am}} \\
+Tests generated / admitted        & 71 / 64 & 71 / 56 & 69 / 58 & 178 / 143 & 180 / 138 & 175 / 137 \\
+Issues: admitted test fails on original & 22 & 21 & 22 & 56 & 55 & 56 \\
+Issues: a test separates C1 and C2      & 13 & 14 & 15 & 30 & 31 & 27 \\
+Issues: a correct patch is rejected     & 4  & 4  & 6  & 2 & 3 & 4 \\
+Issues: fallback to fixed order         & 11 & 10 & 10 & 31 & 29 & 34 \\
+Mean tokens per issue                   & 20.7k & 24.2k & 25.1k & 22.5k & 26.4k & 27.4k \\
 \bottomrule
 \end{tabular}
 \caption{Test utility, harmful rejection and cost. ``Separates'' means an admitted, stable test passes on one
@@ -283,7 +304,11 @@ Selection is a narrow problem in real pools: on roughly four issues in five, bot
 wrong, so no test generator can change the outcome. Where it can, cheap signals are strong. Agreement with other
 systems' patches beats fixed order by 12 points with no model calls, and in the pilot every LLM arm, and the
 expectation-free vote, was correct on 11 or 12 of 12 decisive issues. With candidate-aware generation already near
-ceiling, the room left for justified expectations to help is small. \pending{update after held-out, ETA 4:30am}
+ceiling, the room left for justified expectations to help is small. The pre-registered held-out run confirmed this: P
+and B2 differ by one issue out of 36. Three things matter more than how the test is derived: generating executable,
+bug-reproducing tests at all (worth about 30 points over fixed order), deciding by behavioral agreement when no
+expectation is certain (the vote matches P), and not filtering away the tests that separate the candidates (the reviewer
+cost five picks).
 
 \para{Limitations.}
 One candidate pair (two systems on the same base model) and one primary generator. 36 decisive held-out issues give
