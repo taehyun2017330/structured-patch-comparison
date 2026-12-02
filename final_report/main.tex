@@ -84,7 +84,8 @@ SWE-bench Verified, exactly one patch is correct on about 21\% of issues.
 \item We compare P with candidate-aware (B2) and issue-only (B1) test generation in a pre-registered study with the same
 budget for every arm, plus voting baselines that use no model or no expected values.
 \item Across four models and four pairs of systems, we show that what decides the result is whether the tests run and
-how strictly assertions are filtered. How the expected values are derived makes little difference.
+how strictly assertions are filtered. Justified expected values make the tests slightly more often correct, but they do
+not lead to better picks, and on two pairs of systems they led to worse ones.
 \end{enumerate}
 
 % =====================================================================================
@@ -580,10 +581,12 @@ stops correct patches from being rejected. Justified expected values help in the
 this filter (Figure~\ref{fig:example}), but these cases are rare, and the same caution makes P skip other deciding tests.
 
 \para{What this means in practice.}
-To choose between two candidate patches, we would generate tests with a strong model, make sure they run, keep a
-conservative assertion filter, and break ties by agreement with other candidates' behavior instead of a fixed default.
-Writing out a justification for each expected value costs extra tokens. It is most useful when a single test result
-will be used to reject a patch, because that is where an unjustified assertion does the most harm.
+To choose between two candidate patches, we would generate tests with a strong model that sees both patches, make sure
+the tests run, and keep a conservative assertion filter. When the tests tie, a vote over other systems' patches is a
+reasonable tie-breaker if such patches exist, but on new data it helped only the arms that tie often. We would not ask
+the model to justify each expected value. It costs extra tokens and leads to fewer tests that tell the patches apart.
+The one place it may help is when a single test result will be used to reject a patch, because its tests were
+slightly more often correct.
 
 \para{Limitations.}
 \emph{Power.} The pre-registered comparison has 36 decisive issues. One issue changes accuracy by 2.8 points, and the
