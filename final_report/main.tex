@@ -475,19 +475,24 @@ used to reject a patch outright, which is where unjustified assertions do harm.
 \para{Limitations and threats to validity.}
 \emph{Power.} The pre-registered comparison has 36 decisive issues; one discordant issue moves accuracy by 2.8 points,
 and the interval on P $-$ B2 is wide. The pooled Qwen comparison is tight but uses a weaker generator.
-\emph{Contamination.} SWE-bench Verified is public and our generators post-date it, so a model may recall an issue's
-developer fix. This would help all LLM arms equally, but could inflate absolute accuracy.
+\emph{Contamination.} SWE-bench Verified is public and our generators post-date it. We probed this directly: given only
+an issue's text and no code, Sonnet 5.5 wrote a fix whose changed lines matched the developer patch with mean
+similarity 0.51 on the 36 held-out decisive issues (8 at $\geq 0.8$, five verbatim), far closer than to either
+candidate (0.17 and 0.12). Some fixes are short and partly stated in the issue, so this mixes recall with inference.
+It does not explain the selection results: on the 18 issues where the model reproduced the fix (similarity $\geq 0.5$)
+and the 18 where it did not, B1/B2/P were correct 14/14/15 and 16/14/14 times, and fixed order 10 and 8.
 \emph{Labels.} SWE-bench's hidden tests themselves miss some incorrect patches \citep{wang2025solved}, so a few
 ``correct'' candidates may be wrong.
 \emph{Baselines.} VOTE is expectation-free but not model-free: it reuses LLM-generated inputs. SIM is the model-free
 baseline, and both votes depend on which voter systems exist.
-\emph{Environment.} Part of the runs used Epoch AI's rebuild of the SWE-bench images (see Pipeline). Selection depends
-only on generated tests, not on the hidden-test harness, but we cannot rule out small environment differences.
+\emph{Environment.} Part of the runs used Epoch AI's rebuild of the SWE-bench images (see Pipeline). Re-running the
+recorded final tests of 10 held-out issues on the rebuild reproduced all 267 test outcomes (original code and both
+candidates) exactly.
 \emph{Scope.} Pairs of candidates only; with larger pools, harmful rejections matter more.
 
 \para{Remaining work for the final version.}
-Sonnet extension set, Sonnet on two further candidate pairs and a repeat of the Sonnet held-out run, a contamination
-probe, an image-equivalence check, and the test-validity audit against the developer fix.
+Sonnet extension set, Sonnet on two further candidate pairs (also a fresh test of the hybrid selector) and a repeat of
+the Sonnet held-out run, and the test-validity audit against the developer fix.
 \pending{ETA Wed Dec 2, 9am}
 
 \para{Conclusion.}
