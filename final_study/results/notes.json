@@ -16,11 +16,13 @@
   "03:34 Second generator in setup: Qwen3-Coder-30B FP8 downloaded; vLLM job goes to cml-wriva-high (1x H100).",
   "03:58 Docker Hub anonymous pull limit hit; switched to Epoch AI's GHCR rebuild of the same images (verified same commit and env). Image recorded per issue.",
   "04:00 Shared scratch quota full: new model servers now download weights to the GPU node's local disk.",
-  "04:02 Added: gpt-oss-120b and Devstral generators, two more system pairs (SWE-agent vs Agentless, OpenHands vs Moatless), Qwen repeats and 20k/35k budget sweep, developer-patch validity check."
+  "04:02 Added: gpt-oss-120b and Devstral generators, two more system pairs (SWE-agent vs Agentless, OpenHands vs Moatless), Qwen repeats and 20k/35k budget sweep, developer-patch validity check.",
+  "04:44 HELD-OUT DONE (pre-registered). Decisive n=36: B0 18, SIM 17, B1 30, B2 28, P 29, VOTE-B2 31, B2-norev 33, P-norev 32. P vs B2: 2\u20131, p=1.0.",
+  "04:45 Reviewer ablation: B2-norev vs B2 5\u20130 (p=0.06). The blind reviewer withholds discriminating tests more often than it blocks wrong ones."
  ],
  "eta": {
   "pilot": "done",
-  "heldout": "~4:15am Wed"
+  "heldout": "done"
  },
  "checklist": [
   {
@@ -36,8 +38,8 @@
   },
   {
    "item": "(1) Scale the held-out set to at least 50 issues",
-   "detail": "60 held-out issues: 36 one-correct, 12 both, 12 neither",
-   "status": "run",
+   "detail": "60 held-out issues done (36 decisive). Qwen + 3 more pairs running for breadth",
+   "status": "done",
    "eta": "~4:30am Wed"
   },
   {
@@ -58,8 +60,8 @@
   },
   {
    "item": "(3) Beat B2 at a matched budget",
-   "detail": "Same model, calls, token cap, test count and reviewer for B2 and P",
-   "status": "todo",
+   "detail": "No: P 29/36 vs B2 28/36, wins\u2013losses 2\u20131, sign test p = 1.0. Both beat fixed order (18/36)",
+   "status": "done",
    "eta": "~4:30am Wed"
   },
   {
@@ -70,8 +72,8 @@
   },
   {
    "item": "(3) Show what justified expectations add",
-   "detail": "P vs VOTE-P (same inputs, expectations vs majority vote) and the no-review ablation",
-   "status": "todo",
+   "detail": "P vs VOTE-P (same inputs, no expectations): 29 vs 29 (4\u20134). Blind review costs B2 5 correct picks (33 \u2192 28)",
+   "status": "done",
    "eta": "~4:30am Wed"
   },
   {

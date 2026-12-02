@@ -1,0 +1,7 @@
+{
+ "headline": "Pre-registered result: P 29/36 vs B2 28/36 on held-out decisive issues (2\u20131, p = 1.0), no detectable difference. Every LLM arm beats fixed order (18/36); dropping the blind reviewer lifts B2 to 33/36.",
+ "best_arm": {
+  "acc": 0.8055555555555556,
+  "label": "P (justified expectations) on 36 held-out decisive issues; B2 77.8%, fixed order 50%"
+ }
+}

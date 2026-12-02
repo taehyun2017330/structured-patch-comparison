@@ -3,7 +3,7 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=48G
 #SBATCH --time=08:00:00
-#SBATCH --output=/fs/nexus-scratch/tbanerje/patchsel/logs/w2-%j.out
+#SBATCH --output=/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs/slurm_logs/w2-%j.out
 # Worker k of N: processes lines NR%N==k of TASKS ("outdir|cases_file|instance_id"), PAR issues at a time.
 set -u
 : "${TASKS:?}" "${K:?}" "${N:?}"; PAR=${PAR:-6}
