@@ -1,0 +1,17 @@
+{"feedback": [
+  ["Measure how often exactly one candidate is correct", "done"],
+  ["Real multi-system pools, stratified 0/1/2 correct", "done"],
+  ["Cheap non-LLM baseline (patch-consensus vote)", "done"],
+  ["Divergence + vote baseline on generated inputs", "run"],
+  ["B1 / B2 / P on 24 pilot issues, see where they disagree", "run"],
+  ["Lower token cap: 250k to 60k per arm, matched across arms", "done"],
+  ["Pre-register one metric, run 60 held-out issues", "todo"],
+  ["Does P beat B2 at matched budget?", "todo"]
+],
+"items": [
+  "03:00 Downloaded official results for 135 SWE-bench Verified systems and 5 systems' patches (public data, no cost).",
+  "03:05 Exactly one candidate correct on 21% of issues across 10 real system pairs (median 27% over 9,045 pairs).",
+  "03:09 Built 458 eligible Agentless vs OpenHands pairs (106 one-correct); 24-issue pilot + 60 held-out, stratified.",
+  "03:10 No-LLM baselines on all 106 one-correct issues: fixed order 48.1%, patch-consensus vote 60.4%.",
+  "03:13 Smoke test started (sympy-23824): 9 model calls OK, executing in the official SWE-bench container."
+]}

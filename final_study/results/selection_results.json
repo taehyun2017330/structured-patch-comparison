@@ -1,0 +1,309 @@
+{
+ "n_runs": 0,
+ "methods": [
+  "B0",
+  "SIM",
+  "VOTE-B1",
+  "VOTE-B2",
+  "VOTE-P",
+  "B1",
+  "B2",
+  "P",
+  "B1-norev",
+  "B2-norev",
+  "P-norev"
+ ],
+ "by": {
+  "pilot/1": {
+   "B0": {
+    "k": 0,
+    "n": 0
+   },
+   "SIM": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-B1": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-B2": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-P": {
+    "k": 0,
+    "n": 0
+   },
+   "B1": {
+    "k": 0,
+    "n": 0
+   },
+   "B2": {
+    "k": 0,
+    "n": 0
+   },
+   "P": {
+    "k": 0,
+    "n": 0
+   },
+   "B1-norev": {
+    "k": 0,
+    "n": 0
+   },
+   "B2-norev": {
+    "k": 0,
+    "n": 0
+   },
+   "P-norev": {
+    "k": 0,
+    "n": 0
+   }
+  },
+  "pilot/all": {
+   "B0": {
+    "k": 0,
+    "n": 0
+   },
+   "SIM": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-B1": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-B2": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-P": {
+    "k": 0,
+    "n": 0
+   },
+   "B1": {
+    "k": 0,
+    "n": 0
+   },
+   "B2": {
+    "k": 0,
+    "n": 0
+   },
+   "P": {
+    "k": 0,
+    "n": 0
+   },
+   "B1-norev": {
+    "k": 0,
+    "n": 0
+   },
+   "B2-norev": {
+    "k": 0,
+    "n": 0
+   },
+   "P-norev": {
+    "k": 0,
+    "n": 0
+   }
+  },
+  "heldout/1": {
+   "B0": {
+    "k": 0,
+    "n": 0
+   },
+   "SIM": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-B1": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-B2": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-P": {
+    "k": 0,
+    "n": 0
+   },
+   "B1": {
+    "k": 0,
+    "n": 0
+   },
+   "B2": {
+    "k": 0,
+    "n": 0
+   },
+   "P": {
+    "k": 0,
+    "n": 0
+   },
+   "B1-norev": {
+    "k": 0,
+    "n": 0
+   },
+   "B2-norev": {
+    "k": 0,
+    "n": 0
+   },
+   "P-norev": {
+    "k": 0,
+    "n": 0
+   }
+  },
+  "heldout/all": {
+   "B0": {
+    "k": 0,
+    "n": 0
+   },
+   "SIM": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-B1": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-B2": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-P": {
+    "k": 0,
+    "n": 0
+   },
+   "B1": {
+    "k": 0,
+    "n": 0
+   },
+   "B2": {
+    "k": 0,
+    "n": 0
+   },
+   "P": {
+    "k": 0,
+    "n": 0
+   },
+   "B1-norev": {
+    "k": 0,
+    "n": 0
+   },
+   "B2-norev": {
+    "k": 0,
+    "n": 0
+   },
+   "P-norev": {
+    "k": 0,
+    "n": 0
+   }
+  }
+ },
+ "paired": {
+  "pilot:P_vs_B2": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "pilot:P_vs_B1": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "pilot:B2_vs_B1": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "pilot:P_vs_B0": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "pilot:B2_vs_B0": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "pilot:P_vs_SIM": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "pilot:P_vs_VOTE-P": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "pilot:B2_vs_VOTE-B2": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "heldout:P_vs_B2": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "heldout:P_vs_B1": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "heldout:B2_vs_B1": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "heldout:P_vs_B0": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "heldout:B2_vs_B0": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "heldout:P_vs_SIM": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "heldout:P_vs_VOTE-P": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "heldout:B2_vs_VOTE-B2": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  }
+ },
+ "utility": {
+  "B1": {
+   "issues": 0,
+   "with_admitted_usable_tests": 0,
+   "with_discriminating_test": 0,
+   "fallback": 0,
+   "mean_tokens": 0
+  },
+  "B2": {
+   "issues": 0,
+   "with_admitted_usable_tests": 0,
+   "with_discriminating_test": 0,
+   "fallback": 0,
+   "mean_tokens": 0
+  },
+  "P": {
+   "issues": 0,
+   "with_admitted_usable_tests": 0,
+   "with_discriminating_test": 0,
+   "fallback": 0,
+   "mean_tokens": 0
+  }
+ },
+ "arm_disagreement": 0,
+ "rows": []
+}

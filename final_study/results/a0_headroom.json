@@ -1,0 +1,123 @@
+{
+  "n_issues": 500,
+  "families": {
+    "SWE-agent": "20250225_sweagent_claude-3-7-sonnet",
+    "Agentless": "20241202_agentless-1.5_claude-3.5-sonnet-20241022",
+    "OpenHands": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022",
+    "AutoCodeRover": "20250122_autocoderover-v2.1-claude-3-5-sonnet-20241022",
+    "Moatless": "20250611_moatless_claude-4-sonnet-20250514"
+  },
+  "family_pairs": [
+    {
+      "pair": "SWE-agent vs Agentless",
+      "rate_a": 0.624,
+      "rate_b": 0.508,
+      "n0": 162,
+      "n1": 110,
+      "n2": 228,
+      "frac_exactly_one": 0.22
+    },
+    {
+      "pair": "SWE-agent vs OpenHands",
+      "rate_a": 0.624,
+      "rate_b": 0.53,
+      "n0": 165,
+      "n1": 93,
+      "n2": 242,
+      "frac_exactly_one": 0.186
+    },
+    {
+      "pair": "SWE-agent vs AutoCodeRover",
+      "rate_a": 0.624,
+      "rate_b": 0.516,
+      "n0": 165,
+      "n1": 100,
+      "n2": 235,
+      "frac_exactly_one": 0.2
+    },
+    {
+      "pair": "SWE-agent vs Moatless",
+      "rate_a": 0.624,
+      "rate_b": 0.708,
+      "n0": 125,
+      "n1": 84,
+      "n2": 291,
+      "frac_exactly_one": 0.168
+    },
+    {
+      "pair": "Agentless vs OpenHands",
+      "rate_a": 0.508,
+      "rate_b": 0.53,
+      "n0": 185,
+      "n1": 111,
+      "n2": 204,
+      "frac_exactly_one": 0.222
+    },
+    {
+      "pair": "Agentless vs AutoCodeRover",
+      "rate_a": 0.508,
+      "rate_b": 0.516,
+      "n0": 195,
+      "n1": 98,
+      "n2": 207,
+      "frac_exactly_one": 0.196
+    },
+    {
+      "pair": "Agentless vs Moatless",
+      "rate_a": 0.508,
+      "rate_b": 0.708,
+      "n0": 132,
+      "n1": 128,
+      "n2": 240,
+      "frac_exactly_one": 0.256
+    },
+    {
+      "pair": "OpenHands vs AutoCodeRover",
+      "rate_a": 0.53,
+      "rate_b": 0.516,
+      "n0": 186,
+      "n1": 105,
+      "n2": 209,
+      "frac_exactly_one": 0.21
+    },
+    {
+      "pair": "OpenHands vs Moatless",
+      "rate_a": 0.53,
+      "rate_b": 0.708,
+      "n0": 131,
+      "n1": 119,
+      "n2": 250,
+      "frac_exactly_one": 0.238
+    },
+    {
+      "pair": "AutoCodeRover vs Moatless",
+      "rate_a": 0.516,
+      "rate_b": 0.708,
+      "n0": 136,
+      "n1": 116,
+      "n2": 248,
+      "frac_exactly_one": 0.232
+    }
+  ],
+  "family_pairs_mean_exactly_one": 0.2128,
+  "all_systems": {
+    "n_systems": 135,
+    "n_pairs": 9045,
+    "median_exactly_one": 0.268,
+    "p10": 0.162,
+    "p90": 0.486
+  },
+  "strong_systems": {
+    "n_systems": 103,
+    "n_pairs": 5253,
+    "median_exactly_one": 0.23
+  },
+  "five_family_pool_k_correct": {
+    "0": 109,
+    "1": 54,
+    "2": 38,
+    "3": 54,
+    "4": 74,
+    "5": 171
+  }
+}

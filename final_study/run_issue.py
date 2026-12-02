@@ -1,0 +1,307 @@
+"""Per-issue pipeline for the final study.
+
+Arms: B1 (issue-only generation), B2 (candidate-aware generation), P (structured
+difference -> justified-expectation -> tests). Each LLM arm: <=2 generation calls
+(initial + one revision with execution feedback) + 1 blind review call, and a hard
+token cap per arm (TOKEN_CAP, counted from CLI usage receipts). Execution happens in the
+official SWE-bench image for the instance (rootless podman, --network none).
+
+Non-LLM arms computed later from the recorded executions (see analyze.py):
+B0 fixed order, SIM patch-consensus, VOTE behavioral consensus over 3 other systems' patches.
+
+Usage: python run_issue.py <instance_id> <out_dir>
+"""
+import concurrent.futures as cf, hashlib, json, os, pathlib, re, subprocess, sys, time, uuid
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import prompts as PR  # noqa
+
+MODEL = os.environ.get("SEL_MODEL", "claude-sonnet-5-5")
+TOKEN_CAP = int(os.environ.get("SEL_TOKEN_CAP", "60000"))
+MAX_TESTS = 3
+REPEATS = 2
+FN_TIMEOUT = 60
+PODMAN = ["podman", "--root", "/tmp/tbanerje/podroot", "--runroot", "/tmp/tbanerje/podrun"]
+CTX_CHARS = 48000
+CASES = HERE / "data" / "cases.jsonl"
+VERIFIED = HERE / "data" / "swebench_verified.jsonl"
+
+
+def log(*a):
+    print(time.strftime("%H:%M:%S"), *a, flush=True)
+
+
+# ---------------------------------------------------------------- LLM (Pro subscription via claude CLI)
+class RateLimited(Exception):
+    pass
+
+
+def llm(prompt, acct, label, outdir):
+    """One headless call, no tools, custom system prompt. Records full receipt."""
+    est = len(prompt) // 3 + 8000
+    if acct["tokens"] + est > TOKEN_CAP:
+        acct["skipped"].append(label)
+        return None
+    cmd = ["claude", "-p", "--model", MODEL, "--system-prompt", PR.SYSTEM, "--tools", "",
+           "--setting-sources", "", "--strict-mcp-config", "--no-session-persistence",
+           "--output-format", "json"]
+    for attempt in range(6):
+        p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=900, cwd="/tmp")
+        try:
+            d = json.loads(p.stdout)
+        except Exception:
+            d = {"is_error": True, "result": p.stdout[-2000:] + p.stderr[-2000:]}
+        txt = str(d.get("result", ""))
+        if d.get("is_error") and re.search(r"limit|rate|overloaded|529|429", txt, re.I):
+            wait = 600 * (attempt + 1)
+            log("rate/usage limit hit; sleeping", wait, txt[:200])
+            time.sleep(wait)
+            continue
+        break
+    else:
+        raise RateLimited(label)
+    u = d.get("usage", {}) or {}
+    toks = sum(int(u.get(k, 0) or 0) for k in
+               ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
+    acct["tokens"] += toks
+    acct["calls"] += 1
+    acct["list_usd"] += float(d.get("total_cost_usd", 0) or 0)
+    rec = {"label": label, "prompt": prompt, "response": d.get("result"), "usage": u, "tokens": toks,
+           "is_error": d.get("is_error", False), "model": MODEL}
+    with open(outdir / "llm_calls.jsonl", "a") as f:
+        f.write(json.dumps(rec) + "\n")
+    return None if d.get("is_error") else d.get("result", "")
+
+
+def extract(text, lang):
+    if not text:
+        return None
+    m = re.findall(r"```" + lang + r"\s*\n(.*?)```", text, re.S)
+    return m[-1] if m else None
+
+
+def test_names(module):
+    return re.findall(r"^def (test_\w+)\s*\(", module or "", re.M)[:MAX_TESTS]
+
+
+# ---------------------------------------------------------------- container
+class Box:
+    def __init__(self, iid):
+        self.image = "docker.io/swebench/sweb.eval.x86_64." + iid.replace("__", "_1776_").lower() + ":latest"
+        self.name = "sel_" + uuid.uuid4().hex[:10]
+        self.cur = None
+
+    def sh(self, cmd, timeout=600):
+        full = PODMAN + ["exec", self.name, "bash", "-lc",
+                         "source /opt/miniconda3/bin/activate testbed >/dev/null 2>&1; cd /testbed; " + cmd]
+        try:
+            p = subprocess.run(full, capture_output=True, text=True, timeout=timeout)
+            return p.returncode, p.stdout, p.stderr
+        except subprocess.TimeoutExpired:
+            return 124, "", "timeout"
+
+    def start(self):
+        for _ in range(3):
+            if subprocess.run(PODMAN + ["pull", "-q", self.image], capture_output=True).returncode == 0:
+                break
+            time.sleep(20)
+        subprocess.run(PODMAN + ["run", "-d", "--network", "none", "--name", self.name, self.image,
+                                 "sleep", "infinity"], check=True, capture_output=True)
+        self.sh("mkdir -p /selwork && git status --porcelain | head -3")
+        self.put(HERE / "container_runner.py", "/selwork/runner.py")
+
+    def put(self, src, dst):
+        subprocess.run(PODMAN + ["cp", str(src), f"{self.name}:{dst}"], check=True, capture_output=True)
+
+    def put_text(self, text, dst, tmpdir):
+        f = pathlib.Path(tmpdir) / ("x_" + uuid.uuid4().hex[:8])
+        f.write_text(text)
+        self.put(f, dst)
+        f.unlink()
+
+    def checkout(self, version, patch, tmpdir):
+        if self.cur == version:
+            return True
+        self.sh("git checkout -q -- . && git clean -fdq")
+        if patch:
+            self.put_text(patch, "/selwork/v.patch", tmpdir)
+            rc, o, e = self.sh("git apply -v /selwork/v.patch || patch --batch --fuzz=5 -p1 -i /selwork/v.patch")
+            if rc != 0:
+                self.cur = None
+                return False
+        self.cur = version
+        return True
+
+    def run_fn(self, module_path, fn):
+        rc, o, e = self.sh(f"timeout {FN_TIMEOUT} python /selwork/runner.py {module_path} {fn}",
+                           timeout=FN_TIMEOUT + 60)
+        m = re.search(r"^SELRESULT=(.*)$", o, re.M)
+        if m:
+            return json.loads(m.group(1))
+        return {"status": "timeout" if rc in (124, 137) else "crash", "exc_type": None,
+                "msg": (o[-200:] + e[-300:])}
+
+    def stop(self):
+        subprocess.run(PODMAN + ["rm", "-f", self.name], capture_output=True)
+
+
+def file_windows(box, patches):
+    """Original-code excerpts around every hunk touched by any candidate (non-test files)."""
+    spans = {}
+    for p in patches:
+        cur = None
+        for line in p.splitlines():
+            m = re.match(r"^diff --git a/(\S+)", line)
+            if m:
+                cur = m.group(1)
+                if re.search(r"(^|/)tests?/|test_[^/]*\.py$", cur) or not cur.endswith(".py"):
+                    cur = None
+                continue
+            m = re.match(r"^@@ -(\d+)(?:,(\d+))?", line)
+            if m and cur:
+                a, n = int(m.group(1)), int(m.group(2) or 1)
+                spans.setdefault(cur, []).append((max(1, a - 50), a + n + 50))
+    out, total = [], 0
+    for f, ss in spans.items():
+        rc, txt, _ = box.sh(f"cat -n {f} 2>/dev/null")
+        lines = txt.splitlines()
+        ss.sort()
+        merged = []
+        for a, b in ss:
+            if merged and a <= merged[-1][1] + 5:
+                merged[-1] = (merged[-1][0], max(b, merged[-1][1]))
+            else:
+                merged.append((a, b))
+        # module header (imports) + windows
+        chunk = [f"### {f}", "```python"] + lines[:30] + ["..."]
+        for a, b in merged:
+            chunk += lines[a - 1:b] + ["..."]
+        chunk.append("```")
+        s = "\n".join(chunk)
+        if total + len(s) > CTX_CHARS:
+            s = s[:max(0, CTX_CHARS - total)] + "\n...(truncated)\n```"
+        out.append(s)
+        total += len(s)
+        if total >= CTX_CHARS:
+            break
+    return "\n\n".join(out) if out else "(no Python source files touched)"
+
+
+def strip_tests(patch):
+    """Candidates shown to generators without any test-file hunks they may have added."""
+    parts = re.split(r"(?=^diff --git )", patch, flags=re.M)
+    keep = [p for p in parts if not re.search(r"^diff --git a/\S*(tests?/|test_)", p, re.M)]
+    return "".join(keep)
+
+
+def fmt_feedback(results, versions):
+    lines = []
+    for fn, per in results.items():
+        bits = []
+        for v in versions:
+            r = per.get(v, {})
+            s = r.get("status")
+            extra = f" {r.get('exc_type')}: {r.get('msg','')[:160]}" if s != "pass" else ""
+            bits.append(f"{v}={s}{extra}")
+        lines.append(f"- {fn}: " + " | ".join(bits))
+    return "\n".join(lines) or "(no test functions found)"
+
+
+# ---------------------------------------------------------------- main
+def main(iid, outdir):
+    outdir = pathlib.Path(outdir)
+    outdir.mkdir(parents=True, exist_ok=True)
+    if (outdir / "result.json").exists():
+        log(iid, "already done")
+        return
+    case = next(json.loads(l) for l in open(CASES) if json.loads(l)["instance_id"] == iid)
+    inst = next(json.loads(l) for l in open(VERIFIED) if json.loads(l)["instance_id"] == iid)
+    C = {c["id"]: c for c in case["candidates"]}
+    voters = {f"V{k+1}": v for k, v in enumerate(case["voters"])}
+    tmp = outdir / "tmp"
+    tmp.mkdir(exist_ok=True)
+    t0 = time.time()
+    box = Box(iid)
+    box.start()
+    lock = __import__("threading").Lock()
+    try:
+        ctx = file_windows(box, [c["patch"] for c in C.values()])
+        issue_block = PR.ISSUE_BLOCK.format(repo=inst["repo"], issue=inst["problem_statement"][:12000], context=ctx)
+        cand_block = PR.CAND_BLOCK.format(c1=strip_tests(C["C1"]["patch"])[:15000],
+                                          c2=strip_tests(C["C2"]["patch"])[:15000])
+        rules = PR.RUN_RULES.format(max_tests=MAX_TESTS)
+        versions = {"orig": None, "C1": C["C1"]["patch"], "C2": C["C2"]["patch"]}
+        apply_ok = {}
+
+        def execute(arm, tag, module, vers, reps=1):
+            path = f"/selwork/{arm}_{tag}.py"
+            res = {}
+            with lock:  # single container; serialize checkouts
+                box.put_text(module, path, tmp)
+                for v in vers:
+                    patch = versions.get(v) if v in versions else voters[v]["patch"]
+                    ok = box.checkout(v, patch, tmp)
+                    apply_ok[v] = ok
+                    for fn in test_names(module):
+                        for r in range(reps):
+                            out = box.run_fn(path, fn) if ok else {"status": "apply_error"}
+                            res.setdefault(fn, {}).setdefault(v, []).append(out)
+            return res
+
+        def first(res):
+            return {fn: {v: rs[0] for v, rs in per.items()} for fn, per in res.items()}
+
+        def arm_run(arm):
+            acct = {"tokens": 0, "calls": 0, "list_usd": 0.0, "skipped": []}
+            rec = {"arm": arm}
+            base = issue_block + ("" if arm == "B1" else cand_block) + rules
+            task = {"B1": PR.TASK_B1, "B2": PR.TASK_B2, "P": PR.TASK_P}[arm]
+            r1 = llm(base + task, acct, f"{arm}.gen1", outdir)
+            mod = extract(r1, "python")
+            if arm == "P":
+                rec["analysis"] = extract(r1, "json")
+            rec["module_r1"] = mod
+            if mod and test_names(mod):
+                fb_vers = ["orig"] if arm == "B1" else ["orig", "C1", "C2"]
+                fb = first(execute(arm, "r1", mod, fb_vers))
+                rec["feedback_r1"] = fb
+                rev = (PR.REVISE_B1 if arm == "B1" else PR.REVISE_CAND).format(feedback=fmt_feedback(fb, fb_vers))
+                r2 = llm(base + task + "\n## Your round-1 module\n```python\n" + mod + "\n```\n" + rev,
+                         acct, f"{arm}.gen2", outdir)
+                if r2 and r2.strip() != "KEEP":
+                    mod = extract(r2, "python") or mod
+            rec["module_final"] = mod
+            if not mod or not test_names(mod):
+                rec.update(acct=acct, admitted=[], final={})
+                return rec
+            rv = llm(PR.REVIEW.format(issue_block=issue_block, module=mod), acct, f"{arm}.review", outdir)
+            try:
+                dec = json.loads(extract(rv, "json"))["tests"]
+                rec["review"] = dec
+                rec["admitted"] = [d["name"] for d in dec if d.get("decision") == "ADMIT"]
+            except Exception:
+                rec["review"] = None
+                rec["admitted"] = []  # no valid review => nothing admitted (pre-registered)
+            rec["final"] = execute(arm, "final", mod, ["orig", "C1", "C2"], reps=REPEATS)
+            # expectation-free behavioral signatures on the 3 voter patches (1 rep)
+            rec["voters"] = execute(arm, "final", mod, list(voters), reps=1)
+            rec["acct"] = acct
+            return rec
+
+        with cf.ThreadPoolExecutor(3) as ex:
+            arms = dict(zip(["B1", "B2", "P"], ex.map(arm_run, ["B1", "B2", "P"])))
+        result = {"instance_id": iid, "repo": inst["repo"], "split": case.get("split"),
+                  "n_correct": case["n_correct"], "model": MODEL, "token_cap": TOKEN_CAP,
+                  "labels": {k: c["resolved"] for k, c in C.items()},
+                  "systems": {k: c["system"] for k, c in C.items()},
+                  "voter_systems": {k: v["system"] for k, v in voters.items()},
+                  "apply_ok": apply_ok, "arms": arms, "seconds": round(time.time() - t0, 1)}
+        (outdir / "result.json").write_text(json.dumps(result, indent=1))
+        log(iid, "done", result["seconds"], "s")
+    finally:
+        box.stop()
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])
