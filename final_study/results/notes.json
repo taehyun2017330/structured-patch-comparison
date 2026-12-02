@@ -1,17 +1,76 @@
-{"feedback": [
-  ["Measure how often exactly one candidate is correct", "done"],
-  ["Real multi-system pools, stratified 0/1/2 correct", "done"],
-  ["Cheap non-LLM baseline (patch-consensus vote)", "done"],
-  ["Divergence + vote baseline on generated inputs", "run"],
-  ["B1 / B2 / P on 24 pilot issues, see where they disagree", "run"],
-  ["Lower token cap: 250k to 60k per arm, matched across arms", "done"],
-  ["Pre-register one metric, run 60 held-out issues", "todo"],
-  ["Does P beat B2 at matched budget?", "todo"]
-],
-"items": [
+{
+ "items": [
   "03:00 Downloaded official results for 135 SWE-bench Verified systems and 5 systems' patches (public data, no cost).",
   "03:05 Exactly one candidate correct on 21% of issues across 10 real system pairs (median 27% over 9,045 pairs).",
   "03:09 Built 458 eligible Agentless vs OpenHands pairs (106 one-correct); 24-issue pilot + 60 held-out, stratified.",
   "03:10 No-LLM baselines on all 106 one-correct issues: fixed order 48.1%, patch-consensus vote 60.4%.",
-  "03:13 Smoke test started (sympy-23824): 9 model calls OK, executing in the official SWE-bench container."
-]}
+  "03:13 Smoke test started (sympy-23824): 9 model calls OK, executing in the official SWE-bench container.",
+  "03:15 Smoke test passed end to end (134 s; 17\u201324k tokens per arm, cap 60k). Tests reproduced the bug but did not separate the two candidates.",
+  "03:17 Pilot launched: 24 issues, 4 in parallel. Code pushed to branch final-study.",
+  "03:24 First 8 pilot issues clean: all patches apply, ~2 min per issue, 11\u201341k tokens per arm (cap 60k). ETAs moved up.",
+  "03:25 Added core metrics from the midterm plan: harmful rejection (a correct patch fails an admitted test) and bug reproduction (an admitted test fails on the original code).",
+  "03:26 Slides drafted with placeholders: https://claude.ai/artifact/2nX7UMM9TBTtvV7e26KjpU"
+ ],
+ "eta": {
+  "pilot": "~3:35am Wed",
+  "heldout": "~4:30am Wed"
+ },
+ "checklist": [
+  {
+   "item": "(1) Get past n = 1: run B1, B2, P cheaply on 20\u201330 issues and see where they disagree",
+   "detail": "24-issue stratified pilot of real pairs, all three arms",
+   "status": "run",
+   "eta": "~3:35am Wed"
+  },
+  {
+   "item": "(1) Lower the 250k-token cap",
+   "detail": "60k tokens per arm per issue, hard cap, identical across arms (smoke run used 17\u201324k)",
+   "status": "done"
+  },
+  {
+   "item": "(1) Scale the held-out set to at least 50 issues",
+   "detail": "60 held-out issues: 36 one-correct, 12 both, 12 neither",
+   "status": "todo",
+   "eta": "~4:30am Wed"
+  },
+  {
+   "item": "(1) Pre-register one metric: selection accuracy vs hidden tests where candidates differ",
+   "detail": "Accuracy on held-out one-correct issues, P vs B2, sign test. Committed to GitHub before held-out runs",
+   "status": "todo",
+   "eta": "~3:40am Wed"
+  },
+  {
+   "item": "(2) Use real candidate pools, not the developer reference patch",
+   "detail": "Agentless-1.5 vs OpenHands-2.1 submissions; voters SWE-agent, AutoCodeRover, Moatless. CodeMonkeys Verified patches are not public",
+   "status": "done"
+  },
+  {
+   "item": "(2) Stratify by how many candidates pass hidden tests (0/1/2)",
+   "detail": "458 eligible pairs: 175 / 106 / 177; official SWE-bench reports as labels",
+   "status": "done"
+  },
+  {
+   "item": "(3) Beat B2 at a matched budget",
+   "detail": "Same model, calls, token cap, test count and reviewer for B2 and P",
+   "status": "todo",
+   "eta": "~4:30am Wed"
+  },
+  {
+   "item": "(3) Cheap non-LLM baseline that finds divergent inputs and votes",
+   "detail": "SIM (patch-consensus vote, no LLM): 60.4% vs 48.1% fixed order. VOTE (behavior vote over 3 other systems on generated inputs, no expected values) running",
+   "status": "run",
+   "eta": "~3:35am Wed"
+  },
+  {
+   "item": "(3) Show what justified expectations add",
+   "detail": "P vs VOTE-P (same inputs, expectations vs majority vote) and the no-review ablation",
+   "status": "todo",
+   "eta": "~4:30am Wed"
+  },
+  {
+   "item": "First: how often is exactly one candidate correct in real pairs?",
+   "detail": "21% across 10 real system pairs (17\u201326%); median 27% over 9,045 pairs",
+   "status": "done"
+  }
+ ]
+}
