@@ -47,8 +47,9 @@ pre-registered held-out comparison on 36 decisive issues, structured difference 
 (P) selected correctly 29 times and candidate-aware generation (B2) 28 times (2 wins, 1 loss; sign test $p=1.0$), so
 we detect no benefit of the structured analysis. All LLM test generators beat fixed order (18 of 36) and patch
 consensus (17 of 36), an expectation-free behavioral vote matched them (31 of 36), and removing the blind assertion
-reviewer raised B2 to 33 of 36. \pending{cross-model replication with Qwen3-Coder-30B, gpt-oss-120b and Devstral, and
-three further system pairs, ETA Wed Dec 2, 7am}
+reviewer raised B2 to 33 of 36. With open-weights generators (Qwen3-Coder-30B, Devstral) and across four
+candidate pairs (399 decisive issues), P and B2 remain indistinguishable (16--13), and selection is limited by whether
+generated tests run at all. \pending{gpt-oss-120b and Sonnet extension set, ETA Wed Dec 2, 7am}
 \end{abstract}
 
 % =====================================================================================
@@ -177,7 +178,15 @@ Table~\ref{tab:headroom} stratifies ten pairs of real systems on all 500 Verifie
 correct on 16.8--25.6\% of issues (mean 21.3\%). Over all 9{,}045 pairs of the 135 Verified submissions the median is
 26.8\% (10th--90th percentile 16.2--48.6\%), and 23.0\% among the 103 submissions resolving at least 40\%. For our
 Agentless/OpenHands pool, a perfect selector would resolve 61.8\% of eligible issues against 49.8\% for fixed order:
-the entire achievable gain is about 12 points of resolve rate, concentrated on 106 issues.
+the entire achievable gain is about 12 points of resolve rate, concentrated on 106 issues (Figure~\ref{fig:headroom}).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.82\linewidth]{figs/fig_headroom.pdf}
+\caption{Share of SWE-bench Verified issues with 0, 1 or 2 correct candidates for ten pairs of real repair systems.
+A selector can only change the outcome on the dark-blue share.}
+\label{fig:headroom}
+\end{figure}
 
 \begin{table}[h]
 \centering\small
@@ -243,7 +252,15 @@ On the 36 held-out issues where exactly one candidate is correct, P selected the
 Wilson 95\% CI 65.0--90.2\%) and B2 28 times (77.8\%, CI 61.9--88.3\%). The two arms disagreed on only three issues:
 P was right on \texttt{django-11333} and \texttt{pytest-7236}, B2 on \texttt{scikit-learn-14629} (2--1, exact sign test
 $p=1.0$). \textbf{The pre-registered comparison therefore finds no detectable benefit of structured difference analysis
-over candidate-aware generation at a matched budget.}
+over candidate-aware generation at a matched budget} (Figure~\ref{fig:heldout}).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.82\linewidth]{figs/fig_heldout.pdf}
+\caption{Pre-registered held-out result (Claude Sonnet 5.5): correct selections on the 36 issues where exactly one
+candidate passes the hidden tests, with 95\% Wilson intervals. P (blue) vs B2 (black) is the primary comparison.}
+\label{fig:heldout}
+\end{figure}
 
 The secondary comparisons are clearer. Every LLM arm beat fixed order (18/36, 50.0\%) and patch consensus (17/36): P vs
 B0 was 11--0 ($p=0.001$) and P vs SIM 16--4 ($p=0.012$). Issue-only B1 was correct 30 times, so access to the candidate
@@ -287,14 +304,78 @@ candidate and fails on the other. Token cap: 60k per arm per issue.}
 \label{tab:util}
 \end{table}
 
-\para{Second generator.}
-We repeat B1, B2 and P with an open-weights generator, Qwen3-Coder-30B-A3B in FP8 \citep{qwen2025coder}, served
-with vLLM \citep{kwon2023vllm} on one H100, on the same 60 held-out issues and the 58-issue extension set, with the same
-prompts, budget and selection rule. \pending{results, ETA Wed Dec 2, 7am}
+\para{Other generators.}
+We repeated B1, B2 and P with three open-weights generators served with vLLM \citep{kwon2023vllm} on H100s, using the
+same prompts, budget, reviewer prompt and selection rule (the open model also acts as reviewer): Qwen3-Coder-30B-A3B in
+FP8 \citep{qwen2025coder}, Devstral-Small-2507 and gpt-oss-120b. Figure~\ref{fig:models} shows the held-out decisive
+issues. With Sonnet, generated tests lift selection from 50\% to about 80\%. With Qwen and Devstral selection stays near
+chance (Qwen B2 19/33, P 18/33; Devstral 18/36 for both). The reason is executability: Sonnet's admitted tests ran
+cleanly on both candidates for 55--56 of 60 held-out issues, Qwen's for 34--37 of 52 and Devstral's for 34--39 of 60,
+and a test that separated the candidates existed on about half of Sonnet's issues but under a quarter of the open
+models'. Django tests without migrated tables and imports of non-existent modules dominate the failures.
+\pending{gpt-oss-120b, ETA Wed Dec 2, 6am}
 
-\para{Example.}
-\pending{One held-out issue where P and B2 disagree, with the justified expectation that decided it. Chosen after the
-held-out run, ETA Wed Dec 2, 10am.}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.82\linewidth]{figs/fig_models.pdf}
+\caption{Correct selections on held-out decisive issues by generator. Dashed line: chance. Qwen covers the 33
+decisive issues whose runs had finished at the time of writing.}
+\label{fig:models}
+\end{figure}
+
+\para{Other system pairs.}
+To test whether the result depends on the Agentless/OpenHands pair, we ran Qwen on every decisive issue of three more
+pairs and on the 58 remaining decisive issues of the primary pair (Table~\ref{tab:pairs}). Across 399 decisive issues P
+and B2 disagreed on 29, splitting 16--13 (sign test $p=0.71$); the direction flips between pairs (P ahead 10--3 on
+SWE-agent vs Agentless, behind 2--4 on OpenHands vs Moatless). With this weaker generator, the model-free patch-consensus
+vote (SIM, 239/399) beat every LLM arm (B1 233, P 228, B2 225), and fixed order got 187.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Pair (Qwen3-Coder-30B) & Decisive & B0 & SIM & B1 & B2 & P & P vs B2 \\
+\midrule
+Agentless vs OpenHands, held-out & 33  & 17 & 15 & 18 & 19 & 18 & 0--1 \\
+Agentless vs OpenHands, extension & 57 & 25 & 39 & 34 & 35 & 31 & 1--5 \\
+SWE-agent vs Moatless   & 80  & 43 & 45 & 45 & 42 & 44 & 2--0 \\
+SWE-agent vs Agentless  & 107 & 51 & 65 & 69 & 64 & 71 & 10--3 \\
+OpenHands vs Moatless   & 113 & 45 & 69 & 60 & 58 & 56 & 2--4 \\
+\midrule
+All (with pilot)        & 399 & 187 & 239 & 233 & 225 & 228 & 16--13 \\
+\bottomrule
+\end{tabular}
+\caption{Correct selections with Qwen3-Coder-30B as generator, by candidate pair (exploratory, declared before the runs).}
+\label{tab:pairs}
+\end{table}
+
+\para{Why selections go wrong.}
+We classified every wrong selection on a decisive issue (Figure~\ref{fig:failures}). With Sonnet, most of B2's and P's
+errors (5 of 8 and 5 of 7) are cases where a usable test separated the candidates \emph{in the right direction} but the
+reviewer withheld it; only one error came from an admitted test that favored the wrong patch. With the open models, the
+dominant causes are tests that do not run and tests that never separate the candidates. Misleading tests are rare for
+every generator, so the expected values the models write are mostly right; the losses come from tests that are missing,
+broken or filtered out. Sonnet's cost per correct pick was 27.6k tokens for B1, 34.6k for B2 and 34.7k for P.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.82\linewidth]{figs/fig_failures.pdf}
+\caption{Wrong selections on decisive issues, by cause. Sonnet: held-out; Qwen: all decisive sets pooled; Devstral:
+held-out.}
+\label{fig:failures}
+\end{figure}
+
+\para{Example: when the justification matters.}
+On \texttt{django-11333} the issue asks that \texttt{get\_resolver(None)} and
+\texttt{get\_resolver(settings.ROOT\_URLCONF)} share one cached resolver. Agentless (C1, incorrect per the hidden tests)
+removes \texttt{@lru\_cache} from \texttt{get\_resolver} but leaves \texttt{clear\_url\_caches()} calling
+\texttt{get\_resolver.cache\_clear()}, so clearing the URL caches now raises \texttt{AttributeError}. B2 wrote a test
+that exercises \texttt{clear\_url\_caches()}, but the reviewer withheld it because ``the issue does not specify it'';
+with no separating test left, B2 fell back to C1. P's analysis listed exactly this difference and justified the
+expectation from the original code: ``\texttt{clear\_url\_caches()} is an existing public function whose contract is to
+clear the URL caches \ldots\ the issue does not ask to break it.'' The reviewer admitted P's test, which raised on C1 and
+passed on C2, and P selected correctly. This is the mechanism P was designed for; on the held-out set it decided two
+issues and lost one.
 
 % =====================================================================================
 \section*{Discussion}
@@ -316,9 +397,10 @@ wide intervals; a single discordant issue moves accuracy by 2.8 points. Labels c
 which themselves miss some incorrect patches \citep{wang2025solved}. The voting baselines depend on which voter systems
 are available. The pilot showed the reviewer can withhold the only discriminating test.
 
-\para{Next steps toward the final version.}
-\pending{fill as runs finish}: second generator (Qwen3-Coder-30B), 58-issue extension set, a second system pair
-(SWE-agent vs Moatless), reviewer trade-off analysis, and a failure analysis of every issue where the arms disagree.
+\para{Remaining work for the final version.}
+Finish the gpt-oss-120b and Sonnet extension runs, the Qwen repeats (run-to-run variation) and the 20k/35k token-budget
+sweep, and the test-validity audit of admitted tests against the developer fix (evaluation only).
+\pending{ETA Wed Dec 2, 7am}
 
 % =====================================================================================
 \para{Reproducibility.}

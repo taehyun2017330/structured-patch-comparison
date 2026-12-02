@@ -209,7 +209,9 @@ class Box:
     def stop(self):
         subprocess.run(PODMAN + ["rm", "-f", self.name], capture_output=True)
         # free /tmp: each instance image is used by exactly one issue
-        subprocess.run(PODMAN + ["rmi", "-f", self.image], capture_output=True)
+        # no -f: a forced rmi also kills other containers using the same image (same issue run by another
+        # experiment on this node); a plain rmi just fails while the image is in use
+        subprocess.run(PODMAN + ["rmi", self.image], capture_output=True)
 
 
 def file_windows(box, patches):
