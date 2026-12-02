@@ -15,7 +15,7 @@ sys.path.insert(0, str(HERE))
 from analyze import usable_tests, select_tests  # noqa
 
 RUNS = pathlib.Path("/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs")
-SPLITS = ["heldout", "heldout_qwen", "heldout_devstral-small", "heldout_gpt-oss-120b",
+SPLITS = ["heldout", "pair3_sonnet", "pair4_sonnet", "heldout_qwen", "heldout_devstral-small", "heldout_gpt-oss-120b",
           "ext_qwen", "pair2_qwen", "pair3_qwen", "pair4_qwen"]
 ARMS = ["B1", "B2", "P"]
 

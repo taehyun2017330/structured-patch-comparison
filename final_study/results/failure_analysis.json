@@ -26,6 +26,61 @@
    "P": 34681
   }
  },
+ "pair3_sonnet": {
+  "n_decisive": 108,
+  "categories": {
+   "B1": {
+    "correct": 89,
+    "withheld": 4,
+    "no_separation": 13,
+    "misled": 2
+   },
+   "B2": {
+    "correct": 97,
+    "no_separation": 7,
+    "withheld": 3,
+    "misled": 1
+   },
+   "P": {
+    "correct": 92,
+    "no_separation": 13,
+    "withheld": 2,
+    "misled": 1
+   }
+  },
+  "tokens_per_correct_pick": {
+   "B1": 26049,
+   "B2": 27348,
+   "P": 30265
+  }
+ },
+ "pair4_sonnet": {
+  "n_decisive": 114,
+  "categories": {
+   "B1": {
+    "correct": 82,
+    "no_separation": 27,
+    "withheld": 5
+   },
+   "B2": {
+    "correct": 92,
+    "no_separation": 12,
+    "withheld": 8,
+    "misled": 2
+   },
+   "P": {
+    "correct": 85,
+    "misled": 6,
+    "withheld": 13,
+    "no_separation": 10
+   }
+  },
+  "tokens_per_correct_pick": {
+   "B1": 29340,
+   "B2": 32669,
+   "P": 36685
+  }
+ },
  "heldout_qwen": {
   "n_decisive": 36,
   "categories": {

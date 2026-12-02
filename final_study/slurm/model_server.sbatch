@@ -4,7 +4,7 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=96G
 #SBATCH --time=12:00:00
-#SBATCH --output=/fs/nexus-scratch/tbanerje/patchsel/logs/srv-%x-%j.out
+#SBATCH --output=/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs/slurm_logs/srv-%x-%j.out
 # Generic vLLM server: HF_MODEL (repo id), NAME (served name), EXTRA (extra vllm args).
 # Registers its URL at vllm_urls/$NAME/$SLURM_JOB_ID.url once healthy; removed on exit.
 set -u

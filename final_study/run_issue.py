@@ -20,6 +20,7 @@ import prompts as PR  # noqa
 MODEL = os.environ.get("SEL_MODEL", "claude-sonnet-5-5")
 TOKEN_CAP = int(os.environ.get("SEL_TOKEN_CAP", "60000"))
 MAX_TESTS = 3
+POOL5 = os.environ.get("SEL_POOL5") == "1"  # exploratory: generators see and tests run on all five candidates
 REPEATS = 2
 FN_TIMEOUT = 60
 PODMAN = ["podman", "--root", os.environ.get("SEL_PODROOT", "/tmp/tbanerje/podroot"),
@@ -313,6 +314,12 @@ def _main(iid, outdir):
                                           c2=strip_tests(C["C2"]["patch"])[:15000])
         rules = PR.RUN_RULES.format(max_tests=MAX_TESTS)
         versions = {"orig": None, "C1": C["C1"]["patch"], "C2": C["C2"]["patch"]}
+        pool = ["C1", "C2"]
+        if POOL5:  # voters become candidates C3..C5 (fixed order), shown to the generator
+            for k, v in enumerate(case["voters"], 3):
+                versions[f"C{k}"] = v["patch"]
+            pool = [k for k in versions if k != "orig"]
+            cand_block = PR.cand_block_n([strip_tests(versions[k])[:9000] for k in pool])
         apply_ok = {}
 
         def execute(arm, tag, module, vers, reps=1):
@@ -337,17 +344,19 @@ def _main(iid, outdir):
             acct = {"tokens": 0, "calls": 0, "list_usd": 0.0, "skipped": []}
             rec = {"arm": arm}
             base = issue_block + ("" if arm == "B1" else cand_block) + rules
-            task = {"B1": PR.TASK_B1, "B2": PR.TASK_B2, "P": PR.TASK_P}[arm]
+            task = {"B1": PR.TASK_B1, "B2": PR.TASK_B2_N if POOL5 else PR.TASK_B2,
+                    "P": PR.TASK_P_N if POOL5 else PR.TASK_P}[arm]
             r1 = llm(base + task, acct, f"{arm}.gen1", outdir)
             mod = extract(r1, "python")
             if arm == "P":
                 rec["analysis"] = extract(r1, "json")
             rec["module_r1"] = mod
             if mod and test_names(mod):
-                fb_vers = ["orig"] if arm == "B1" else ["orig", "C1", "C2"]
+                fb_vers = ["orig"] if arm == "B1" else ["orig"] + pool
                 fb = first(execute(arm, "r1", mod, fb_vers))
                 rec["feedback_r1"] = fb
-                rev = (PR.REVISE_B1 if arm == "B1" else PR.REVISE_CAND).format(feedback=fmt_feedback(fb, fb_vers))
+                rev = (PR.REVISE_B1 if arm == "B1" else (PR.REVISE_CAND_N if POOL5 else PR.REVISE_CAND)).format(
+                    feedback=fmt_feedback(fb, fb_vers))
                 r2 = llm(base + task + "\n## Your round-1 module\n```python\n" + mod + "\n```\n" + rev,
                          acct, f"{arm}.gen2", outdir)
                 if r2 and r2.strip() != "KEEP":
@@ -364,14 +373,15 @@ def _main(iid, outdir):
             except Exception:
                 rec["review"] = None
                 rec["admitted"] = []  # no valid review => nothing admitted (pre-registered)
-            rec["final"] = execute(arm, "final", mod, ["orig", "C1", "C2"], reps=REPEATS)
-            # expectation-free behavioral signatures on the 3 voter patches (1 rep)
-            rec["voters"] = execute(arm, "final", mod, list(voters), reps=1)
+            rec["final"] = execute(arm, "final", mod, ["orig"] + pool, reps=REPEATS)
+            if not POOL5:  # expectation-free behavioral signatures on the 3 voter patches (1 rep)
+                rec["voters"] = execute(arm, "final", mod, list(voters), reps=1)
             rec["acct"] = acct
             return rec
 
+        arm_names = ["B2", "P"] if POOL5 else ["B1", "B2", "P"]  # B1 never sees candidates: reuse pair-mode B1
         with cf.ThreadPoolExecutor(3) as ex:
-            arms = dict(zip(["B1", "B2", "P"], ex.map(arm_run, ["B1", "B2", "P"])))
+            arms = dict(zip(arm_names, ex.map(arm_run, arm_names)))
         # Evaluation only (after every arm has finished and its selection inputs are fixed): run each arm's
         # final tests once on the developer patch. A test failing there encodes an unjustified expectation.
         versions["gold"] = inst["patch"]
@@ -383,6 +393,7 @@ def _main(iid, outdir):
                   "labels": {k: c["resolved"] for k, c in C.items()},
                   "systems": {k: c["system"] for k, c in C.items()},
                   "voter_systems": {k: v["system"] for k, v in voters.items()},
+                  "pool5": POOL5,
                   "apply_ok": apply_ok, "arms": arms, "seconds": round(time.time() - t0, 1), "image": box.image}
         (outdir / "result.json").write_text(json.dumps(result, indent=1))
         log(iid, "done", result["seconds"], "s")

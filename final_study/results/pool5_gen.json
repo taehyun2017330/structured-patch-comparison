@@ -1,0 +1,36 @@
+{
+ "gpt-oss-120b": {
+  "correct_picks": {
+   "issues": 42,
+   "first": 19,
+   "oracle": 42,
+   "B25": 20,
+   "B25-norev": 23,
+   "P5": 20,
+   "P5-norev": 26
+  },
+  "correct_patches_failing_a_test": {
+   "B25": 6,
+   "B25-norev": 44,
+   "P5": 4,
+   "P5-norev": 29
+  }
+ },
+ "qwen3-coder-30b": {
+  "correct_picks": {
+   "issues": 42,
+   "first": 19,
+   "oracle": 42,
+   "B25": 19,
+   "B25-norev": 20,
+   "P5": 20,
+   "P5-norev": 20
+  },
+  "correct_patches_failing_a_test": {
+   "B25": 27,
+   "B25-norev": 29,
+   "P5": 21,
+   "P5-norev": 25
+  }
+ }
+}

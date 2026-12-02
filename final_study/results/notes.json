@@ -32,7 +32,15 @@
   "05:37 Retries done: Qwen held-out 60/60, pilot 24/24, extension 58/58. Sonnet extension 58/58: B2 52, P 51, B1 50, SIM 40, B0 25.",
   "05:40 Sonnet pooled over 94 decisive issues: P 80 = B2 80. Qwen pooled over 408: P vs B2 16\u201313 (+0.7, CI \u22121.8 to +3.3).",
   "05:40 Contamination probe: Sonnet partly recalls developer fixes (mean similarity 0.51) but selection accuracy is the same with or without recall. Image check: 267/267 identical.",
-  "05:41 vLLM servers released. Validity backfill running (706 issues); Sonnet on pairs 3\u20134 + held-out repeat running."
+  "05:41 vLLM servers released. Validity backfill running (706 issues); Sonnet on pairs 3\u20134 + held-out repeat running.",
+  "07:28 All runs finished (sweep done).",
+  "12:55 Sonnet repeats: P one issue ahead of B2 in all three held-out runs (29/28, 30/29, 29/28).",
+  "12:55 Sonnet on two new pairs (222 issues): B2 189, P 177. P won 3 and lost 15 disagreements (p = 0.008). P's tests tell the patches apart less often.",
+  "12:55 Tie-break rule on the new pairs: no gain for B2 (189), P 177 to 185, B1 171 to 176.",
+  "12:55 All 796 issue-runs pooled: P \u2212 B2 = \u22120.6 points (CI \u22122.6 to 1.4).",
+  "12:55 Existing-test baselines (no model): 57 and 53 of 106, against 51 for the first patch. Existing tests tell the patches apart on only 25 issues.",
+  "12:55 Validity: 97.2% of P's admitted Sonnet tests pass on the developer's fix, 96.2% for B2, 94.8% for B1. Withheld tests pass less often.",
+  "12:55 Report and slides updated. No pending results remain."
  ],
  "eta": {
   "pilot": "done",
@@ -42,8 +50,7 @@
   {
    "item": "(1) Get past n = 1: run B1, B2, P cheaply on 20\u201330 issues and see where they disagree",
    "detail": "24-issue pilot: 20 done (4 matplotlib retrying). Arms disagree on 6/20; one-correct: B1 9/10, B2 10/10, P 10/10, B0 7/10",
-   "status": "done",
-   "eta": "~3:35am Wed"
+   "status": "done"
   },
   {
    "item": "(1) Lower the 250k-token cap",
@@ -53,14 +60,12 @@
   {
    "item": "(1) Scale the held-out set to at least 50 issues",
    "detail": "60 held-out issues done (36 decisive). Qwen + 3 more pairs running for breadth",
-   "status": "done",
-   "eta": "~4:30am Wed"
+   "status": "done"
   },
   {
    "item": "(1) Pre-register one metric: selection accuracy vs hidden tests where candidates differ",
    "detail": "Committed b620b3a at 03:33, before the first held-out issue. Primary: P vs B2 accuracy on 36 held-out one-correct issues",
-   "status": "done",
-   "eta": "~3:40am Wed"
+   "status": "done"
   },
   {
    "item": "(2) Use real candidate pools, not the developer reference patch",
@@ -75,20 +80,17 @@
   {
    "item": "(3) Beat B2 at a matched budget",
    "detail": "No: P 29/36 vs B2 28/36, wins\u2013losses 2\u20131, sign test p = 1.0. Both beat fixed order (18/36)",
-   "status": "done",
-   "eta": "~4:30am Wed"
+   "status": "done"
   },
   {
    "item": "(3) Cheap non-LLM baseline that finds divergent inputs and votes",
    "detail": "SIM (no LLM): 60.4% on all 106. VOTE (behavior vote over 3 other systems, no expected values): 10/10 on pilot with B2 inputs",
-   "status": "done",
-   "eta": "~3:35am Wed"
+   "status": "done"
   },
   {
    "item": "(3) Show what justified expectations add",
    "detail": "P vs VOTE-P (same inputs, no expectations): 29 vs 29 (4\u20134). Blind review costs B2 5 correct picks (33 \u2192 28)",
-   "status": "done",
-   "eta": "~4:30am Wed"
+   "status": "done"
   },
   {
    "item": "First: how often is exactly one candidate correct in real pairs?",
@@ -98,14 +100,12 @@
   {
    "item": "Extra: more model families and system pairs",
    "detail": "Qwen: 399 decisive issues across 4 pairs, P vs B2 16\u201313 (p=0.71); SIM 239 > B1 233 > P 228 > B2 225. Devstral held-out: P 18 = B2 18 of 36. gpt-oss running",
-   "status": "run",
-   "eta": "~6am Wed"
+   "status": "done"
   },
   {
    "item": "Test validity vs developer fix (proposal metric)",
    "detail": "Admitted tests run on the official fix after selection, evaluation only",
-   "status": "run",
-   "eta": "~7am Wed"
+   "status": "done"
   },
   {
    "item": "Failure analysis + figures",
@@ -125,8 +125,7 @@
   {
    "item": "Review-driven experiments",
    "detail": "Done: hybrid selector, Qwen repeats, budget sweep, gpt-oss, contamination probe, image check. Running: Sonnet on pairs 3\u20134 + held-out repeat, validity audit",
-   "status": "run",
-   "eta": "~9am Wed"
+   "status": "done"
   }
  ]
 }

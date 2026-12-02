@@ -14,18 +14,23 @@ for o in OUTS:
 INK, INK2, GRID = "#191919", "#666666", "#e5e5ea"
 BLUE, LBLUE, GREY, LGREY = "#257de0", "#a8cdf5", "#8e8e93", "#d2d2d7"
 CAT = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]  # reference order
+import os
+SLIDE = os.environ.get("FIG_SLIDE") == "1"  # slide versions: larger text, slide background
 plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
                      "font.size": 9, "axes.edgecolor": GRID, "axes.labelcolor": INK2, "xtick.color": INK2,
                      "ytick.color": INK2, "text.color": INK, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.titlesize": 10, "axes.titleweight": "bold", "axes.titlelocation": "left",
                      "legend.frameon": False, "pdf.fonttype": 42})
+if SLIDE:
+    plt.rcParams.update({"font.size": 11, "figure.facecolor": "#FBFBFD", "axes.facecolor": "#FBFBFD",
+                         "savefig.facecolor": "#FBFBFD"})
 
 
 def save(fig, name):
     fig.tight_layout()
     for o in OUTS:
         fig.savefig(o / f"{name}.pdf")
-        fig.savefig(o / f"{name}.png", dpi=180)
+        fig.savefig(o / f"{name}.png", dpi=300 if SLIDE else 180)
     plt.close(fig)
 
 
@@ -113,8 +118,9 @@ w = 0.18
 for i, (m, s) in enumerate(models):
     b = sel["by"][s + "/1"]
     for j, (a, c, lab) in enumerate(arms):
-        v = 100 * b[a]["k"] / b[a]["n"]
+        v = 100 * b[a]["k"] / b[a]["n"]; lo, hi = wilson(b[a]["k"], b[a]["n"])
         ax.bar(i + (j - 1.5) * w, v, width=w - 0.02, color=c, label=lab if i == 0 else None)
+        ax.plot([i + (j - 1.5) * w] * 2, [100 * lo, 100 * hi], color=INK2, lw=0.8)
 ax.axhline(50, color=INK2, lw=0.8, ls=(0, (3, 3)))
 ax.set_xticks(range(len(models)), [f"{m}\nn = {sel['by'][s + '/1']['B0']['n']}" for m, s in models])
 ax.set_ylim(0, 100); ax.set_ylabel("% correct picks")

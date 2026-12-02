@@ -108,3 +108,23 @@ expectation is a guess about unspecified behavior, depends on one particular imp
 (e.g. exact wording of a message the issue does not specify), or tests something unrelated.
 Return only a ```json block: {{"tests":[{{"name":"test_x","decision":"ADMIT"|"WITHHOLD","reason":"..."}}]}}
 """
+
+
+# ---- Exploratory five-candidate mode (SEL_POOL5=1): same wording, N anonymous candidates ----
+def cand_block_n(patches):
+    parts = [f"## {len(patches)} anonymous candidate fixes (unverified; any number may be correct)"]
+    for k, p in enumerate(patches, 1):
+        parts.append(f"### Candidate {k}\n```diff\n{p}\n```")
+    return "\n".join(parts) + "\n"
+
+
+TASK_B2_N = """\
+## Task
+Write tests that check whether a fix correctly resolves the issue, focusing on inputs where the
+candidates may behave differently so the tests can tell correct candidates from incorrect ones.
+Return one ```python block containing the complete test module and nothing else.
+"""
+
+TASK_P_N = TASK_P.replace("between Candidate 1 and Candidate 2", "among the candidates")
+
+REVISE_CAND_N = REVISE_CAND.replace("on the original code and on both candidates", "on the original code and on every candidate")

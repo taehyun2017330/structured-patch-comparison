@@ -192,5 +192,8 @@ document.getElementById("log").innerHTML = (D.notes.items || []).slice().reverse
 """
 
 out = ROOT / "dashboard.html"
-out.write_text(TEMPLATE.replace("__DATA__", json.dumps(data).replace("</", "<\\/")))
+HEAD = ('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">\n')
+out.write_text(HEAD + TEMPLATE.replace("<style>", "<style>", 1).replace("__DATA__", json.dumps(data).replace("</", "<\\/"))
+               .replace('</style>\n', '</style>\n</head><body>\n', 1) + "\n</body></html>\n")
 print(out)

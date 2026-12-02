@@ -268,13 +268,13 @@
   }
  },
  "calls": {
-  "total": 8279,
-  "tokens": 53460085,
+  "total": 11687,
+  "tokens": 81654277,
   "by_model": {
-   "claude-sonnet-5-5": 1591,
-   "qwen3-coder-30b": 5649,
+   "claude-sonnet-5-5": 4336,
+   "qwen3-coder-30b": 5965,
    "devstral-small": 504,
-   "gpt-oss-120b": 535
+   "gpt-oss-120b": 882
   }
  }
 }

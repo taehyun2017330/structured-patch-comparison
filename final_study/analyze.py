@@ -19,7 +19,7 @@ RUNS = pathlib.Path("/fs/nexus-projects/Generative_Detection/workspace/courses/f
 ARMS = ["B1", "B2", "P"]
 SPLITS = ["pilot", "heldout", "ext", "pilot_qwen", "heldout_qwen", "ext_qwen", "pair2_qwen", "pair3_qwen", "pair4_qwen",
           "heldout_gpt-oss-120b", "heldout_devstral-small", "heldout_qwen_r2", "heldout_qwen_r3",
-          "heldout_qwen_cap20k", "heldout_qwen_cap35k", "heldout_r2", "pair3_sonnet", "pair4_sonnet"]
+          "heldout_qwen_cap20k", "heldout_qwen_cap35k", "heldout_r2", "heldout_r3", "pair3_sonnet", "pair4_sonnet"]
 BAD = {"error", "collect_error", "timeout", "crash", "apply_error"}
 
 

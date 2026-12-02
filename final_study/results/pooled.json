@@ -1,0 +1,36 @@
+{
+ "issue_runs": 796,
+ "distinct_issues": 408,
+ "P_minus_B2_pts": -0.63,
+ "ci95_cluster_bootstrap": [
+  -2.57,
+  1.38
+ ],
+ "discordant": [
+  28,
+  33
+ ],
+ "p_sign": 0.609,
+ "per_generator": {
+  "Sonnet": {
+   "n": 316,
+   "P": 257,
+   "B2": 269
+  },
+  "Qwen": {
+   "n": 408,
+   "P": 234,
+   "B2": 231
+  },
+  "gpt-oss": {
+   "n": 36,
+   "P": 22,
+   "B2": 18
+  },
+  "Devstral": {
+   "n": 36,
+   "P": 18,
+   "B2": 18
+  }
+ }
+}

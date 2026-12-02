@@ -20,3 +20,28 @@ SWE-bench/experiments `results.json`, per-patch `patch.diff`/`report.json` from 
 Model: Claude Sonnet 5.5 via the `claude` CLI (no tools, custom system prompt). Correctness labels
 are the official per-patch SWE-bench reports and are never shown to generators or the reviewer.
 Environment: conda env `patchsel` (Python 3.11).
+
+## Reproduce every number in the report
+
+All commands from `final_study/`, in conda env `patchsel`. Runs (model calls) are separate from analysis; the analysis
+scripts read only the recorded runs.
+
+| Report item | Command | Output |
+|---|---|---|
+| Table 2 / Fig. 2 (selection headroom) | `python scripts/a0_oracle_headroom.py` | `results/a0_headroom.json` |
+| Model-free baselines (B0, SIM) | `python scripts/a1_static_baselines.py` | `results/a1_static_baselines.json` |
+| Table 3, Fig. 3, held-out CIs, Table 4 (test utility) | `python analyze.py` | `results/selection_results.json` |
+| Paired-difference CIs, RQ1, no-review, compute | `python scripts/review_stats.py` | `results/review_stats.json` |
+| Table 5 (pairs), Fig. 4 (models) | `python analyze.py` | same |
+| Fig. 6 (failure causes), cost per correct pick | `python scripts/failure_analysis.py` | `results/failure_analysis.json` |
+| Run-to-run variation, Fig. 5 (budget) | `python scripts/repeats_budget.py` | `results/repeats_budget.json` |
+| Hybrid selector | `python scripts/hybrid_selectors.py` | `results/hybrid_selectors.json` |
+| Five-candidate pools (reused tests) | `python scripts/pool5.py` | `results/pool5.json` |
+| Pooled P − B2 estimate | `python scripts/pooled.py` | `results/pooled.json` |
+| Contamination probe (model calls) | `python scripts/contamination_probe.py` | `results/contamination_probe.json` |
+| Image equivalence (containers) | `python scripts/image_equivalence.py` | `results/image_equivalence.json` |
+| All figures | `python scripts/figures.py <out_dir>` | `fig_*.pdf` |
+
+Runs: `run_batch.py <split> <workers> [ids]` (this node) or `slurm/issue_worker2.sbatch` with a task list
+(`outdir|cases|instance_id` per line; claim-based, so any number of workers can share a list). Model servers:
+`slurm/model_server.sbatch`. Pre-registration: `PREREGISTRATION.md` (commit `b620b3a`).
