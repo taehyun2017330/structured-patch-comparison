@@ -28,7 +28,7 @@ PODMAN = ["podman", "--root", os.environ.get("SEL_PODROOT", "/tmp/tbanerje/podro
 if os.environ.get("SEL_CGROUPFS"):  # compute nodes without a systemd user session
     PODMAN += ["--cgroup-manager=cgroupfs"]
 CTX_CHARS = 48000
-CASES = HERE / "data" / "cases.jsonl"
+CASES = pathlib.Path(os.environ.get("SEL_CASES", HERE / "data" / "cases.jsonl"))
 VERIFIED = HERE / "data" / "swebench_verified.jsonl"
 
 
@@ -100,12 +100,16 @@ def llm(prompt, acct, label, outdir):
 def llm_openai(prompt, acct, label, outdir):
     """Same budget accounting, via a local vLLM OpenAI-compatible server (open-weights generator)."""
     import urllib.request
-    base = open(os.environ["SEL_OPENAI_BASE_FILE"]).read().strip() if os.environ.get("SEL_OPENAI_BASE_FILE") \
-        else os.environ["SEL_OPENAI_BASE"]
+    import random, glob
     body = {"model": MODEL, "temperature": 0.2, "max_tokens": 8000,
             "messages": [{"role": "system", "content": PR.SYSTEM}, {"role": "user", "content": prompt}]}
     d, err = None, None
-    for attempt in range(5):
+    for attempt in range(8):
+        # any live vLLM replica (one URL file per Slurm job) or the original single server
+        urls = [open(f).read().strip() for f in glob.glob(f"/fs/nexus-scratch/tbanerje/patchsel/vllm_urls/{MODEL}/*.url")]
+        if os.environ.get("SEL_OPENAI_BASE_FILE") and os.path.exists(os.environ["SEL_OPENAI_BASE_FILE"]):
+            urls.append(open(os.environ["SEL_OPENAI_BASE_FILE"]).read().strip())
+        base = random.choice(urls or [os.environ.get("SEL_OPENAI_BASE", "")])
         try:
             req = urllib.request.Request(base.rstrip("/") + "/v1/chat/completions", data=json.dumps(body).encode(),
                                          headers={"Content-Type": "application/json"})
@@ -139,7 +143,11 @@ def test_names(module):
 # ---------------------------------------------------------------- container
 class Box:
     def __init__(self, iid):
-        self.image = "docker.io/swebench/sweb.eval.x86_64." + iid.replace("__", "_1776_").lower() + ":latest"
+        # User-approved: Epoch AI's GHCR rebuild of the official SWE-bench environments first (Docker Hub
+        # anonymous pull limit hit), official Docker Hub image as fallback. Same /testbed and `testbed` env.
+        self.images = ["ghcr.io/epoch-research/swe-bench.eval.x86_64." + iid + ":latest",
+                       "docker.io/swebench/sweb.eval.x86_64." + iid.replace("__", "_1776_").lower() + ":latest"]
+        self.image = self.images[0]
         self.name = "sel_" + uuid.uuid4().hex[:10]
         self.cur = None
 
@@ -153,10 +161,15 @@ class Box:
             return 124, "", "timeout"
 
     def start(self):
-        for _ in range(3):
-            if subprocess.run(PODMAN + ["pull", "-q", self.image], capture_output=True).returncode == 0:
+        for k in range(6):  # try each registry; back off if both fail
+            ok = False
+            for im in self.images:
+                if subprocess.run(PODMAN + ["pull", "-q", im], capture_output=True, timeout=1800).returncode == 0:
+                    self.image, ok = im, True
+                    break
+            if ok:
                 break
-            time.sleep(20)
+            time.sleep(60 * (k + 1))
         subprocess.run(PODMAN + ["run", "-d", "--network", "none", "--name", self.name, self.image,
                                  "sleep", "infinity"], check=True, capture_output=True)
         self.sh("mkdir -p /selwork && git status --porcelain | head -3")
@@ -268,6 +281,19 @@ def main(iid, outdir):
     if (outdir / "result.json").exists():
         log(iid, "already done")
         return
+    try:  # atomic claim so any number of workers can share one task list without running an issue twice
+        os.mkdir(outdir / ".claim")
+    except FileExistsError:
+        log(iid, "claimed by another worker")
+        return
+    try:
+        _main(iid, outdir)
+    finally:
+        if not (outdir / "result.json").exists():
+            os.rmdir(outdir / ".claim")  # release so a retry pass can pick it up
+
+
+def _main(iid, outdir):
     case = next(json.loads(l) for l in open(CASES) if json.loads(l)["instance_id"] == iid)
     inst = next(json.loads(l) for l in open(VERIFIED) if json.loads(l)["instance_id"] == iid)
     C = {c["id"]: c for c in case["candidates"]}
@@ -344,12 +370,18 @@ def main(iid, outdir):
 
         with cf.ThreadPoolExecutor(3) as ex:
             arms = dict(zip(["B1", "B2", "P"], ex.map(arm_run, ["B1", "B2", "P"])))
+        # Evaluation only (after every arm has finished and its selection inputs are fixed): run each arm's
+        # final tests once on the developer patch. A test failing there encodes an unjustified expectation.
+        versions["gold"] = inst["patch"]
+        for a, rec in arms.items():
+            if rec.get("module_final") and test_names(rec["module_final"]):
+                rec["gold"] = execute(a, "final", rec["module_final"], ["gold"], reps=1)
         result = {"instance_id": iid, "repo": inst["repo"], "split": case.get("split"),
                   "n_correct": case["n_correct"], "model": MODEL, "token_cap": TOKEN_CAP,
                   "labels": {k: c["resolved"] for k, c in C.items()},
                   "systems": {k: c["system"] for k, c in C.items()},
                   "voter_systems": {k: v["system"] for k, v in voters.items()},
-                  "apply_ok": apply_ok, "arms": arms, "seconds": round(time.time() - t0, 1)}
+                  "apply_ok": apply_ok, "arms": arms, "seconds": round(time.time() - t0, 1), "image": box.image}
         (outdir / "result.json").write_text(json.dumps(result, indent=1))
         log(iid, "done", result["seconds"], "s")
     finally:

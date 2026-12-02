@@ -1,0 +1,15 @@
+{
+  "total": 500,
+  "excluded": {
+    "identical_patches": 44,
+    "missing_patch": 6,
+    "empty_patch": 1
+  },
+  "eligible_by_n_correct": {
+    "0": 153,
+    "1": 108,
+    "2": 188
+  },
+  "pilot": 0,
+  "heldout": 0
+}

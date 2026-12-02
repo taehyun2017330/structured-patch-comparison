@@ -5,15 +5,19 @@ real public SWE-bench Verified submissions. Voters (for the consensus baselines)
 SWE-agent, AutoCodeRover, Moatless. Labels = official per-patch SWE-bench reports
 (hidden FAIL_TO_PASS + PASS_TO_PASS). Labels are never shown to any generator/reviewer.
 """
-import hashlib, json, pathlib, random, re
+import hashlib, json, os, pathlib, random, re
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PATCHES = pathlib.Path("/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/data/patches")
-PAIR = ["20241202_agentless-1.5_claude-3.5-sonnet-20241022",
-        "20241029_OpenHands-CodeAct-2.1-sonnet-20241022"]
-VOTERS = ["20250225_sweagent_claude-3-7-sonnet",
-          "20250122_autocoderover-v2.1-claude-3-5-sonnet-20241022",
-          "20250611_moatless_claude-4-sonnet-20250514"]
+AGL, OH = "20241202_agentless-1.5_claude-3.5-sonnet-20241022", "20241029_OpenHands-CodeAct-2.1-sonnet-20241022"
+SWA, ACR, MOA = ("20250225_sweagent_claude-3-7-sonnet", "20250122_autocoderover-v2.1-claude-3-5-sonnet-20241022",
+                 "20250611_moatless_claude-4-sonnet-20250514")
+# Exploratory extra pairs (PAIRN=2,3,4); default = the pre-registered Agentless vs OpenHands pair.
+PAIRS = {"2": ([SWA, MOA], [AGL, OH, ACR]), "3": ([SWA, AGL], [OH, ACR, MOA]), "4": ([OH, MOA], [AGL, SWA, ACR])}
+PN = os.environ.get("PAIRN") or ("2" if os.environ.get("PAIR2") == "1" else "")
+PAIR2 = bool(PN)
+PAIR, VOTERS = PAIRS[PN] if PN else ([AGL, OH], [SWA, ACR, MOA])
+SUFFIX = f"_pair{PN}" if PN else ""
 SEED = 20261202
 N_PILOT = {1: 12, 2: 6, 0: 6}
 N_HELD = {1: 36, 2: 12, 0: 12}
@@ -25,7 +29,8 @@ def load(sysname, iid):
     if not p.exists() or not r.exists():
         return None
     patch = p.read_text(errors="replace")
-    rep = json.loads(r.read_text()).get(iid, {})
+    j = json.loads(r.read_text())
+    rep = j.get(iid, j)  # some systems store a flat report (SWE-agent), others keyed by instance id
     return {"patch": patch, "resolved": bool(rep.get("resolved", False)),
             "applied": bool(rep.get("patch_successfully_applied", True))}
 
@@ -73,7 +78,10 @@ for k in (0, 1, 2):
     for j, r in enumerate(by[k]):
         r["split"] = "pilot" if j < N_PILOT[k] else ("heldout" if j < N_PILOT[k] + N_HELD[k] else "unused")
 
-out = ROOT / "data" / "cases.jsonl"
+if PAIR2:  # all decisive issues; no pilot/held-out split
+    for r in eligible:
+        r["split"] = f"pair{PN}" if r["n_correct"] == 1 else "unused"
+out = ROOT / "data" / f"cases{SUFFIX}.jsonl"
 with open(out, "w") as f:
     for r in rows:
         f.write(json.dumps(r) + "\n")
@@ -82,5 +90,7 @@ stats = {"total": len(rows), "excluded": {}, "eligible_by_n_correct": {k: len(v)
 for r in rows:
     if r["exclusion"]:
         stats["excluded"][r["exclusion"]] = stats["excluded"].get(r["exclusion"], 0) + 1
-json.dump(stats, open(ROOT / "results" / "cases_stats.json", "w"), indent=2)
+json.dump(stats, open(ROOT / "results" / f"cases_stats{SUFFIX}.json", "w"), indent=2)
+if PAIR2:
+    (ROOT / "data" / f"pair{PN}_ids.txt").write_text("\n".join(r["instance_id"] for r in eligible if r["n_correct"] == 1) + "\n")
 print(json.dumps(stats, indent=2))

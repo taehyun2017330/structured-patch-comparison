@@ -13,11 +13,14 @@
   "03:32 Pilot: 20/24 done; 4 matplotlib issues hit a container UID bug (fixed) and are retrying.",
   "03:32 Pilot one-correct (n=10): B0 7, SIM 6, B1 9, B2 10, P 10, VOTE-B2 10. B2 is near ceiling, so P vs B2 may be underpowered.",
   "03:33 Pre-registration committed and pushed (b620b3a). Held-out run started (60 issues, Sonnet 5.5, 4 parallel).",
-  "03:34 Second generator in setup: Qwen3-Coder-30B FP8 downloaded; vLLM job goes to cml-wriva-high (1x H100)."
+  "03:34 Second generator in setup: Qwen3-Coder-30B FP8 downloaded; vLLM job goes to cml-wriva-high (1x H100).",
+  "03:58 Docker Hub anonymous pull limit hit; switched to Epoch AI's GHCR rebuild of the same images (verified same commit and env). Image recorded per issue.",
+  "04:00 Shared scratch quota full: new model servers now download weights to the GPU node's local disk.",
+  "04:02 Added: gpt-oss-120b and Devstral generators, two more system pairs (SWE-agent vs Agentless, OpenHands vs Moatless), Qwen repeats and 20k/35k budget sweep, developer-patch validity check."
  ],
  "eta": {
-  "pilot": "~3:35am Wed",
-  "heldout": "~4:30am Wed"
+  "pilot": "done",
+  "heldout": "~4:15am Wed"
  },
  "checklist": [
   {
@@ -77,10 +80,16 @@
    "status": "done"
   },
   {
-   "item": "Extra: second generator (open weights) for robustness",
-   "detail": "Qwen3-Coder-30B on our H100 via vLLM; same held-out issues + 58 extension issues, fanned out as Slurm jobs",
+   "item": "Extra: more model families and system pairs",
+   "detail": "Qwen3-Coder-30B (H100) on held-out, pilot, extension and 3 more system pairs; gpt-oss-120b and Devstral on held-out; repeats and token-budget sweep on Qwen",
    "status": "run",
-   "eta": "~6:00am Wed"
+   "eta": "~6\u20137am Wed"
+  },
+  {
+   "item": "Test validity vs developer fix (proposal metric)",
+   "detail": "Admitted tests run on the official fix after selection, evaluation only",
+   "status": "run",
+   "eta": "~7am Wed"
   }
  ]
 }

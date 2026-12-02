@@ -2,14 +2,23 @@
 import concurrent.futures as cf, json, pathlib, subprocess, sys, time
 HERE = pathlib.Path(__file__).resolve().parent
 RUNS = pathlib.Path("/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs")
-split, workers = sys.argv[1], int(sys.argv[2])
-ids = [json.loads(l)["instance_id"] for l in open(HERE / "data" / "cases.jsonl") if json.loads(l).get("split") == split]
+split, workers = sys.argv[1], int(sys.argv[2])  # split = output dir name under runs/
+if len(sys.argv) > 3:  # explicit id list (e.g. data/ext_ids.txt)
+    ids = [l.strip() for l in open(sys.argv[3]) if l.strip()]
+else:
+    ids = [json.loads(l)["instance_id"] for l in open(HERE / "data" / "cases.jsonl") if json.loads(l).get("split") == split]
+
+
+SPLITS = [("pilot", 24, "Pilot · Sonnet"), ("heldout", 60, "Held-out · Sonnet"), ("heldout_qwen", 60, "Held-out · Qwen"),
+          ("ext", 58, "Extension · Sonnet"), ("ext_qwen", 58, "Extension · Qwen"), ("pilot_qwen", 24, "Pilot · Qwen"),
+          ("pair2_qwen", 80, "Pair 2 · Qwen"), ("heldout_gpt-oss-120b", 60, "Held-out · gpt-oss-120b"),
+          ("heldout_devstral-small", 60, "Held-out · Devstral")]
 
 
 def progress():
     sp = []
-    for s, tot in (("pilot", 24), ("heldout", 60)):
-        sp.append({"name": {"pilot": "Pilot", "heldout": "Held-out"}[s], "done": len(list((RUNS / s).glob("*/result.json"))), "total": tot})
+    for s, tot, nm in SPLITS:
+        sp.append({"name": nm, "done": len(list((RUNS / s).glob("*/result.json"))), "total": tot})
     calls = toks = 0
     for f in RUNS.glob("*/*/llm_calls.jsonl"):
         for l in open(f):

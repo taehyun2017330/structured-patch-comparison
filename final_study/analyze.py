@@ -17,6 +17,9 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "scripts"))
 RUNS = pathlib.Path("/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs")
 ARMS = ["B1", "B2", "P"]
+SPLITS = ["pilot", "heldout", "ext", "pilot_qwen", "heldout_qwen", "ext_qwen", "pair2_qwen", "pair3_qwen", "pair4_qwen",
+          "heldout_gpt-oss-120b", "heldout_devstral-small", "heldout_qwen_r2", "heldout_qwen_r3",
+          "heldout_qwen_cap20k", "heldout_qwen_cap35k"]
 BAD = {"error", "collect_error", "timeout", "crash", "apply_error"}
 
 
@@ -102,10 +105,58 @@ def sign_test(w, l):
     return min(1.0, 2 * p)
 
 
+def tok_by(recs, split):
+    t = collections.defaultdict(list)
+    for r in recs:
+        if r["split"] == split:
+            for a in ARMS:
+                t[a].append(((r["arms"].get(a) or {}).get("acct") or {}).get("tokens", 0))
+    return t
+
+
+def utility(rows, recs, tok):
+    util = {}
+    for a in ARMS:
+        xs = [x["info"][a] for x in rows]
+        harm = repro = n_adm = n_gen = 0
+        for r in recs:
+            rec = r["arms"].get(a, {})
+            final = rec.get("final") or {}
+            adm = usable_tests(final, rec.get("admitted") or [])
+            n_adm += len(rec.get("admitted") or [])
+            n_gen += len(final)
+            harm += any(r["labels"][v] and any(final[fn][v][0]["status"] != "pass" for fn in adm) for v in ("C1", "C2"))
+            repro += any(final[fn].get("orig", [{}])[0].get("status") not in ("pass", None) for fn in adm)
+        # validity vs the developer patch (evaluation only): admitted tests that pass on the reference fix
+        g_adm = g_adm_pass = g_all = g_all_pass = 0
+        for r in recs:
+            rec = r["arms"].get(a, {})
+            gold = rec.get("gold") or {}
+            for fn, per in gold.items():
+                st = (per.get("gold") or [{}])[0].get("status")
+                if st in (None, "apply_error"):
+                    continue
+                g_all += 1; g_all_pass += st == "pass"
+                if fn in (rec.get("admitted") or []):
+                    g_adm += 1; g_adm_pass += st == "pass"
+        util_valid = {"gold_checked_admitted": g_adm, "gold_valid_admitted": g_adm_pass,
+                      "gold_checked_all": g_all, "gold_valid_all": g_all_pass}
+        util[a] = {"issues": len(xs), "with_admitted_usable_tests": sum(i["tests"] > 0 for i in xs),
+                   "with_discriminating_test": sum(i["disc"] > 0 for i in xs), "fallback": sum(i["fallback"] for i in xs),
+                   "mean_tokens": round(sum(tok[a]) / max(1, len(tok[a]))), "harmful_rejection_issues": harm,
+                   "bug_reproduced_issues": repro, "tests_generated": n_gen, "tests_admitted": n_adm, **util_valid}
+    return util
+
+
 def main():
     cases = {json.loads(l)["instance_id"]: json.loads(l) for l in open(HERE / "data" / "cases.jsonl")}
+    pcases = {}
+    for n in (2, 3, 4):
+        f = HERE / "data" / f"cases_pair{n}.jsonl"
+        if f.exists():
+            pcases[f"pair{n}"] = {json.loads(l)["instance_id"]: json.loads(l) for l in open(f)}
     recs = []
-    for split in ("pilot", "heldout"):
+    for split in SPLITS:
         for f in sorted((RUNS / split).glob("*/result.json")):
             r = json.loads(f.read_text())
             r["split"] = split
@@ -114,7 +165,7 @@ def main():
     rows = []
     tok = collections.defaultdict(list)
     for r in recs:
-        c = cases[r["instance_id"]]
+        c = (pcases[r["split"][:5]] if r["split"].startswith("pair") else cases)[r["instance_id"]]
         picks = {"B0": "C1", "SIM": sel_sim(c)}
         info = {}
         for a in ARMS:
@@ -127,13 +178,13 @@ def main():
                      "n_correct": r["n_correct"], "labels": r["labels"], "picks": picks, "info": info,
                      "correct": {m: bool(r["labels"][picks[m]]) for m in methods}})
     out = {"n_runs": len(recs), "methods": methods, "by": {}}
-    for split in ("pilot", "heldout"):
+    for split in SPLITS:
         for strat in ("1", "all"):
             sub = [x for x in rows if x["split"] == split and (strat == "all" or str(x["n_correct"]) == strat)]
             out["by"][f"{split}/{strat}"] = {m: {"k": sum(x["correct"][m] for x in sub), "n": len(sub)} for m in methods}
     # paired comparisons on the decisive stratum (n_correct==1), per split
     pairs = {}
-    for split in ("pilot", "heldout"):
+    for split in SPLITS:
         sub = [x for x in rows if x["split"] == split and x["n_correct"] == 1]
         for a, b in [("P", "B2"), ("P", "B1"), ("B2", "B1"), ("P", "B0"), ("B2", "B0"), ("P", "SIM"),
                      ("P", "VOTE-P"), ("B2", "VOTE-B2")]:
@@ -142,6 +193,8 @@ def main():
             pairs[f"{split}:{a}_vs_{b}"] = {"wins": w, "losses": l, "p_sign": round(sign_test(w, l), 4)}
     out["paired"] = pairs
     # test utility & disagreement among arms
+    out["utility_by_split"] = {sp: utility([x for x in rows if x["split"] == sp], [r for r in recs if r["split"] == sp], tok_by(recs, sp))
+                               for sp in SPLITS}
     util = {}
     for a in ARMS:
         xs = [x["info"][a] for x in rows]
@@ -156,12 +209,26 @@ def main():
             harm += any(r["labels"][v] and any(final[fn][v][0]["status"] != "pass" for fn in adm) for v in ("C1", "C2"))
             # bug reproduction: >=1 admitted usable test fails on original code
             repro += any(final[fn].get("orig", [{}])[0].get("status") not in ("pass", None) for fn in adm)
+        # validity vs the developer patch (evaluation only): admitted tests that pass on the reference fix
+        g_adm = g_adm_pass = g_all = g_all_pass = 0
+        for r in recs:
+            rec = r["arms"].get(a, {})
+            gold = rec.get("gold") or {}
+            for fn, per in gold.items():
+                st = (per.get("gold") or [{}])[0].get("status")
+                if st in (None, "apply_error"):
+                    continue
+                g_all += 1; g_all_pass += st == "pass"
+                if fn in (rec.get("admitted") or []):
+                    g_adm += 1; g_adm_pass += st == "pass"
+        util_valid = {"gold_checked_admitted": g_adm, "gold_valid_admitted": g_adm_pass,
+                      "gold_checked_all": g_all, "gold_valid_all": g_all_pass}
         util[a] = {"issues": len(xs), "with_admitted_usable_tests": sum(i["tests"] > 0 for i in xs),
                    "with_discriminating_test": sum(i["disc"] > 0 for i in xs),
                    "fallback": sum(i["fallback"] for i in xs),
                    "mean_tokens": round(sum(tok[a]) / max(1, len(tok[a]))),
                    "harmful_rejection_issues": harm, "bug_reproduced_issues": repro,
-                   "tests_generated": n_gen, "tests_admitted": n_adm}
+                   "tests_generated": n_gen, "tests_admitted": n_adm, **util_valid}
     out["utility"] = util
     out["arm_disagreement"] = sum(len({x["picks"][a] for a in ARMS}) > 1 for x in rows)
     out["rows"] = rows
