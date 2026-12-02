@@ -122,23 +122,24 @@ ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True); ax.tick_params(ax
 ax.legend(ncol=4, loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=8, handlelength=1)
 save(fig, "fig_models")
 
-# 5. token budget sweep (Qwen, held-out decisive)
-caps = [(20, "heldout_qwen_cap20k"), (35, "heldout_qwen_cap35k"), (60, "heldout_qwen")]
-caps = [(c, s) for c, s in caps if sel["by"].get(s + "/1", {}).get("B0", {}).get("n")]
-if len(caps) >= 2:
+# 5. token budget sweep (Qwen, held-out decisive issues common to all runs; same numbers as the text)
+rbp = R / "repeats_budget.json"
+if rbp.exists():
+    bud = json.loads(rbp.read_text())["budget"]
+    caps = sorted(int(c) for c in bud)
     fig, ax = plt.subplots(figsize=(3.4, 2.4))
     ends = []
     for a, c in (("B1", GREY), ("B2", INK), ("P", BLUE)):
-        ys = [100 * sel["by"][s + "/1"][a]["k"] / sel["by"][s + "/1"][a]["n"] for _, s in caps]
-        ax.plot([c_ for c_, _ in caps], ys, "-o", color=c, lw=2, ms=5, mec="white", mew=1)
+        ys = [100 * bud[str(k)][a] / bud[str(k)]["n"] for k in caps]
+        ax.plot(caps, ys, "-o", color=c, lw=2, ms=5, mec="white", mew=1)
         ends.append([ys[-1], a, c])
     ends.sort()
-    for i in range(1, len(ends)):  # keep end labels at least 3.5 points apart
+    for i in range(1, len(ends)):
         ends[i][0] = max(ends[i][0], ends[i - 1][0] + 3.5)
     for yv, a, c in ends:
-        ax.text(caps[-1][0] + 1.5, yv, a, va="center", fontsize=8, color=c)
+        ax.text(caps[-1] + 1.5, yv, a, va="center", fontsize=8, color=c)
     ax.axhline(50, color=INK2, lw=0.8, ls=(0, (3, 3)))
-    ax.set_xlabel("Token cap per arm (k)"); ax.set_ylabel("% correct picks"); ax.set_ylim(30, 80)
-    ax.set_xticks([c for c, _ in caps]); ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True)
+    ax.set_xlabel("Token cap per arm (k)"); ax.set_ylabel(f"% correct (n = {bud[str(caps[0])]['n']})"); ax.set_ylim(30, 80)
+    ax.set_xticks(caps); ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True)
     save(fig, "fig_budget")
 print("figures written to", [str(o) for o in OUTS])

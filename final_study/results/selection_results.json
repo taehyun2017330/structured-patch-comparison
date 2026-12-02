@@ -1,5 +1,5 @@
 {
- "n_runs": 902,
+ "n_runs": 916,
  "methods": [
   "B0",
   "SIM",
@@ -200,94 +200,94 @@
   },
   "ext/1": {
    "B0": {
-    "k": 11,
-    "n": 34
+    "k": 16,
+    "n": 42
    },
    "SIM": {
-    "k": 23,
-    "n": 34
+    "k": 26,
+    "n": 42
    },
    "VOTE-B1": {
-    "k": 27,
-    "n": 34
+    "k": 35,
+    "n": 42
    },
    "VOTE-B2": {
-    "k": 25,
-    "n": 34
+    "k": 33,
+    "n": 42
    },
    "VOTE-P": {
-    "k": 25,
-    "n": 34
+    "k": 33,
+    "n": 42
    },
    "B1": {
-    "k": 28,
-    "n": 34
+    "k": 36,
+    "n": 42
    },
    "B2": {
-    "k": 30,
-    "n": 34
+    "k": 38,
+    "n": 42
    },
    "P": {
-    "k": 29,
-    "n": 34
+    "k": 37,
+    "n": 42
    },
    "B1-norev": {
-    "k": 31,
-    "n": 34
+    "k": 39,
+    "n": 42
    },
    "B2-norev": {
-    "k": 30,
-    "n": 34
+    "k": 38,
+    "n": 42
    },
    "P-norev": {
-    "k": 29,
-    "n": 34
+    "k": 37,
+    "n": 42
    }
   },
   "ext/all": {
    "B0": {
-    "k": 11,
-    "n": 34
+    "k": 16,
+    "n": 42
    },
    "SIM": {
-    "k": 23,
-    "n": 34
+    "k": 26,
+    "n": 42
    },
    "VOTE-B1": {
-    "k": 27,
-    "n": 34
+    "k": 35,
+    "n": 42
    },
    "VOTE-B2": {
-    "k": 25,
-    "n": 34
+    "k": 33,
+    "n": 42
    },
    "VOTE-P": {
-    "k": 25,
-    "n": 34
+    "k": 33,
+    "n": 42
    },
    "B1": {
-    "k": 28,
-    "n": 34
+    "k": 36,
+    "n": 42
    },
    "B2": {
-    "k": 30,
-    "n": 34
+    "k": 38,
+    "n": 42
    },
    "P": {
-    "k": 29,
-    "n": 34
+    "k": 37,
+    "n": 42
    },
    "B1-norev": {
-    "k": 31,
-    "n": 34
+    "k": 39,
+    "n": 42
    },
    "B2-norev": {
-    "k": 30,
-    "n": 34
+    "k": 38,
+    "n": 42
    },
    "P-norev": {
-    "k": 29,
-    "n": 34
+    "k": 37,
+    "n": 42
    }
   },
   "pilot_qwen/1": {
@@ -844,94 +844,94 @@
   },
   "heldout_gpt-oss-120b/1": {
    "B0": {
-    "k": 17,
-    "n": 35
+    "k": 18,
+    "n": 36
    },
    "SIM": {
     "k": 17,
-    "n": 35
+    "n": 36
    },
    "VOTE-B1": {
-    "k": 19,
-    "n": 35
+    "k": 20,
+    "n": 36
    },
    "VOTE-B2": {
-    "k": 21,
-    "n": 35
+    "k": 22,
+    "n": 36
    },
    "VOTE-P": {
-    "k": 22,
-    "n": 35
+    "k": 23,
+    "n": 36
    },
    "B1": {
-    "k": 18,
-    "n": 35
+    "k": 19,
+    "n": 36
    },
    "B2": {
-    "k": 17,
-    "n": 35
+    "k": 18,
+    "n": 36
    },
    "P": {
-    "k": 21,
-    "n": 35
+    "k": 22,
+    "n": 36
    },
    "B1-norev": {
-    "k": 19,
-    "n": 35
+    "k": 20,
+    "n": 36
    },
    "B2-norev": {
-    "k": 20,
-    "n": 35
+    "k": 21,
+    "n": 36
    },
    "P-norev": {
-    "k": 22,
-    "n": 35
+    "k": 23,
+    "n": 36
    }
   },
   "heldout_gpt-oss-120b/all": {
    "B0": {
-    "k": 29,
-    "n": 59
+    "k": 30,
+    "n": 60
    },
    "SIM": {
     "k": 29,
-    "n": 59
+    "n": 60
    },
    "VOTE-B1": {
-    "k": 31,
-    "n": 59
+    "k": 32,
+    "n": 60
    },
    "VOTE-B2": {
-    "k": 33,
-    "n": 59
+    "k": 34,
+    "n": 60
    },
    "VOTE-P": {
-    "k": 34,
-    "n": 59
+    "k": 35,
+    "n": 60
    },
    "B1": {
-    "k": 30,
-    "n": 59
+    "k": 31,
+    "n": 60
    },
    "B2": {
-    "k": 29,
-    "n": 59
+    "k": 30,
+    "n": 60
    },
    "P": {
-    "k": 33,
-    "n": 59
+    "k": 34,
+    "n": 60
    },
    "B1-norev": {
-    "k": 31,
-    "n": 59
+    "k": 32,
+    "n": 60
    },
    "B2-norev": {
-    "k": 32,
-    "n": 59
+    "k": 33,
+    "n": 60
    },
    "P-norev": {
-    "k": 34,
-    "n": 59
+    "k": 35,
+    "n": 60
    }
   },
   "heldout_devstral-small/1": {
@@ -1304,94 +1304,370 @@
   },
   "heldout_qwen_cap35k/1": {
    "B0": {
-    "k": 16,
-    "n": 33
+    "k": 18,
+    "n": 36
    },
    "SIM": {
-    "k": 16,
-    "n": 33
+    "k": 17,
+    "n": 36
    },
    "VOTE-B1": {
-    "k": 20,
-    "n": 33
+    "k": 22,
+    "n": 36
    },
    "VOTE-B2": {
-    "k": 18,
-    "n": 33
+    "k": 20,
+    "n": 36
    },
    "VOTE-P": {
-    "k": 19,
-    "n": 33
+    "k": 21,
+    "n": 36
    },
    "B1": {
-    "k": 18,
-    "n": 33
+    "k": 20,
+    "n": 36
    },
    "B2": {
-    "k": 17,
-    "n": 33
+    "k": 19,
+    "n": 36
    },
    "P": {
-    "k": 15,
-    "n": 33
+    "k": 17,
+    "n": 36
    },
    "B1-norev": {
-    "k": 19,
-    "n": 33
+    "k": 21,
+    "n": 36
    },
    "B2-norev": {
-    "k": 17,
-    "n": 33
+    "k": 19,
+    "n": 36
    },
    "P-norev": {
-    "k": 16,
-    "n": 33
+    "k": 18,
+    "n": 36
    }
   },
   "heldout_qwen_cap35k/all": {
    "B0": {
-    "k": 27,
-    "n": 55
+    "k": 30,
+    "n": 60
    },
    "SIM": {
-    "k": 27,
-    "n": 55
+    "k": 29,
+    "n": 60
    },
    "VOTE-B1": {
-    "k": 31,
-    "n": 55
+    "k": 34,
+    "n": 60
    },
    "VOTE-B2": {
-    "k": 29,
-    "n": 55
+    "k": 32,
+    "n": 60
    },
    "VOTE-P": {
-    "k": 30,
-    "n": 55
+    "k": 33,
+    "n": 60
    },
    "B1": {
-    "k": 29,
-    "n": 55
+    "k": 32,
+    "n": 60
    },
    "B2": {
-    "k": 28,
-    "n": 55
+    "k": 31,
+    "n": 60
    },
    "P": {
-    "k": 26,
-    "n": 55
+    "k": 29,
+    "n": 60
    },
    "B1-norev": {
-    "k": 30,
-    "n": 55
+    "k": 33,
+    "n": 60
    },
    "B2-norev": {
-    "k": 28,
-    "n": 55
+    "k": 31,
+    "n": 60
    },
    "P-norev": {
-    "k": 27,
-    "n": 55
+    "k": 30,
+    "n": 60
+   }
+  },
+  "heldout_r2/1": {
+   "B0": {
+    "k": 0,
+    "n": 0
+   },
+   "SIM": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-B1": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-B2": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-P": {
+    "k": 0,
+    "n": 0
+   },
+   "B1": {
+    "k": 0,
+    "n": 0
+   },
+   "B2": {
+    "k": 0,
+    "n": 0
+   },
+   "P": {
+    "k": 0,
+    "n": 0
+   },
+   "B1-norev": {
+    "k": 0,
+    "n": 0
+   },
+   "B2-norev": {
+    "k": 0,
+    "n": 0
+   },
+   "P-norev": {
+    "k": 0,
+    "n": 0
+   }
+  },
+  "heldout_r2/all": {
+   "B0": {
+    "k": 0,
+    "n": 0
+   },
+   "SIM": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-B1": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-B2": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-P": {
+    "k": 0,
+    "n": 0
+   },
+   "B1": {
+    "k": 0,
+    "n": 0
+   },
+   "B2": {
+    "k": 0,
+    "n": 0
+   },
+   "P": {
+    "k": 0,
+    "n": 0
+   },
+   "B1-norev": {
+    "k": 0,
+    "n": 0
+   },
+   "B2-norev": {
+    "k": 0,
+    "n": 0
+   },
+   "P-norev": {
+    "k": 0,
+    "n": 0
+   }
+  },
+  "pair3_sonnet/1": {
+   "B0": {
+    "k": 0,
+    "n": 0
+   },
+   "SIM": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-B1": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-B2": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-P": {
+    "k": 0,
+    "n": 0
+   },
+   "B1": {
+    "k": 0,
+    "n": 0
+   },
+   "B2": {
+    "k": 0,
+    "n": 0
+   },
+   "P": {
+    "k": 0,
+    "n": 0
+   },
+   "B1-norev": {
+    "k": 0,
+    "n": 0
+   },
+   "B2-norev": {
+    "k": 0,
+    "n": 0
+   },
+   "P-norev": {
+    "k": 0,
+    "n": 0
+   }
+  },
+  "pair3_sonnet/all": {
+   "B0": {
+    "k": 0,
+    "n": 0
+   },
+   "SIM": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-B1": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-B2": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-P": {
+    "k": 0,
+    "n": 0
+   },
+   "B1": {
+    "k": 0,
+    "n": 0
+   },
+   "B2": {
+    "k": 0,
+    "n": 0
+   },
+   "P": {
+    "k": 0,
+    "n": 0
+   },
+   "B1-norev": {
+    "k": 0,
+    "n": 0
+   },
+   "B2-norev": {
+    "k": 0,
+    "n": 0
+   },
+   "P-norev": {
+    "k": 0,
+    "n": 0
+   }
+  },
+  "pair4_sonnet/1": {
+   "B0": {
+    "k": 0,
+    "n": 0
+   },
+   "SIM": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-B1": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-B2": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-P": {
+    "k": 0,
+    "n": 0
+   },
+   "B1": {
+    "k": 0,
+    "n": 0
+   },
+   "B2": {
+    "k": 0,
+    "n": 0
+   },
+   "P": {
+    "k": 0,
+    "n": 0
+   },
+   "B1-norev": {
+    "k": 0,
+    "n": 0
+   },
+   "B2-norev": {
+    "k": 0,
+    "n": 0
+   },
+   "P-norev": {
+    "k": 0,
+    "n": 0
+   }
+  },
+  "pair4_sonnet/all": {
+   "B0": {
+    "k": 0,
+    "n": 0
+   },
+   "SIM": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-B1": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-B2": {
+    "k": 0,
+    "n": 0
+   },
+   "VOTE-P": {
+    "k": 0,
+    "n": 0
+   },
+   "B1": {
+    "k": 0,
+    "n": 0
+   },
+   "B2": {
+    "k": 0,
+    "n": 0
+   },
+   "P": {
+    "k": 0,
+    "n": 0
+   },
+   "B1-norev": {
+    "k": 0,
+    "n": 0
+   },
+   "B2-norev": {
+    "k": 0,
+    "n": 0
+   },
+   "P-norev": {
+    "k": 0,
+    "n": 0
    }
   }
  },
@@ -1492,19 +1768,19 @@
    "p_sign": 0.6875
   },
   "ext:P_vs_B0": {
-   "wins": 18,
+   "wins": 21,
    "losses": 0,
    "p_sign": 0.0
   },
   "ext:B2_vs_B0": {
-   "wins": 20,
+   "wins": 23,
    "losses": 1,
    "p_sign": 0.0
   },
   "ext:P_vs_SIM": {
-   "wins": 9,
+   "wins": 14,
    "losses": 3,
-   "p_sign": 0.146
+   "p_sign": 0.0127
   },
   "ext:P_vs_VOTE-P": {
    "wins": 7,
@@ -1782,9 +2058,9 @@
    "p_sign": 1.0
   },
   "heldout_gpt-oss-120b:P_vs_SIM": {
-   "wins": 10,
+   "wins": 11,
    "losses": 6,
-   "p_sign": 0.4545
+   "p_sign": 0.3323
   },
   "heldout_gpt-oss-120b:P_vs_VOTE-P": {
    "wins": 3,
@@ -1982,8 +2258,8 @@
    "p_sign": 1.0
   },
   "heldout_qwen_cap35k:P_vs_SIM": {
-   "wins": 7,
-   "losses": 8,
+   "wins": 9,
+   "losses": 9,
    "p_sign": 1.0
   },
   "heldout_qwen_cap35k:P_vs_VOTE-P": {
@@ -1994,6 +2270,126 @@
   "heldout_qwen_cap35k:B2_vs_VOTE-B2": {
    "wins": 1,
    "losses": 2,
+   "p_sign": 1.0
+  },
+  "heldout_r2:P_vs_B2": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "heldout_r2:P_vs_B1": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "heldout_r2:B2_vs_B1": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "heldout_r2:P_vs_B0": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "heldout_r2:B2_vs_B0": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "heldout_r2:P_vs_SIM": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "heldout_r2:P_vs_VOTE-P": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "heldout_r2:B2_vs_VOTE-B2": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "pair3_sonnet:P_vs_B2": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "pair3_sonnet:P_vs_B1": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "pair3_sonnet:B2_vs_B1": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "pair3_sonnet:P_vs_B0": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "pair3_sonnet:B2_vs_B0": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "pair3_sonnet:P_vs_SIM": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "pair3_sonnet:P_vs_VOTE-P": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "pair3_sonnet:B2_vs_VOTE-B2": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "pair4_sonnet:P_vs_B2": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "pair4_sonnet:P_vs_B1": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "pair4_sonnet:B2_vs_B1": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "pair4_sonnet:P_vs_B0": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "pair4_sonnet:B2_vs_B0": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "pair4_sonnet:P_vs_SIM": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "pair4_sonnet:P_vs_VOTE-P": {
+   "wins": 0,
+   "losses": 0,
+   "p_sign": 1.0
+  },
+  "pair4_sonnet:B2_vs_VOTE-B2": {
+   "wins": 0,
+   "losses": 0,
    "p_sign": 1.0
   }
  },
@@ -2094,49 +2490,49 @@
   },
   "ext": {
    "B1": {
-    "issues": 34,
-    "with_admitted_usable_tests": 33,
-    "with_discriminating_test": 21,
-    "fallback": 13,
-    "mean_tokens": 21818,
+    "issues": 42,
+    "with_admitted_usable_tests": 41,
+    "with_discriminating_test": 26,
+    "fallback": 16,
+    "mean_tokens": 21470,
     "harmful_rejection_issues": 3,
-    "bug_reproduced_issues": 31,
-    "tests_generated": 100,
-    "tests_admitted": 81,
-    "gold_checked_admitted": 81,
-    "gold_valid_admitted": 80,
-    "gold_checked_all": 100,
-    "gold_valid_all": 96
+    "bug_reproduced_issues": 39,
+    "tests_generated": 124,
+    "tests_admitted": 101,
+    "gold_checked_admitted": 101,
+    "gold_valid_admitted": 100,
+    "gold_checked_all": 124,
+    "gold_valid_all": 117
    },
    "B2": {
-    "issues": 34,
-    "with_admitted_usable_tests": 33,
-    "with_discriminating_test": 29,
-    "fallback": 5,
-    "mean_tokens": 26099,
+    "issues": 42,
+    "with_admitted_usable_tests": 41,
+    "with_discriminating_test": 35,
+    "fallback": 7,
+    "mean_tokens": 25623,
     "harmful_rejection_issues": 5,
-    "bug_reproduced_issues": 33,
-    "tests_generated": 102,
-    "tests_admitted": 83,
-    "gold_checked_admitted": 83,
-    "gold_valid_admitted": 83,
-    "gold_checked_all": 102,
-    "gold_valid_all": 100
+    "bug_reproduced_issues": 41,
+    "tests_generated": 126,
+    "tests_admitted": 104,
+    "gold_checked_admitted": 104,
+    "gold_valid_admitted": 104,
+    "gold_checked_all": 126,
+    "gold_valid_all": 123
    },
    "P": {
-    "issues": 34,
-    "with_admitted_usable_tests": 32,
-    "with_discriminating_test": 25,
-    "fallback": 9,
-    "mean_tokens": 27335,
-    "harmful_rejection_issues": 4,
-    "bug_reproduced_issues": 32,
-    "tests_generated": 99,
-    "tests_admitted": 75,
-    "gold_checked_admitted": 75,
-    "gold_valid_admitted": 74,
-    "gold_checked_all": 99,
-    "gold_valid_all": 98
+    "issues": 42,
+    "with_admitted_usable_tests": 40,
+    "with_discriminating_test": 30,
+    "fallback": 12,
+    "mean_tokens": 26744,
+    "harmful_rejection_issues": 5,
+    "bug_reproduced_issues": 40,
+    "tests_generated": 122,
+    "tests_admitted": 96,
+    "gold_checked_admitted": 96,
+    "gold_valid_admitted": 94,
+    "gold_checked_all": 122,
+    "gold_valid_all": 119
    }
   },
   "pilot_qwen": {
@@ -2423,48 +2819,48 @@
   },
   "heldout_gpt-oss-120b": {
    "B1": {
-    "issues": 59,
+    "issues": 60,
     "with_admitted_usable_tests": 11,
     "with_discriminating_test": 4,
-    "fallback": 55,
-    "mean_tokens": 17428,
+    "fallback": 56,
+    "mean_tokens": 17931,
     "harmful_rejection_issues": 2,
     "bug_reproduced_issues": 11,
-    "tests_generated": 124,
+    "tests_generated": 127,
     "tests_admitted": 29,
     "gold_checked_admitted": 29,
     "gold_valid_admitted": 19,
-    "gold_checked_all": 124,
+    "gold_checked_all": 127,
     "gold_valid_all": 77
    },
    "B2": {
-    "issues": 59,
+    "issues": 60,
     "with_admitted_usable_tests": 7,
     "with_discriminating_test": 1,
-    "fallback": 58,
-    "mean_tokens": 20158,
+    "fallback": 59,
+    "mean_tokens": 20554,
     "harmful_rejection_issues": 3,
     "bug_reproduced_issues": 7,
-    "tests_generated": 138,
+    "tests_generated": 141,
     "tests_admitted": 27,
     "gold_checked_admitted": 26,
     "gold_valid_admitted": 8,
-    "gold_checked_all": 138,
-    "gold_valid_all": 82
+    "gold_checked_all": 141,
+    "gold_valid_all": 83
    },
    "P": {
-    "issues": 59,
+    "issues": 60,
     "with_admitted_usable_tests": 9,
     "with_discriminating_test": 5,
-    "fallback": 54,
-    "mean_tokens": 19379,
+    "fallback": 55,
+    "mean_tokens": 19853,
     "harmful_rejection_issues": 0,
     "bug_reproduced_issues": 9,
-    "tests_generated": 107,
+    "tests_generated": 110,
     "tests_admitted": 21,
     "gold_checked_admitted": 20,
     "gold_valid_admitted": 13,
-    "gold_checked_all": 107,
+    "gold_checked_all": 110,
     "gold_valid_all": 61
    }
   },
@@ -2658,97 +3054,238 @@
   },
   "heldout_qwen_cap35k": {
    "B1": {
-    "issues": 55,
+    "issues": 60,
     "with_admitted_usable_tests": 36,
     "with_discriminating_test": 12,
-    "fallback": 44,
-    "mean_tokens": 14634,
+    "fallback": 49,
+    "mean_tokens": 14762,
     "harmful_rejection_issues": 12,
     "bug_reproduced_issues": 31,
-    "tests_generated": 159,
-    "tests_admitted": 136,
-    "gold_checked_admitted": 136,
+    "tests_generated": 174,
+    "tests_admitted": 144,
+    "gold_checked_admitted": 144,
     "gold_valid_admitted": 76,
-    "gold_checked_all": 159,
-    "gold_valid_all": 87
+    "gold_checked_all": 174,
+    "gold_valid_all": 89
    },
    "B2": {
-    "issues": 55,
-    "with_admitted_usable_tests": 38,
+    "issues": 60,
+    "with_admitted_usable_tests": 40,
     "with_discriminating_test": 14,
-    "fallback": 41,
-    "mean_tokens": 16699,
-    "harmful_rejection_issues": 10,
-    "bug_reproduced_issues": 34,
-    "tests_generated": 162,
-    "tests_admitted": 133,
-    "gold_checked_admitted": 128,
-    "gold_valid_admitted": 79,
-    "gold_checked_all": 162,
-    "gold_valid_all": 95
+    "fallback": 46,
+    "mean_tokens": 16589,
+    "harmful_rejection_issues": 11,
+    "bug_reproduced_issues": 36,
+    "tests_generated": 177,
+    "tests_admitted": 141,
+    "gold_checked_admitted": 136,
+    "gold_valid_admitted": 84,
+    "gold_checked_all": 177,
+    "gold_valid_all": 106
    },
    "P": {
-    "issues": 55,
-    "with_admitted_usable_tests": 34,
+    "issues": 60,
+    "with_admitted_usable_tests": 35,
     "with_discriminating_test": 15,
-    "fallback": 40,
-    "mean_tokens": 16340,
+    "fallback": 45,
+    "mean_tokens": 16066,
     "harmful_rejection_issues": 8,
-    "bug_reproduced_issues": 27,
-    "tests_generated": 153,
-    "tests_admitted": 117,
-    "gold_checked_admitted": 117,
-    "gold_valid_admitted": 68,
-    "gold_checked_all": 153,
-    "gold_valid_all": 88
+    "bug_reproduced_issues": 28,
+    "tests_generated": 165,
+    "tests_admitted": 122,
+    "gold_checked_admitted": 122,
+    "gold_valid_admitted": 71,
+    "gold_checked_all": 165,
+    "gold_valid_all": 95
+   }
+  },
+  "heldout_r2": {
+   "B1": {
+    "issues": 0,
+    "with_admitted_usable_tests": 0,
+    "with_discriminating_test": 0,
+    "fallback": 0,
+    "mean_tokens": 0,
+    "harmful_rejection_issues": 0,
+    "bug_reproduced_issues": 0,
+    "tests_generated": 0,
+    "tests_admitted": 0,
+    "gold_checked_admitted": 0,
+    "gold_valid_admitted": 0,
+    "gold_checked_all": 0,
+    "gold_valid_all": 0
+   },
+   "B2": {
+    "issues": 0,
+    "with_admitted_usable_tests": 0,
+    "with_discriminating_test": 0,
+    "fallback": 0,
+    "mean_tokens": 0,
+    "harmful_rejection_issues": 0,
+    "bug_reproduced_issues": 0,
+    "tests_generated": 0,
+    "tests_admitted": 0,
+    "gold_checked_admitted": 0,
+    "gold_valid_admitted": 0,
+    "gold_checked_all": 0,
+    "gold_valid_all": 0
+   },
+   "P": {
+    "issues": 0,
+    "with_admitted_usable_tests": 0,
+    "with_discriminating_test": 0,
+    "fallback": 0,
+    "mean_tokens": 0,
+    "harmful_rejection_issues": 0,
+    "bug_reproduced_issues": 0,
+    "tests_generated": 0,
+    "tests_admitted": 0,
+    "gold_checked_admitted": 0,
+    "gold_valid_admitted": 0,
+    "gold_checked_all": 0,
+    "gold_valid_all": 0
+   }
+  },
+  "pair3_sonnet": {
+   "B1": {
+    "issues": 0,
+    "with_admitted_usable_tests": 0,
+    "with_discriminating_test": 0,
+    "fallback": 0,
+    "mean_tokens": 0,
+    "harmful_rejection_issues": 0,
+    "bug_reproduced_issues": 0,
+    "tests_generated": 0,
+    "tests_admitted": 0,
+    "gold_checked_admitted": 0,
+    "gold_valid_admitted": 0,
+    "gold_checked_all": 0,
+    "gold_valid_all": 0
+   },
+   "B2": {
+    "issues": 0,
+    "with_admitted_usable_tests": 0,
+    "with_discriminating_test": 0,
+    "fallback": 0,
+    "mean_tokens": 0,
+    "harmful_rejection_issues": 0,
+    "bug_reproduced_issues": 0,
+    "tests_generated": 0,
+    "tests_admitted": 0,
+    "gold_checked_admitted": 0,
+    "gold_valid_admitted": 0,
+    "gold_checked_all": 0,
+    "gold_valid_all": 0
+   },
+   "P": {
+    "issues": 0,
+    "with_admitted_usable_tests": 0,
+    "with_discriminating_test": 0,
+    "fallback": 0,
+    "mean_tokens": 0,
+    "harmful_rejection_issues": 0,
+    "bug_reproduced_issues": 0,
+    "tests_generated": 0,
+    "tests_admitted": 0,
+    "gold_checked_admitted": 0,
+    "gold_valid_admitted": 0,
+    "gold_checked_all": 0,
+    "gold_valid_all": 0
+   }
+  },
+  "pair4_sonnet": {
+   "B1": {
+    "issues": 0,
+    "with_admitted_usable_tests": 0,
+    "with_discriminating_test": 0,
+    "fallback": 0,
+    "mean_tokens": 0,
+    "harmful_rejection_issues": 0,
+    "bug_reproduced_issues": 0,
+    "tests_generated": 0,
+    "tests_admitted": 0,
+    "gold_checked_admitted": 0,
+    "gold_valid_admitted": 0,
+    "gold_checked_all": 0,
+    "gold_valid_all": 0
+   },
+   "B2": {
+    "issues": 0,
+    "with_admitted_usable_tests": 0,
+    "with_discriminating_test": 0,
+    "fallback": 0,
+    "mean_tokens": 0,
+    "harmful_rejection_issues": 0,
+    "bug_reproduced_issues": 0,
+    "tests_generated": 0,
+    "tests_admitted": 0,
+    "gold_checked_admitted": 0,
+    "gold_valid_admitted": 0,
+    "gold_checked_all": 0,
+    "gold_valid_all": 0
+   },
+   "P": {
+    "issues": 0,
+    "with_admitted_usable_tests": 0,
+    "with_discriminating_test": 0,
+    "fallback": 0,
+    "mean_tokens": 0,
+    "harmful_rejection_issues": 0,
+    "bug_reproduced_issues": 0,
+    "tests_generated": 0,
+    "tests_admitted": 0,
+    "gold_checked_admitted": 0,
+    "gold_valid_admitted": 0,
+    "gold_checked_all": 0,
+    "gold_valid_all": 0
    }
   }
  },
  "utility": {
   "B1": {
-   "issues": 902,
-   "with_admitted_usable_tests": 600,
-   "with_discriminating_test": 234,
-   "fallback": 670,
-   "mean_tokens": 16106,
+   "issues": 916,
+   "with_admitted_usable_tests": 608,
+   "with_discriminating_test": 239,
+   "fallback": 679,
+   "mean_tokens": 16175,
    "harmful_rejection_issues": 158,
-   "bug_reproduced_issues": 489,
-   "tests_generated": 2491,
-   "tests_admitted": 2030,
-   "gold_checked_admitted": 1432,
-   "gold_valid_admitted": 828,
-   "gold_checked_all": 1838,
-   "gold_valid_all": 1034
+   "bug_reproduced_issues": 497,
+   "tests_generated": 2533,
+   "tests_admitted": 2058,
+   "gold_checked_admitted": 1460,
+   "gold_valid_admitted": 848,
+   "gold_checked_all": 1880,
+   "gold_valid_all": 1057
   },
   "B2": {
-   "issues": 902,
-   "with_admitted_usable_tests": 586,
-   "with_discriminating_test": 255,
-   "fallback": 650,
-   "mean_tokens": 18454,
-   "harmful_rejection_issues": 172,
-   "bug_reproduced_issues": 505,
-   "tests_generated": 2544,
-   "tests_admitted": 2020,
-   "gold_checked_admitted": 1399,
-   "gold_valid_admitted": 804,
-   "gold_checked_all": 1883,
-   "gold_valid_all": 1077
+   "issues": 916,
+   "with_admitted_usable_tests": 596,
+   "with_discriminating_test": 261,
+   "fallback": 658,
+   "mean_tokens": 18510,
+   "harmful_rejection_issues": 173,
+   "bug_reproduced_issues": 515,
+   "tests_generated": 2586,
+   "tests_admitted": 2049,
+   "gold_checked_admitted": 1428,
+   "gold_valid_admitted": 830,
+   "gold_checked_all": 1925,
+   "gold_valid_all": 1112
   },
   "P": {
-   "issues": 902,
-   "with_admitted_usable_tests": 568,
-   "with_discriminating_test": 252,
-   "fallback": 656,
-   "mean_tokens": 18381,
-   "harmful_rejection_issues": 134,
-   "bug_reproduced_issues": 471,
-   "tests_generated": 2344,
-   "tests_admitted": 1755,
-   "gold_checked_admitted": 1236,
-   "gold_valid_admitted": 741,
-   "gold_checked_all": 1722,
-   "gold_valid_all": 1015
+   "issues": 916,
+   "with_admitted_usable_tests": 577,
+   "with_discriminating_test": 257,
+   "fallback": 665,
+   "mean_tokens": 18435,
+   "harmful_rejection_issues": 135,
+   "bug_reproduced_issues": 480,
+   "tests_generated": 2382,
+   "tests_admitted": 1781,
+   "gold_checked_admitted": 1262,
+   "gold_valid_admitted": 764,
+   "gold_checked_all": 1760,
+   "gold_valid_all": 1043
   }
  },
  "arm_disagreement": 119,
@@ -11837,6 +12374,622 @@
     "B1-norev": false,
     "B2-norev": false,
     "P-norev": false
+   }
+  },
+  {
+   "instance_id": "pydata__xarray-2905",
+   "repo": "pydata/xarray",
+   "split": "ext",
+   "n_correct": 1,
+   "labels": {
+    "C1": true,
+    "C2": false
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C1",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": true
+    },
+    "B2": {
+     "tests": 2,
+     "disc": 1,
+     "fallback": false,
+     "fails": {
+      "C1": 0,
+      "C2": 1
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": false
+    },
+    "P": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": true
+    }
+   },
+   "correct": {
+    "B0": true,
+    "SIM": true,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "pydata__xarray-3993",
+   "repo": "pydata/xarray",
+   "split": "ext",
+   "n_correct": 1,
+   "labels": {
+    "C1": true,
+    "C2": false
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C2",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 2,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 2,
+     "fallback": true
+    },
+    "B2": {
+     "tests": 2,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 2,
+     "fallback": true
+    },
+    "P": {
+     "tests": 2,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": true
+    }
+   },
+   "correct": {
+    "B0": true,
+    "SIM": false,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "pydata__xarray-6599",
+   "repo": "pydata/xarray",
+   "split": "ext",
+   "n_correct": 1,
+   "labels": {
+    "C1": true,
+    "C2": false
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C2",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 1,
+     "disc": 1,
+     "fallback": false,
+     "fails": {
+      "C1": 0,
+      "C2": 1
+     }
+    },
+    "VOTE-B1": {
+     "tests": 2,
+     "fallback": false
+    },
+    "B2": {
+     "tests": 2,
+     "disc": 2,
+     "fallback": false,
+     "fails": {
+      "C1": 0,
+      "C2": 2
+     }
+    },
+    "VOTE-B2": {
+     "tests": 1,
+     "fallback": false
+    },
+    "P": {
+     "tests": 3,
+     "disc": 3,
+     "fallback": false,
+     "fails": {
+      "C1": 0,
+      "C2": 3
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": false
+    }
+   },
+   "correct": {
+    "B0": true,
+    "SIM": false,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "pydata__xarray-6744",
+   "repo": "pydata/xarray",
+   "split": "ext",
+   "n_correct": 1,
+   "labels": {
+    "C1": true,
+    "C2": false
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C1",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 3,
+     "disc": 3,
+     "fallback": false,
+     "fails": {
+      "C1": 0,
+      "C2": 3
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": false
+    },
+    "B2": {
+     "tests": 3,
+     "disc": 3,
+     "fallback": false,
+     "fails": {
+      "C1": 0,
+      "C2": 3
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": false
+    },
+    "P": {
+     "tests": 3,
+     "disc": 3,
+     "fallback": false,
+     "fails": {
+      "C1": 0,
+      "C2": 3
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": false
+    }
+   },
+   "correct": {
+    "B0": true,
+    "SIM": true,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "pylint-dev__pylint-6528",
+   "repo": "pylint-dev/pylint",
+   "split": "ext",
+   "n_correct": 1,
+   "labels": {
+    "C1": false,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C1",
+    "B1": "C2",
+    "B1-norev": "C2",
+    "VOTE-B1": "C2",
+    "B2": "C2",
+    "B2-norev": "C2",
+    "VOTE-B2": "C2",
+    "P": "C2",
+    "P-norev": "C2",
+    "VOTE-P": "C2"
+   },
+   "info": {
+    "B1": {
+     "tests": 2,
+     "disc": 2,
+     "fallback": false,
+     "fails": {
+      "C1": 2,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": false
+    },
+    "B2": {
+     "tests": 3,
+     "disc": 3,
+     "fallback": false,
+     "fails": {
+      "C1": 3,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": false
+    },
+    "P": {
+     "tests": 2,
+     "disc": 1,
+     "fallback": false,
+     "fails": {
+      "C1": 2,
+      "C2": 1
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": false
+    }
+   },
+   "correct": {
+    "B0": false,
+    "SIM": false,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "pytest-dev__pytest-5631",
+   "repo": "pytest-dev/pytest",
+   "split": "ext",
+   "n_correct": 1,
+   "labels": {
+    "C1": false,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C2",
+    "B1": "C2",
+    "B1-norev": "C2",
+    "VOTE-B1": "C2",
+    "B2": "C2",
+    "B2-norev": "C2",
+    "VOTE-B2": "C2",
+    "P": "C2",
+    "P-norev": "C2",
+    "VOTE-P": "C2"
+   },
+   "info": {
+    "B1": {
+     "tests": 3,
+     "disc": 3,
+     "fallback": false,
+     "fails": {
+      "C1": 3,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": false
+    },
+    "B2": {
+     "tests": 3,
+     "disc": 2,
+     "fallback": false,
+     "fails": {
+      "C1": 2,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": false
+    },
+    "P": {
+     "tests": 3,
+     "disc": 2,
+     "fallback": false,
+     "fails": {
+      "C1": 2,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": false
+    }
+   },
+   "correct": {
+    "B0": false,
+    "SIM": true,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "pytest-dev__pytest-7490",
+   "repo": "pytest-dev/pytest",
+   "split": "ext",
+   "n_correct": 1,
+   "labels": {
+    "C1": true,
+    "C2": false
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C2",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": true
+    },
+    "B2": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": true
+    },
+    "P": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": true
+    }
+   },
+   "correct": {
+    "B0": true,
+    "SIM": false,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "pytest-dev__pytest-7521",
+   "repo": "pytest-dev/pytest",
+   "split": "ext",
+   "n_correct": 1,
+   "labels": {
+    "C1": false,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C1",
+    "B1": "C2",
+    "B1-norev": "C2",
+    "VOTE-B1": "C2",
+    "B2": "C2",
+    "B2-norev": "C2",
+    "VOTE-B2": "C2",
+    "P": "C2",
+    "P-norev": "C2",
+    "VOTE-P": "C2"
+   },
+   "info": {
+    "B1": {
+     "tests": 3,
+     "disc": 3,
+     "fallback": false,
+     "fails": {
+      "C1": 3,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": false
+    },
+    "B2": {
+     "tests": 3,
+     "disc": 3,
+     "fallback": false,
+     "fails": {
+      "C1": 3,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": false
+    },
+    "P": {
+     "tests": 2,
+     "disc": 2,
+     "fallback": false,
+     "fails": {
+      "C1": 2,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 2,
+     "fallback": false
+    }
+   },
+   "correct": {
+    "B0": false,
+    "SIM": false,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
    }
   },
   {
@@ -49031,6 +50184,83 @@
    }
   },
   {
+   "instance_id": "sympy__sympy-13878",
+   "repo": "sympy/sympy",
+   "split": "heldout_gpt-oss-120b",
+   "n_correct": 1,
+   "labels": {
+    "C1": true,
+    "C2": false
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C2",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": false
+    },
+    "B2": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 2,
+     "fallback": true
+    },
+    "P": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 0,
+     "fallback": true
+    }
+   },
+   "correct": {
+    "B0": true,
+    "SIM": false,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
    "instance_id": "sympy__sympy-13974",
    "repo": "sympy/sympy",
    "split": "heldout_gpt-oss-120b",
@@ -68050,6 +69280,83 @@
    }
   },
   {
+   "instance_id": "astropy__astropy-13977",
+   "repo": "astropy/astropy",
+   "split": "heldout_qwen_cap35k",
+   "n_correct": 0,
+   "labels": {
+    "C1": false,
+    "C2": false
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C2",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C2",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C2",
+    "P": "C1",
+    "P-norev": "C2",
+    "VOTE-P": "C2"
+   },
+   "info": {
+    "B1": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": false
+    },
+    "B2": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": false
+    },
+    "P": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": false
+    }
+   },
+   "correct": {
+    "B0": false,
+    "SIM": false,
+    "VOTE-B1": false,
+    "VOTE-B2": false,
+    "VOTE-P": false,
+    "B1": false,
+    "B2": false,
+    "P": false,
+    "B1-norev": false,
+    "B2-norev": false,
+    "P-norev": false
+   }
+  },
+  {
    "instance_id": "astropy__astropy-14365",
    "repo": "astropy/astropy",
    "split": "heldout_qwen_cap35k",
@@ -68897,6 +70204,83 @@
    }
   },
   {
+   "instance_id": "django__django-12741",
+   "repo": "django/django",
+   "split": "heldout_qwen_cap35k",
+   "n_correct": 1,
+   "labels": {
+    "C1": true,
+    "C2": false
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C2",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 0,
+     "fallback": true
+    },
+    "B2": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 1,
+      "C2": 1
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": true
+    },
+    "P": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 0,
+     "fallback": true
+    }
+   },
+   "correct": {
+    "B0": true,
+    "SIM": false,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
    "instance_id": "django__django-12858",
    "repo": "django/django",
    "split": "heldout_qwen_cap35k",
@@ -69051,6 +70435,83 @@
    }
   },
   {
+   "instance_id": "django__django-13109",
+   "repo": "django/django",
+   "split": "heldout_qwen_cap35k",
+   "n_correct": 2,
+   "labels": {
+    "C1": true,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C1",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 0,
+     "fallback": true
+    },
+    "B2": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": true
+    },
+    "P": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": true
+    }
+   },
+   "correct": {
+    "B0": true,
+    "SIM": true,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
    "instance_id": "django__django-13158",
    "repo": "django/django",
    "split": "heldout_qwen_cap35k",
@@ -69125,6 +70586,83 @@
     "B1-norev": true,
     "B2-norev": true,
     "P-norev": true
+   }
+  },
+  {
+   "instance_id": "django__django-13315",
+   "repo": "django/django",
+   "split": "heldout_qwen_cap35k",
+   "n_correct": 1,
+   "labels": {
+    "C1": false,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C2",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 0,
+     "fallback": true
+    },
+    "B2": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 0,
+     "fallback": true
+    },
+    "P": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 0,
+     "fallback": true
+    }
+   },
+   "correct": {
+    "B0": false,
+    "SIM": true,
+    "VOTE-B1": false,
+    "VOTE-B2": false,
+    "VOTE-P": false,
+    "B1": false,
+    "B2": false,
+    "P": false,
+    "B1-norev": false,
+    "B2-norev": false,
+    "P-norev": false
    }
   },
   {
@@ -71435,6 +72973,83 @@
     "B1-norev": false,
     "B2-norev": true,
     "P-norev": false
+   }
+  },
+  {
+   "instance_id": "sphinx-doc__sphinx-10673",
+   "repo": "sphinx-doc/sphinx",
+   "split": "heldout_qwen_cap35k",
+   "n_correct": 1,
+   "labels": {
+    "C1": true,
+    "C2": false
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C2",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": true
+    },
+    "B2": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": true
+    },
+    "P": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": true
+    }
+   },
+   "correct": {
+    "B0": true,
+    "SIM": false,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
    }
   },
   {

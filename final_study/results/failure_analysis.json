@@ -89,32 +89,32 @@
   }
  },
  "heldout_gpt-oss-120b": {
-  "n_decisive": 35,
+  "n_decisive": 36,
   "categories": {
    "B1": {
-    "correct": 18,
+    "correct": 19,
     "broken": 7,
     "withheld": 1,
     "no_separation": 9
    },
    "B2": {
-    "correct": 17,
+    "correct": 18,
     "broken": 5,
     "no_separation": 7,
     "withheld": 5,
     "misled": 1
    },
    "P": {
-    "correct": 21,
+    "correct": 22,
     "broken": 4,
     "withheld": 2,
     "no_separation": 8
    }
   },
   "tokens_per_correct_pick": {
-   "B1": 33573,
-   "B2": 41638,
-   "P": 32420
+   "B1": 34309,
+   "B2": 41764,
+   "P": 33119
   }
  },
  "ext_qwen": {

@@ -1,0 +1,62 @@
+{
+ "sonnet_heldout": {
+  "n": 36,
+  "correct": {
+   "B1": 30,
+   "B1+vote": 30,
+   "B1-norev+vote": 30,
+   "B2": 28,
+   "B2+vote": 32,
+   "B2-norev+vote": 33,
+   "P": 29,
+   "P+vote": 32,
+   "P-norev+vote": 32,
+   "majority(B1,B2,P)": 29
+  }
+ },
+ "qwen_all": {
+  "n": 399,
+  "correct": {
+   "B1": 233,
+   "B1+vote": 235,
+   "B1-norev+vote": 235,
+   "B2": 225,
+   "B2+vote": 230,
+   "B2-norev+vote": 226,
+   "P": 228,
+   "P+vote": 232,
+   "P-norev+vote": 228,
+   "majority(B1,B2,P)": 226
+  }
+ },
+ "devstral_heldout": {
+  "n": 36,
+  "correct": {
+   "B1": 17,
+   "B1+vote": 18,
+   "B1-norev+vote": 18,
+   "B2": 18,
+   "B2+vote": 20,
+   "B2-norev+vote": 19,
+   "P": 18,
+   "P+vote": 20,
+   "P-norev+vote": 20,
+   "majority(B1,B2,P)": 17
+  }
+ },
+ "gptoss_heldout": {
+  "n": 36,
+  "correct": {
+   "B1": 19,
+   "B1+vote": 20,
+   "B1-norev+vote": 20,
+   "B2": 18,
+   "B2+vote": 22,
+   "B2-norev+vote": 21,
+   "P": 22,
+   "P+vote": 24,
+   "P-norev+vote": 23,
+   "majority(B1,B2,P)": 18
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "repeats": {
+  "n_common": 33,
+  "B1": {
+   "correct_per_run": [
+    18,
+    19,
+    17
+   ],
+   "issues_flipping_across_runs": 2
+  },
+  "B2": {
+   "correct_per_run": [
+    19,
+    18,
+    18
+   ],
+   "issues_flipping_across_runs": 5
+  },
+  "P": {
+   "correct_per_run": [
+    18,
+    16,
+    17
+   ],
+   "issues_flipping_across_runs": 2
+  },
+  "P_minus_B2_per_run": [
+   -1,
+   -2,
+   -1
+  ]
+ },
+ "budget": {
+  "20": {
+   "n": 33,
+   "B1": 17,
+   "B2": 17,
+   "P": 16
+  },
+  "35": {
+   "n": 33,
+   "B1": 18,
+   "B2": 18,
+   "P": 16
+  },
+  "60": {
+   "n": 33,
+   "B1": 18,
+   "B2": 19,
+   "P": 18
+  }
+ }
+}

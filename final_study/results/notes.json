@@ -23,7 +23,12 @@
   "04:58 Qwen across 4 pairs (399 decisive): B0 187, SIM 239, B1 233, B2 225, P 228; P vs B2 16\u201313 (p=0.71).",
   "05:00 Failure analysis: with Sonnet, 5 of 7 P errors and 5 of 8 B2 errors are separating tests withheld by the reviewer.",
   "05:05 Report (Overleaf repo) now 10 pages with 5 figures, worked example, cross-model and cross-pair tables. Slides: added example and cross-model slides.",
-  "05:06 Final sweep queued: retries for failed issues, then developer-patch validity backfill over all runs."
+  "05:06 Final sweep queued: retries for failed issues, then developer-patch validity backfill over all runs.",
+  "05:10 gpt-oss-120b held-out: B0 17, B1 18, B2 17, P 21 of 35 (P vs B2 4\u20130, p=0.13) on very few usable tests.",
+  "05:15 Review rounds 1\u20133 applied to the report (CIs, RQ1, reviewer trade-off, validity threats, conclusion, AI-use statement).",
+  "05:18 Hybrid selector (tests, then vote on ties), post hoc: Sonnet B2 28\u219232, P 29\u219232 of 36 while keeping the reviewer.",
+  "05:22 Qwen 3 repeats: arms move 1\u20133 issues run to run; P\u2212B2 = \u22121, \u22122, \u22121. Token caps 20k/35k/60k: flat.",
+  "05:25 Submitted: Sonnet on pairs 3\u20134 (220 decisive) + held-out repeat; contamination probe; image-equivalence check."
  ],
  "eta": {
   "pilot": "done",
@@ -107,6 +112,17 @@
    "item": "Worked example (django-11333)",
    "detail": "P's justified expectation gets the decisive test past the reviewer; B2's equivalent test was withheld",
    "status": "done"
+  },
+  {
+   "item": "Reviewer rounds 1\u20133 on the report",
+   "detail": "Added CIs on P\u2212B2, RQ1 analysis, reviewer trade-off (harmful rejections), image provenance, threats to validity, conclusion, AI-use statement per course policy",
+   "status": "done"
+  },
+  {
+   "item": "Review-driven experiments",
+   "detail": "Done: hybrid selector, Qwen repeats, budget sweep, gpt-oss. Running: Sonnet on pairs 3\u20134 + held-out repeat, contamination probe, image check, validity audit",
+   "status": "run",
+   "eta": "~9am Wed"
   }
  ]
 }

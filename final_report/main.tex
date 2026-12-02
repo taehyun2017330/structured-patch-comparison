@@ -323,6 +323,14 @@ for P. With two candidates this rarely changes the pick, but with larger pools o
 single patch it would. The B2 gain from removing review is $+13.9$ points (CI $+2.4$ to $+27.4$); the no-review
 ablation was not pre-registered, so we treat it as exploratory.
 
+\para{Keeping the reviewer, adding a vote (exploratory).} The two observations suggest a hybrid that we evaluated
+post hoc on the recorded executions: select with the admitted tests, and only when they tie, fall back to the
+behavioral vote over other systems' patches instead of fixed order. This keeps the reviewer's protection against
+rejecting correct patches. On Sonnet held-out decisive issues it raised B2 from 28 to 32 and P from 29 to 32 of 36,
+close to the no-review ceiling of 33; it also helped every open generator (Qwen pooled: B2 225$\rightarrow$230, P
+228$\rightarrow$232 of 399; gpt-oss: P 22$\rightarrow$24 of 36). Because the selector was designed after seeing the
+held-out results, it needs a fresh test set before it can be claimed.
+
 \begin{table}[h]
 \centering\small
 \begin{tabular}{@{}lccc|ccc@{}}
@@ -391,6 +399,21 @@ All (with pilot)        & 399 & 187 & 239 & 233 & 225 & 228 & 16--13 \\
 \label{tab:pairs}
 \end{table}
 
+\para{Run-to-run variation and budget.}
+To calibrate how much of a one- or two-issue gap is noise, we ran Qwen on the held-out set three independent times
+(temperature 0.2). On the 33 decisive issues common to all runs, each arm's score moved by up to three issues between
+runs (B1 17--19, B2 18--19, P 16--18), and 2--5 issues changed their pick. P $-$ B2 was $-1$, $-2$ and $-1$ in the three
+runs. A 2--1 split such as the Sonnet primary result is well within this variation. Lowering the per-arm token cap from
+60k to 35k or 20k barely changed accuracy (B2 17--19, P 16--18, Figure~\ref{fig:budget}), so P's extra analysis does not
+pay off at lower budgets either.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.42\linewidth]{figs/fig_budget.pdf}
+\caption{Qwen3-Coder-30B, held-out decisive issues: correct selections by per-arm token cap.}
+\label{fig:budget}
+\end{figure}
+
 \para{Why selections go wrong.}
 We classified every wrong selection on a decisive issue (Figure~\ref{fig:failures}). With Sonnet, most of B2's and P's
 errors (5 of 8 and 5 of 7) are cases where a usable test separated the candidates \emph{in the right direction} but the
@@ -445,8 +468,8 @@ being rejected. Justified expectations help in exactly the cases where they get 
 (Figure~\ref{fig:example}), but such cases are rare.
 
 \para{Implications.} For selecting between two candidates, a practitioner should generate executable, behavior-focused
-tests with a strong model and either skip strict assertion review or replace expected values with agreement across
-other candidates' behavior. Structured justification is worth its extra tokens mainly where a test's verdict will be
+tests with a strong model, keep a conservative assertion filter, and break ties by agreement with other candidates'
+behavior rather than by a fixed default. Structured justification is worth its extra tokens mainly where a test's verdict will be
 used to reject a patch outright, which is where unjustified assertions do harm.
 
 \para{Limitations and threats to validity.}
@@ -463,9 +486,9 @@ only on generated tests, not on the hidden-test harness, but we cannot rule out 
 \emph{Scope.} Pairs of candidates only; with larger pools, harmful rejections matter more.
 
 \para{Remaining work for the final version.}
-Finish the gpt-oss-120b and Sonnet extension runs, the Qwen repeats (run-to-run variation) and the 20k/35k token-budget
-sweep, and the test-validity audit of admitted tests against the developer fix (evaluation only).
-\pending{ETA Wed Dec 2, 7am}
+Sonnet extension set, Sonnet on two further candidate pairs and a repeat of the Sonnet held-out run, a contamination
+probe, an image-equivalence check, and the test-validity audit against the developer fix.
+\pending{ETA Wed Dec 2, 9am}
 
 \para{Conclusion.}
 We asked whether grounding generated tests in justified expectations helps pick the correct patch between two real
@@ -501,10 +524,25 @@ and the reproducible evidence package. He ran the development experiments and th
 study's arms, review protocol and selection rule follow his design.
 \textbf{Archit Kambhamettu} \pending{contribution}
 
-\para{Use of AI tools.}
-\pending{confirm wording with course policy}: We used Claude Code (Anthropic) as a coding and writing assistant to
-implement and run the experiment pipeline, analyze results and draft text and figures. All design decisions, the
-pre-registration and the interpretation of results were reviewed by the authors.
+\para{Use of generative AI.}
+Following the course policy, we disclose all generative-AI use. \pending{confirm the final-project assignment permits AI
+tools}
+\emph{Assistant.} We used Claude Opus 5.5 (\texttt{claude-opus-5-5}) through the Claude Code CLI, in a session on
+December~2--3, 2026, directed by Tanushree Banerjee. It implemented the final-study extensions to the pipeline (case
+construction from public submissions, container execution, matched budgets, voting baselines, Slurm workers, analysis and
+figure scripts), launched and monitored the runs, drafted the pre-registration, this report and the slides, and ran
+reviewer-style critique rounds whose suggestions we adopted (confidence intervals on the primary comparison, the RQ1
+analysis, the reviewer trade-off and the threats-to-validity section). The design decisions, the choice of the
+pre-registered metric, and the interpretation were reviewed by the authors; the original pipeline, proposal and midterm
+report predate this use.
+\emph{Models under study.} Claude Sonnet 5.5 (\texttt{claude-sonnet-5-5}), Qwen3-Coder-30B-A3B-Instruct-FP8,
+Devstral-Small-2507 and gpt-oss-120b are experimental subjects, not writing aids.
+\emph{Prompts and traces.} Every experimental prompt, response, usage receipt, review decision and execution result is
+preserved per issue (\texttt{final-study} branch and run archive). The assistant session transcript is preserved by the
+authors. \pending{location of the archived Claude Code transcript}
+\emph{Verification.} Every number in the tables and figures is produced by scripts in the repository
+(\texttt{analyze.py}, \texttt{scripts/}) from those records. \pending{authors: confirm you re-ran the scripts and
+checked each claim before submission}
 
 \bibliography{references}
 
