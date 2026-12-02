@@ -27,33 +27,33 @@
   }
  },
  "heldout_qwen": {
-  "n_decisive": 33,
+  "n_decisive": 36,
   "categories": {
    "B1": {
-    "correct": 18,
-    "broken": 7,
+    "correct": 20,
+    "broken": 8,
     "no_separation": 7,
     "no_tests": 1
    },
    "B2": {
-    "correct": 19,
+    "correct": 20,
     "broken": 7,
-    "misled": 3,
-    "no_separation": 4
+    "no_separation": 5,
+    "misled": 4
    },
    "P": {
-    "correct": 18,
-    "broken": 5,
+    "correct": 19,
+    "broken": 6,
     "no_tests": 2,
-    "misled": 1,
+    "misled": 2,
     "no_separation": 6,
     "withheld": 1
    }
   },
   "tokens_per_correct_pick": {
-   "B1": 33459,
-   "B2": 35091,
-   "P": 36432
+   "B1": 32383,
+   "B2": 35694,
+   "P": 37139
   }
  },
  "heldout_devstral-small": {
@@ -118,34 +118,34 @@
   }
  },
  "ext_qwen": {
-  "n_decisive": 57,
+  "n_decisive": 58,
   "categories": {
    "B1": {
     "no_separation": 13,
+    "correct": 35,
     "broken": 5,
-    "correct": 34,
     "no_tests": 2,
     "misled": 3
    },
    "B2": {
     "no_separation": 14,
+    "correct": 36,
     "no_tests": 4,
-    "correct": 35,
     "misled": 2,
     "broken": 2
    },
    "P": {
     "no_separation": 11,
+    "correct": 32,
     "broken": 5,
     "misled": 4,
-    "no_tests": 6,
-    "correct": 31
+    "no_tests": 6
    }
   },
   "tokens_per_correct_pick": {
-   "B1": 25925,
-   "B2": 28472,
-   "P": 31851
+   "B1": 25489,
+   "B2": 28027,
+   "P": 31262
   }
  },
  "pair2_qwen": {
@@ -180,24 +180,24 @@
   }
  },
  "pair3_qwen": {
-  "n_decisive": 107,
+  "n_decisive": 108,
   "categories": {
    "B1": {
     "no_separation": 18,
-    "correct": 69,
+    "correct": 70,
     "broken": 9,
     "misled": 6,
     "no_tests": 5
    },
    "B2": {
-    "correct": 64,
+    "correct": 65,
     "broken": 12,
     "misled": 6,
     "no_separation": 21,
     "no_tests": 4
    },
    "P": {
-    "correct": 71,
+    "correct": 72,
     "broken": 11,
     "misled": 5,
     "no_separation": 16,
@@ -206,30 +206,30 @@
    }
   },
   "tokens_per_correct_pick": {
-   "B1": 24120,
-   "B2": 28729,
-   "P": 26240
+   "B1": 23956,
+   "B2": 28484,
+   "P": 26076
   }
  },
  "pair4_qwen": {
-  "n_decisive": 113,
+  "n_decisive": 114,
   "categories": {
    "B1": {
-    "correct": 60,
+    "correct": 61,
     "no_separation": 32,
     "broken": 11,
     "misled": 5,
     "no_tests": 5
    },
    "B2": {
-    "correct": 58,
+    "correct": 59,
     "no_separation": 30,
     "broken": 13,
     "no_tests": 4,
     "misled": 8
    },
    "P": {
-    "correct": 56,
+    "correct": 57,
     "no_separation": 33,
     "broken": 13,
     "misled": 6,
@@ -237,9 +237,9 @@
    }
   },
   "tokens_per_correct_pick": {
-   "B1": 28915,
-   "B2": 35366,
-   "P": 36927
+   "B1": 28677,
+   "B2": 35049,
+   "P": 36575
   }
  }
 }

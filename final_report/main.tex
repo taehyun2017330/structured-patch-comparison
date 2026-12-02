@@ -46,10 +46,11 @@ SWE-bench Verified, scored by the official hidden tests, we find that selection 
 five. In a pre-registered held-out comparison on 36 such issues with Claude Sonnet 5.5, P was correct 29 times and B2 28
 times (difference $+2.8$ points, 95\% CI $-7.6$ to $+13.5$). Both far exceed fixed order (18) and a model-free
 patch-consensus vote (17), and a vote over other systems' behavior on the same inputs, without any expected values,
-does as well (31). The blind assertion reviewer trades correct picks for safety: removing it raises B2 to 33 of 36 but
+does as well (31); on 58 further decisive issues the two arms again tie closely (52 vs 51), for 80 each over all 94.
+The blind assertion reviewer trades correct picks for safety: removing it raises B2 to 33 of 36 but
 multiplies by two to four the number of issues where a correct patch is rejected. Across three open-weights generators and four
-candidate pairs (399 decisive issues with Qwen3-Coder-30B), P and B2 remain indistinguishable ($+0.8$ points, CI
-$-1.9$ to $+3.4$); with weaker generators, selection is limited by whether the generated tests run at all.
+candidate pairs (408 decisive issues with Qwen3-Coder-30B), P and B2 remain indistinguishable ($+0.7$ points, CI
+$-1.8$ to $+3.3$); with weaker generators, selection is limited by whether the generated tests run at all.
 \end{abstract}
 
 % =====================================================================================
@@ -258,19 +259,19 @@ test that separated the candidates; without review, B2 and P were correct on all
 \toprule
 Method & Uses & Pilot (12) & Held-out (36) & Extension (58) \\
 \midrule
-B0 fixed order        & nothing                          & 8  & 18 & \pt{7am} \\
-SIM patch consensus   & 3 other systems' patches         & 7  & 17 & \pt{7am} \\
-VOTE-B2               & B2 inputs, no expected values    & 12 & 31 & \pt{7am} \\
-VOTE-P                & P inputs, no expected values     & 11 & 29 & \pt{7am} \\
-B1 issue-only tests   & LLM                              & 11 & 30 & \pt{7am} \\
-B2 candidate-aware    & LLM + both diffs                 & 11 & 28 & \pt{7am} \\
-\textbf{P justified expectations} & LLM + both diffs + analysis & \textbf{11} & \textbf{29} & \pt{7am} \\
-B2 without review     & ablation                         & 12 & 33 & \pt{7am} \\
-P without review      & ablation                         & 12 & 32 & \pt{7am} \\
+B0 fixed order        & nothing                          & 8  & 18 & 25 \\
+SIM patch consensus   & 3 other systems' patches         & 7  & 17 & 40 \\
+VOTE-B2               & B2 inputs, no expected values    & 12 & 31 & 46 \\
+VOTE-P                & P inputs, no expected values     & 11 & 29 & 46 \\
+B1 issue-only tests   & LLM                              & 11 & 30 & 50 \\
+B2 candidate-aware    & LLM + both diffs                 & 11 & 28 & 52 \\
+\textbf{P justified expectations} & LLM + both diffs + analysis & \textbf{11} & \textbf{29} & \textbf{51} \\
+B2 without review     & ablation                         & 12 & 33 & 52 \\
+P without review      & ablation                         & 12 & 32 & 50 \\
 \bottomrule
 \end{tabular}
 \caption{Correct selections on issues where exactly one candidate passes the hidden tests (chance is 50\%). The
-held-out P vs B2 comparison is the pre-registered primary result. Orange cells are pending, with ETA (Wed Dec 2, ET).}
+held-out P vs B2 comparison is the pre-registered primary result; the extension set is exploratory. Claude Sonnet 5.5.}
 \label{tab:main}
 \end{table}
 
@@ -305,6 +306,10 @@ equal to P itself (4--4): on these issues, majority behavior across other system
 the justified expectations. Over all 60 held-out issues, where a perfect selector resolves 48, B0 resolved 30, P 41,
 B2 40 and B1 42.
 
+On the 58-issue extension set, run with the frozen protocol after the held-out set (exploratory), B2 was correct 52
+times and P 51 (1--2), B1 50, patch consensus 40 and fixed order 25. Pooled over all 94 decisive Sonnet issues, P and
+B2 were each correct 80 times.
+
 \para{What the generated tests did.}
 Table~\ref{tab:util} summarizes test behavior per arm. In the pilot, nearly every arm's admitted tests failed on the
 original code, i.e.\ reproduced the bug (21--22 of 24 issues), but only 13--15 issues had a test that separated the two
@@ -327,8 +332,8 @@ ablation was not pre-registered, so we treat it as exploratory.
 post hoc on the recorded executions: select with the admitted tests, and only when they tie, fall back to the
 behavioral vote over other systems' patches instead of fixed order. This keeps the reviewer's protection against
 rejecting correct patches. On Sonnet held-out decisive issues it raised B2 from 28 to 32 and P from 29 to 32 of 36,
-close to the no-review ceiling of 33; it also helped every open generator (Qwen pooled: B2 225$\rightarrow$230, P
-228$\rightarrow$232 of 399; gpt-oss: P 22$\rightarrow$24 of 36). Because the selector was designed after seeing the
+close to the no-review ceiling of 33; it also helped every open generator (Qwen pooled: B2 231$\rightarrow$236, P
+234$\rightarrow$238 of 408; gpt-oss: P 22$\rightarrow$24 of 36). Because the selector was designed after seeing the
 held-out results, it needs a fresh test set before it can be claimed.
 
 \begin{table}[h]
@@ -356,11 +361,11 @@ We repeated B1, B2 and P with three open-weights generators served with vLLM \ci
 same prompts, budget, reviewer prompt and selection rule (the open model also acts as reviewer): Qwen3-Coder-30B-A3B in
 FP8 \citep{qwen2025coder}, Devstral-Small-2507 and gpt-oss-120b. Figure~\ref{fig:models} shows the held-out decisive
 issues. With Sonnet, generated tests lift selection from 50\% to about 80\%. With Qwen and Devstral selection stays near
-chance (Qwen B2 19/33, P 18/33; Devstral 18/36 for both). The reason is executability: Sonnet's admitted tests ran
-cleanly on both candidates for 55--56 of 60 held-out issues, Qwen's for 34--37 of 52 and Devstral's for 34--39 of 60,
+chance (Qwen B2 20/36, P 19/36; Devstral 18/36 for both). The reason is executability: Sonnet's admitted tests ran
+cleanly on both candidates for 55--56 of 60 held-out issues, Qwen's for 40--45 and Devstral's for 34--39,
 and a test that separated the candidates existed on about half of Sonnet's issues but under a quarter of the open
 models'. Django tests without migrated tables and imports of non-existent modules dominate the failures. gpt-oss-120b wrote
-usable admitted tests on only 7--11 of 59 issues; P was correct on 21 of 35 decisive issues and B2 on 17 (4--0, $p=0.13$),
+usable admitted tests on only 7--11 of 60 issues; P was correct on 22 of 36 decisive issues and B2 on 18 (4--0, $p=0.13$),
 the only generator where P leads, on very few tests. Because each open model also served as its own reviewer, we checked
 whether review explains the gap: for Qwen and Devstral, removing review changes accuracy by at most one issue, so the
 limit is test generation, not filtering.
@@ -375,10 +380,10 @@ with completed runs for that generator.}
 
 \para{Other system pairs.}
 To test whether the result depends on the Agentless/OpenHands pair, we ran Qwen on every decisive issue of three more
-pairs and on the 58 remaining decisive issues of the primary pair (Table~\ref{tab:pairs}). Across 399 decisive issues P
-and B2 disagreed on 29, splitting 16--13 (sign test $p=0.71$); the direction flips between pairs (P ahead 10--3 on
+pairs and on the 58 remaining decisive issues of the primary pair (Table~\ref{tab:pairs}). Across 408 decisive issues P
+and B2 disagreed on 29, splitting 16--13 (sign test $p=0.71$; difference $+0.7$ points, CI $-1.8$ to $+3.3$); the direction flips between pairs (P ahead 10--3 on
 SWE-agent vs Agentless, behind 2--4 on OpenHands vs Moatless). With this weaker generator, the model-free patch-consensus
-vote (SIM, 239/399) beat every LLM arm (B1 233, P 228, B2 225), and fixed order got 187.
+vote (SIM, 244/408) beat every LLM arm (B1 240, P 234, B2 231), and fixed order got 192.
 
 \begin{table}[h]
 \centering\small
@@ -386,13 +391,13 @@ vote (SIM, 239/399) beat every LLM arm (B1 233, P 228, B2 225), and fixed order 
 \toprule
 Pair (Qwen3-Coder-30B) & Decisive & B0 & SIM & B1 & B2 & P & P vs B2 \\
 \midrule
-Agentless vs OpenHands, held-out & 33  & 17 & 15 & 18 & 19 & 18 & 0--1 \\
-Agentless vs OpenHands, extension & 57 & 25 & 39 & 34 & 35 & 31 & 1--5 \\
+Agentless vs OpenHands, held-out & 36  & 18 & 17 & 20 & 20 & 19 & 0--1 \\
+Agentless vs OpenHands, extension & 58 & 25 & 40 & 35 & 36 & 32 & 1--5 \\
 SWE-agent vs Moatless   & 80  & 43 & 45 & 45 & 42 & 44 & 2--0 \\
-SWE-agent vs Agentless  & 107 & 51 & 65 & 69 & 64 & 71 & 10--3 \\
-OpenHands vs Moatless   & 113 & 45 & 69 & 60 & 58 & 56 & 2--4 \\
+SWE-agent vs Agentless  & 108 & 52 & 66 & 70 & 65 & 72 & 10--3 \\
+OpenHands vs Moatless   & 114 & 46 & 69 & 61 & 59 & 57 & 2--4 \\
 \midrule
-All (with pilot)        & 399 & 187 & 239 & 233 & 225 & 228 & 16--13 \\
+All (with pilot)        & 408 & 192 & 244 & 240 & 231 & 234 & 16--13 \\
 \bottomrule
 \end{tabular}
 \caption{Correct selections with Qwen3-Coder-30B as generator, by candidate pair (exploratory, declared before the runs).}
@@ -401,10 +406,10 @@ All (with pilot)        & 399 & 187 & 239 & 233 & 225 & 228 & 16--13 \\
 
 \para{Run-to-run variation and budget.}
 To calibrate how much of a one- or two-issue gap is noise, we ran Qwen on the held-out set three independent times
-(temperature 0.2). On the 33 decisive issues common to all runs, each arm's score moved by up to three issues between
-runs (B1 17--19, B2 18--19, P 16--18), and 2--5 issues changed their pick. P $-$ B2 was $-1$, $-2$ and $-1$ in the three
+(temperature 0.2). On the 36 decisive issues, each arm's score moved by up to two issues between runs (B1 19--21, B2 19--20,
+P 17--19), and 2--5 issues changed their pick. P $-$ B2 was $-1$, $-2$ and $-1$ in the three
 runs. A 2--1 split such as the Sonnet primary result is well within this variation. Lowering the per-arm token cap from
-60k to 35k or 20k barely changed accuracy (B2 17--19, P 16--18, Figure~\ref{fig:budget}), so P's extra analysis does not
+60k to 35k or 20k barely changed accuracy (B2 18--20, P 17--19, Figure~\ref{fig:budget}), so P's extra analysis does not
 pay off at lower budgets either.
 
 \begin{figure}[h]
@@ -491,8 +496,8 @@ candidates) exactly.
 \emph{Scope.} Pairs of candidates only; with larger pools, harmful rejections matter more.
 
 \para{Remaining work for the final version.}
-Sonnet extension set, Sonnet on two further candidate pairs (also a fresh test of the hybrid selector) and a repeat of
-the Sonnet held-out run, and the test-validity audit against the developer fix.
+Sonnet on two further candidate pairs (also a fresh test of the hybrid selector), a repeat of the Sonnet held-out
+run, and the test-validity audit against the developer fix.
 \pending{ETA Wed Dec 2, 9am}
 
 \para{Conclusion.}
@@ -530,8 +535,7 @@ study's arms, review protocol and selection rule follow his design.
 \textbf{Archit Kambhamettu} \pending{contribution}
 
 \para{Use of generative AI.}
-Following the course policy, we disclose all generative-AI use. \pending{confirm the final-project assignment permits AI
-tools}
+The course permits generative-AI tools for the final project; following its policy, we disclose all use.
 \emph{Assistant.} We used Claude Opus 5.5 (\texttt{claude-opus-5-5}) through the Claude Code CLI, in a session on
 December~2--3, 2026, directed by Tanushree Banerjee. It implemented the final-study extensions to the pipeline (case
 construction from public submissions, container execution, matched budgets, voting baselines, Slurm workers, analysis and

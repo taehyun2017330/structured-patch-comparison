@@ -1,27 +1,27 @@
 {
  "repeats": {
-  "n_common": 33,
+  "n_common": 36,
   "B1": {
    "correct_per_run": [
-    18,
-    19,
-    17
+    20,
+    21,
+    19
    ],
    "issues_flipping_across_runs": 2
   },
   "B2": {
    "correct_per_run": [
+    20,
     19,
-    18,
-    18
+    19
    ],
    "issues_flipping_across_runs": 5
   },
   "P": {
    "correct_per_run": [
-    18,
-    16,
-    17
+    19,
+    17,
+    18
    ],
    "issues_flipping_across_runs": 2
   },
@@ -33,22 +33,22 @@
  },
  "budget": {
   "20": {
-   "n": 33,
-   "B1": 17,
-   "B2": 17,
-   "P": 16
-  },
-  "35": {
-   "n": 33,
+   "n": 36,
    "B1": 18,
    "B2": 18,
-   "P": 16
+   "P": 17
+  },
+  "35": {
+   "n": 36,
+   "B1": 20,
+   "B2": 19,
+   "P": 17
   },
   "60": {
-   "n": 33,
-   "B1": 18,
-   "B2": 19,
-   "P": 18
+   "n": 36,
+   "B1": 20,
+   "B2": 20,
+   "P": 19
   }
  }
 }

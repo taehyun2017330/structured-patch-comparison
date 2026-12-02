@@ -1,5 +1,5 @@
 {
- "headline": "Pre-registered result: P 29/36 vs B2 28/36 on held-out decisive issues (2\u20131, p = 1.0), no detectable difference. Every LLM arm beats fixed order (18/36); dropping the blind reviewer lifts B2 to 33/36.",
+ "headline": "Pre-registered: P 29/36 vs B2 28/36 (+2.8 pts, CI \u22127.6 to +13.5). Over all 94 Sonnet decisive issues P = B2 = 80; over 408 Qwen issues 16\u201313. Tests beat fixed order by ~30 pts with a strong generator.",
  "best_arm": {
   "acc": 0.8055555555555556,
   "label": "P (justified expectations) on 36 held-out decisive issues; B2 77.8%, fixed order 50%"

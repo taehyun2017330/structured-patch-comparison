@@ -15,18 +15,18 @@
   }
  },
  "qwen_all": {
-  "n": 399,
+  "n": 408,
   "correct": {
-   "B1": 233,
-   "B1+vote": 235,
-   "B1-norev+vote": 235,
-   "B2": 225,
-   "B2+vote": 230,
-   "B2-norev+vote": 226,
-   "P": 228,
-   "P+vote": 232,
-   "P-norev+vote": 228,
-   "majority(B1,B2,P)": 226
+   "B1": 240,
+   "B1+vote": 241,
+   "B1-norev+vote": 241,
+   "B2": 231,
+   "B2+vote": 236,
+   "B2-norev+vote": 232,
+   "P": 234,
+   "P+vote": 238,
+   "P-norev+vote": 234,
+   "majority(B1,B2,P)": 232
   }
  },
  "devstral_heldout": {

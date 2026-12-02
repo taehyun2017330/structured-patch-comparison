@@ -28,7 +28,11 @@
   "05:15 Review rounds 1\u20133 applied to the report (CIs, RQ1, reviewer trade-off, validity threats, conclusion, AI-use statement).",
   "05:18 Hybrid selector (tests, then vote on ties), post hoc: Sonnet B2 28\u219232, P 29\u219232 of 36 while keeping the reviewer.",
   "05:22 Qwen 3 repeats: arms move 1\u20133 issues run to run; P\u2212B2 = \u22121, \u22122, \u22121. Token caps 20k/35k/60k: flat.",
-  "05:25 Submitted: Sonnet on pairs 3\u20134 (220 decisive) + held-out repeat; contamination probe; image-equivalence check."
+  "05:25 Submitted: Sonnet on pairs 3\u20134 (220 decisive) + held-out repeat; contamination probe; image-equivalence check.",
+  "05:37 Retries done: Qwen held-out 60/60, pilot 24/24, extension 58/58. Sonnet extension 58/58: B2 52, P 51, B1 50, SIM 40, B0 25.",
+  "05:40 Sonnet pooled over 94 decisive issues: P 80 = B2 80. Qwen pooled over 408: P vs B2 16\u201313 (+0.7, CI \u22121.8 to +3.3).",
+  "05:40 Contamination probe: Sonnet partly recalls developer fixes (mean similarity 0.51) but selection accuracy is the same with or without recall. Image check: 267/267 identical.",
+  "05:41 vLLM servers released. Validity backfill running (706 issues); Sonnet on pairs 3\u20134 + held-out repeat running."
  ],
  "eta": {
   "pilot": "done",
@@ -120,7 +124,7 @@
   },
   {
    "item": "Review-driven experiments",
-   "detail": "Done: hybrid selector, Qwen repeats, budget sweep, gpt-oss. Running: Sonnet on pairs 3\u20134 + held-out repeat, contamination probe, image check, validity audit",
+   "detail": "Done: hybrid selector, Qwen repeats, budget sweep, gpt-oss, contamination probe, image check. Running: Sonnet on pairs 3\u20134 + held-out repeat, validity audit",
    "status": "run",
    "eta": "~9am Wed"
   }
