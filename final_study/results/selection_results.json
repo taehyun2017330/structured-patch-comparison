@@ -1,5 +1,5 @@
 {
- "n_runs": 40,
+ "n_runs": 64,
  "methods": [
   "B0",
   "SIM",
@@ -108,186 +108,186 @@
   },
   "heldout/1": {
    "B0": {
-    "k": 4,
-    "n": 8
+    "k": 6,
+    "n": 18
    },
    "SIM": {
-    "k": 4,
-    "n": 8
+    "k": 8,
+    "n": 18
    },
    "VOTE-B1": {
-    "k": 8,
-    "n": 8
+    "k": 14,
+    "n": 18
    },
    "VOTE-B2": {
-    "k": 8,
-    "n": 8
+    "k": 16,
+    "n": 18
    },
    "VOTE-P": {
-    "k": 8,
-    "n": 8
+    "k": 16,
+    "n": 18
    },
    "B1": {
-    "k": 8,
-    "n": 8
+    "k": 15,
+    "n": 18
    },
    "B2": {
-    "k": 6,
-    "n": 8
+    "k": 13,
+    "n": 18
    },
    "P": {
-    "k": 7,
-    "n": 8
+    "k": 14,
+    "n": 18
    },
    "B1-norev": {
-    "k": 8,
-    "n": 8
+    "k": 15,
+    "n": 18
    },
    "B2-norev": {
-    "k": 8,
-    "n": 8
+    "k": 16,
+    "n": 18
    },
    "P-norev": {
-    "k": 8,
-    "n": 8
+    "k": 16,
+    "n": 18
    }
   },
   "heldout/all": {
    "B0": {
-    "k": 7,
-    "n": 16
+    "k": 15,
+    "n": 34
    },
    "SIM": {
-    "k": 7,
-    "n": 16
+    "k": 17,
+    "n": 34
    },
    "VOTE-B1": {
-    "k": 11,
-    "n": 16
+    "k": 23,
+    "n": 34
    },
    "VOTE-B2": {
-    "k": 11,
-    "n": 16
+    "k": 25,
+    "n": 34
    },
    "VOTE-P": {
-    "k": 11,
-    "n": 16
+    "k": 25,
+    "n": 34
    },
    "B1": {
-    "k": 11,
-    "n": 16
+    "k": 24,
+    "n": 34
    },
    "B2": {
-    "k": 9,
-    "n": 16
+    "k": 22,
+    "n": 34
    },
    "P": {
-    "k": 10,
-    "n": 16
+    "k": 23,
+    "n": 34
    },
    "B1-norev": {
-    "k": 11,
-    "n": 16
+    "k": 24,
+    "n": 34
    },
    "B2-norev": {
-    "k": 11,
-    "n": 16
+    "k": 25,
+    "n": 34
    },
    "P-norev": {
-    "k": 11,
-    "n": 16
+    "k": 25,
+    "n": 34
    }
   },
   "heldout_qwen/1": {
    "B0": {
     "k": 0,
-    "n": 0
+    "n": 3
    },
    "SIM": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 3
    },
    "VOTE-B1": {
     "k": 0,
-    "n": 0
+    "n": 3
    },
    "VOTE-B2": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 3
    },
    "VOTE-P": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 3
    },
    "B1": {
     "k": 0,
-    "n": 0
+    "n": 3
    },
    "B2": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 3
    },
    "P": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 3
    },
    "B1-norev": {
     "k": 0,
-    "n": 0
+    "n": 3
    },
    "B2-norev": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 3
    },
    "P-norev": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 3
    }
   },
   "heldout_qwen/all": {
    "B0": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 4
    },
    "SIM": {
-    "k": 0,
-    "n": 0
+    "k": 2,
+    "n": 4
    },
    "VOTE-B1": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 4
    },
    "VOTE-B2": {
-    "k": 0,
-    "n": 0
+    "k": 2,
+    "n": 4
    },
    "VOTE-P": {
-    "k": 0,
-    "n": 0
+    "k": 2,
+    "n": 4
    },
    "B1": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 4
    },
    "B2": {
-    "k": 0,
-    "n": 0
+    "k": 2,
+    "n": 4
    },
    "P": {
-    "k": 0,
-    "n": 0
+    "k": 2,
+    "n": 4
    },
    "B1-norev": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 4
    },
    "B2-norev": {
-    "k": 0,
-    "n": 0
+    "k": 2,
+    "n": 4
    },
    "P-norev": {
-    "k": 0,
-    "n": 0
+    "k": 2,
+    "n": 4
    }
   },
   "ext/1": {
@@ -385,93 +385,93 @@
   "ext_qwen/1": {
    "B0": {
     "k": 0,
-    "n": 0
+    "n": 2
    },
    "SIM": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 2
    },
    "VOTE-B1": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 2
    },
    "VOTE-B2": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 2
    },
    "VOTE-P": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 2
    },
    "B1": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 2
    },
    "B2": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 2
    },
    "P": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 2
    },
    "B1-norev": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 2
    },
    "B2-norev": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 2
    },
    "P-norev": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 2
    }
   },
   "ext_qwen/all": {
    "B0": {
     "k": 0,
-    "n": 0
+    "n": 2
    },
    "SIM": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 2
    },
    "VOTE-B1": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 2
    },
    "VOTE-B2": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 2
    },
    "VOTE-P": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 2
    },
    "B1": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 2
    },
    "B2": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 2
    },
    "P": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 2
    },
    "B1-norev": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 2
    },
    "B2-norev": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 2
    },
    "P-norev": {
-    "k": 0,
-    "n": 0
+    "k": 1,
+    "n": 2
    }
   }
  },
@@ -522,39 +522,39 @@
    "p_sign": 1.0
   },
   "heldout:P_vs_B1": {
-   "wins": 0,
-   "losses": 1,
+   "wins": 1,
+   "losses": 2,
    "p_sign": 1.0
   },
   "heldout:B2_vs_B1": {
-   "wins": 0,
-   "losses": 2,
-   "p_sign": 0.5
+   "wins": 1,
+   "losses": 3,
+   "p_sign": 0.625
   },
   "heldout:P_vs_B0": {
-   "wins": 3,
+   "wins": 8,
    "losses": 0,
-   "p_sign": 0.25
+   "p_sign": 0.0078
   },
   "heldout:B2_vs_B0": {
-   "wins": 2,
+   "wins": 7,
    "losses": 0,
-   "p_sign": 0.5
+   "p_sign": 0.0156
   },
   "heldout:P_vs_SIM": {
-   "wins": 4,
-   "losses": 1,
-   "p_sign": 0.375
+   "wins": 9,
+   "losses": 3,
+   "p_sign": 0.146
   },
   "heldout:P_vs_VOTE-P": {
-   "wins": 0,
-   "losses": 1,
-   "p_sign": 1.0
+   "wins": 1,
+   "losses": 3,
+   "p_sign": 0.625
   },
   "heldout:B2_vs_VOTE-B2": {
    "wins": 0,
-   "losses": 2,
-   "p_sign": 0.5
+   "losses": 3,
+   "p_sign": 0.25
   },
   "heldout_qwen:P_vs_B2": {
    "wins": 0,
@@ -562,22 +562,22 @@
    "p_sign": 1.0
   },
   "heldout_qwen:P_vs_B1": {
-   "wins": 0,
+   "wins": 1,
    "losses": 0,
    "p_sign": 1.0
   },
   "heldout_qwen:B2_vs_B1": {
-   "wins": 0,
+   "wins": 1,
    "losses": 0,
    "p_sign": 1.0
   },
   "heldout_qwen:P_vs_B0": {
-   "wins": 0,
+   "wins": 1,
    "losses": 0,
    "p_sign": 1.0
   },
   "heldout_qwen:B2_vs_B0": {
-   "wins": 0,
+   "wins": 1,
    "losses": 0,
    "p_sign": 1.0
   },
@@ -652,12 +652,12 @@
    "p_sign": 1.0
   },
   "ext_qwen:P_vs_B0": {
-   "wins": 0,
+   "wins": 1,
    "losses": 0,
    "p_sign": 1.0
   },
   "ext_qwen:B2_vs_B0": {
-   "wins": 0,
+   "wins": 1,
    "losses": 0,
    "p_sign": 1.0
   },
@@ -715,72 +715,72 @@
   },
   "heldout": {
    "B1": {
-    "issues": 16,
-    "with_admitted_usable_tests": 16,
-    "with_discriminating_test": 11,
-    "fallback": 5,
-    "mean_tokens": 23232,
+    "issues": 34,
+    "with_admitted_usable_tests": 33,
+    "with_discriminating_test": 17,
+    "fallback": 17,
+    "mean_tokens": 20992,
     "harmful_rejection_issues": 1,
-    "bug_reproduced_issues": 16,
-    "tests_generated": 48,
-    "tests_admitted": 45
+    "bug_reproduced_issues": 33,
+    "tests_generated": 101,
+    "tests_admitted": 81
    },
    "B2": {
-    "issues": 16,
-    "with_admitted_usable_tests": 15,
-    "with_discriminating_test": 9,
-    "fallback": 7,
-    "mean_tokens": 26159,
+    "issues": 34,
+    "with_admitted_usable_tests": 33,
+    "with_discriminating_test": 15,
+    "fallback": 19,
+    "mean_tokens": 24694,
     "harmful_rejection_issues": 1,
-    "bug_reproduced_issues": 15,
-    "tests_generated": 48,
-    "tests_admitted": 37
+    "bug_reproduced_issues": 33,
+    "tests_generated": 102,
+    "tests_admitted": 79
    },
    "P": {
-    "issues": 16,
-    "with_admitted_usable_tests": 15,
-    "with_discriminating_test": 9,
-    "fallback": 7,
-    "mean_tokens": 27403,
+    "issues": 34,
+    "with_admitted_usable_tests": 33,
+    "with_discriminating_test": 15,
+    "fallback": 19,
+    "mean_tokens": 25930,
     "harmful_rejection_issues": 1,
-    "bug_reproduced_issues": 15,
-    "tests_generated": 48,
-    "tests_admitted": 39
+    "bug_reproduced_issues": 33,
+    "tests_generated": 99,
+    "tests_admitted": 77
    }
   },
   "heldout_qwen": {
    "B1": {
-    "issues": 0,
-    "with_admitted_usable_tests": 0,
+    "issues": 4,
+    "with_admitted_usable_tests": 1,
     "with_discriminating_test": 0,
-    "fallback": 0,
-    "mean_tokens": 0,
+    "fallback": 4,
+    "mean_tokens": 21207,
     "harmful_rejection_issues": 0,
     "bug_reproduced_issues": 0,
-    "tests_generated": 0,
-    "tests_admitted": 0
+    "tests_generated": 12,
+    "tests_admitted": 12
    },
    "B2": {
-    "issues": 0,
-    "with_admitted_usable_tests": 0,
-    "with_discriminating_test": 0,
-    "fallback": 0,
-    "mean_tokens": 0,
+    "issues": 4,
+    "with_admitted_usable_tests": 2,
+    "with_discriminating_test": 1,
+    "fallback": 3,
+    "mean_tokens": 23440,
     "harmful_rejection_issues": 0,
-    "bug_reproduced_issues": 0,
-    "tests_generated": 0,
-    "tests_admitted": 0
+    "bug_reproduced_issues": 2,
+    "tests_generated": 12,
+    "tests_admitted": 11
    },
    "P": {
-    "issues": 0,
-    "with_admitted_usable_tests": 0,
-    "with_discriminating_test": 0,
-    "fallback": 0,
-    "mean_tokens": 0,
-    "harmful_rejection_issues": 0,
-    "bug_reproduced_issues": 0,
-    "tests_generated": 0,
-    "tests_admitted": 0
+    "issues": 4,
+    "with_admitted_usable_tests": 3,
+    "with_discriminating_test": 1,
+    "fallback": 3,
+    "mean_tokens": 22559,
+    "harmful_rejection_issues": 1,
+    "bug_reproduced_issues": 2,
+    "tests_generated": 9,
+    "tests_admitted": 8
    }
   },
   "ext": {
@@ -820,76 +820,76 @@
   },
   "ext_qwen": {
    "B1": {
-    "issues": 0,
-    "with_admitted_usable_tests": 0,
-    "with_discriminating_test": 0,
-    "fallback": 0,
-    "mean_tokens": 0,
+    "issues": 2,
+    "with_admitted_usable_tests": 1,
+    "with_discriminating_test": 1,
+    "fallback": 1,
+    "mean_tokens": 15072,
     "harmful_rejection_issues": 0,
-    "bug_reproduced_issues": 0,
-    "tests_generated": 0,
-    "tests_admitted": 0
+    "bug_reproduced_issues": 1,
+    "tests_generated": 6,
+    "tests_admitted": 6
    },
    "B2": {
-    "issues": 0,
-    "with_admitted_usable_tests": 0,
-    "with_discriminating_test": 0,
-    "fallback": 0,
-    "mean_tokens": 0,
+    "issues": 2,
+    "with_admitted_usable_tests": 1,
+    "with_discriminating_test": 1,
+    "fallback": 1,
+    "mean_tokens": 10843,
     "harmful_rejection_issues": 0,
-    "bug_reproduced_issues": 0,
-    "tests_generated": 0,
-    "tests_admitted": 0
+    "bug_reproduced_issues": 1,
+    "tests_generated": 3,
+    "tests_admitted": 3
    },
    "P": {
-    "issues": 0,
-    "with_admitted_usable_tests": 0,
-    "with_discriminating_test": 0,
-    "fallback": 0,
-    "mean_tokens": 0,
+    "issues": 2,
+    "with_admitted_usable_tests": 1,
+    "with_discriminating_test": 1,
+    "fallback": 1,
+    "mean_tokens": 11583,
     "harmful_rejection_issues": 0,
-    "bug_reproduced_issues": 0,
-    "tests_generated": 0,
-    "tests_admitted": 0
+    "bug_reproduced_issues": 1,
+    "tests_generated": 3,
+    "tests_admitted": 3
    }
   }
  },
  "utility": {
   "B1": {
-   "issues": 40,
-   "with_admitted_usable_tests": 39,
-   "with_discriminating_test": 24,
-   "fallback": 16,
-   "mean_tokens": 21706,
+   "issues": 64,
+   "with_admitted_usable_tests": 58,
+   "with_discriminating_test": 31,
+   "fallback": 33,
+   "mean_tokens": 20707,
    "harmful_rejection_issues": 5,
-   "bug_reproduced_issues": 38,
-   "tests_generated": 119,
-   "tests_admitted": 109
+   "bug_reproduced_issues": 56,
+   "tests_generated": 190,
+   "tests_admitted": 163
   },
   "B2": {
-   "issues": 40,
-   "with_admitted_usable_tests": 36,
-   "with_discriminating_test": 23,
-   "fallback": 17,
-   "mean_tokens": 24985,
+   "issues": 64,
+   "with_admitted_usable_tests": 57,
+   "with_discriminating_test": 31,
+   "fallback": 33,
+   "mean_tokens": 23999,
    "harmful_rejection_issues": 5,
-   "bug_reproduced_issues": 36,
-   "tests_generated": 119,
-   "tests_admitted": 93
+   "bug_reproduced_issues": 57,
+   "tests_generated": 188,
+   "tests_admitted": 149
   },
   "P": {
-   "issues": 40,
-   "with_admitted_usable_tests": 37,
-   "with_discriminating_test": 24,
-   "fallback": 17,
-   "mean_tokens": 26043,
-   "harmful_rejection_issues": 7,
-   "bug_reproduced_issues": 37,
-   "tests_generated": 117,
-   "tests_admitted": 97
+   "issues": 64,
+   "with_admitted_usable_tests": 59,
+   "with_discriminating_test": 32,
+   "fallback": 33,
+   "mean_tokens": 24973,
+   "harmful_rejection_issues": 8,
+   "bug_reproduced_issues": 58,
+   "tests_generated": 180,
+   "tests_admitted": 146
   }
  },
- "arm_disagreement": 10,
+ "arm_disagreement": 13,
  "rows": [
   {
    "instance_id": "astropy__astropy-14096",
@@ -3966,6 +3966,1854 @@
     "B1": true,
     "B2": false,
     "P": false,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "django__django-13109",
+   "repo": "django/django",
+   "split": "heldout",
+   "n_correct": 2,
+   "labels": {
+    "C1": true,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C1",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 1,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": true
+    },
+    "B2": {
+     "tests": 1,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": true
+    },
+    "P": {
+     "tests": 1,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": true
+    }
+   },
+   "correct": {
+    "B0": true,
+    "SIM": true,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "django__django-13158",
+   "repo": "django/django",
+   "split": "heldout",
+   "n_correct": 1,
+   "labels": {
+    "C1": true,
+    "C2": false
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C2",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 1,
+     "disc": 1,
+     "fallback": false,
+     "fails": {
+      "C1": 0,
+      "C2": 1
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": false
+    },
+    "B2": {
+     "tests": 3,
+     "disc": 2,
+     "fallback": false,
+     "fails": {
+      "C1": 0,
+      "C2": 2
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": false
+    },
+    "P": {
+     "tests": 1,
+     "disc": 1,
+     "fallback": false,
+     "fails": {
+      "C1": 0,
+      "C2": 1
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": false
+    }
+   },
+   "correct": {
+    "B0": true,
+    "SIM": false,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "django__django-13315",
+   "repo": "django/django",
+   "split": "heldout",
+   "n_correct": 1,
+   "labels": {
+    "C1": false,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C2",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C2",
+    "VOTE-B2": "C2",
+    "P": "C1",
+    "P-norev": "C2",
+    "VOTE-P": "C2"
+   },
+   "info": {
+    "B1": {
+     "tests": 1,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": true
+    },
+    "B2": {
+     "tests": 1,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": false
+    },
+    "P": {
+     "tests": 1,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": false
+    }
+   },
+   "correct": {
+    "B0": false,
+    "SIM": true,
+    "VOTE-B1": false,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": false,
+    "B2": false,
+    "P": false,
+    "B1-norev": false,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "django__django-13925",
+   "repo": "django/django",
+   "split": "heldout",
+   "n_correct": 0,
+   "labels": {
+    "C1": false,
+    "C2": false
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C1",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 2,
+      "C2": 2
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": true
+    },
+    "B2": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 2,
+      "C2": 2
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": true
+    },
+    "P": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 1,
+      "C2": 1
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": true
+    }
+   },
+   "correct": {
+    "B0": false,
+    "SIM": false,
+    "VOTE-B1": false,
+    "VOTE-B2": false,
+    "VOTE-P": false,
+    "B1": false,
+    "B2": false,
+    "P": false,
+    "B1-norev": false,
+    "B2-norev": false,
+    "P-norev": false
+   }
+  },
+  {
+   "instance_id": "django__django-14534",
+   "repo": "django/django",
+   "split": "heldout",
+   "n_correct": 1,
+   "labels": {
+    "C1": true,
+    "C2": false
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C1",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": true
+    },
+    "B2": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": true
+    },
+    "P": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": true
+    }
+   },
+   "correct": {
+    "B0": true,
+    "SIM": true,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "django__django-14672",
+   "repo": "django/django",
+   "split": "heldout",
+   "n_correct": 2,
+   "labels": {
+    "C1": true,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C1",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": true
+    },
+    "B2": {
+     "tests": 2,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": true
+    },
+    "P": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": true
+    }
+   },
+   "correct": {
+    "B0": true,
+    "SIM": true,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "django__django-15103",
+   "repo": "django/django",
+   "split": "heldout",
+   "n_correct": 2,
+   "labels": {
+    "C1": true,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C2",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": true
+    },
+    "B2": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": true
+    },
+    "P": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": true
+    }
+   },
+   "correct": {
+    "B0": true,
+    "SIM": true,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "django__django-15128",
+   "repo": "django/django",
+   "split": "heldout",
+   "n_correct": 1,
+   "labels": {
+    "C1": false,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C1",
+    "B1": "C2",
+    "B1-norev": "C2",
+    "VOTE-B1": "C2",
+    "B2": "C2",
+    "B2-norev": "C2",
+    "VOTE-B2": "C2",
+    "P": "C2",
+    "P-norev": "C2",
+    "VOTE-P": "C2"
+   },
+   "info": {
+    "B1": {
+     "tests": 1,
+     "disc": 1,
+     "fallback": false,
+     "fails": {
+      "C1": 1,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": false
+    },
+    "B2": {
+     "tests": 2,
+     "disc": 2,
+     "fallback": false,
+     "fails": {
+      "C1": 2,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": false
+    },
+    "P": {
+     "tests": 1,
+     "disc": 1,
+     "fallback": false,
+     "fails": {
+      "C1": 1,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": false
+    }
+   },
+   "correct": {
+    "B0": false,
+    "SIM": false,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "django__django-15380",
+   "repo": "django/django",
+   "split": "heldout",
+   "n_correct": 1,
+   "labels": {
+    "C1": false,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C2",
+    "B1": "C2",
+    "B1-norev": "C2",
+    "VOTE-B1": "C2",
+    "B2": "C2",
+    "B2-norev": "C2",
+    "VOTE-B2": "C2",
+    "P": "C2",
+    "P-norev": "C2",
+    "VOTE-P": "C2"
+   },
+   "info": {
+    "B1": {
+     "tests": 1,
+     "disc": 1,
+     "fallback": false,
+     "fails": {
+      "C1": 1,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 2,
+     "fallback": false
+    },
+    "B2": {
+     "tests": 2,
+     "disc": 2,
+     "fallback": false,
+     "fails": {
+      "C1": 2,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": false
+    },
+    "P": {
+     "tests": 3,
+     "disc": 2,
+     "fallback": false,
+     "fails": {
+      "C1": 2,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": false
+    }
+   },
+   "correct": {
+    "B0": false,
+    "SIM": true,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "django__django-15572",
+   "repo": "django/django",
+   "split": "heldout",
+   "n_correct": 1,
+   "labels": {
+    "C1": false,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C1",
+    "B1": "C2",
+    "B1-norev": "C2",
+    "VOTE-B1": "C2",
+    "B2": "C2",
+    "B2-norev": "C2",
+    "VOTE-B2": "C2",
+    "P": "C2",
+    "P-norev": "C2",
+    "VOTE-P": "C2"
+   },
+   "info": {
+    "B1": {
+     "tests": 2,
+     "disc": 2,
+     "fallback": false,
+     "fails": {
+      "C1": 2,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": false
+    },
+    "B2": {
+     "tests": 3,
+     "disc": 2,
+     "fallback": false,
+     "fails": {
+      "C1": 2,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": false
+    },
+    "P": {
+     "tests": 3,
+     "disc": 2,
+     "fallback": false,
+     "fails": {
+      "C1": 2,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": false
+    }
+   },
+   "correct": {
+    "B0": false,
+    "SIM": false,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "django__django-15863",
+   "repo": "django/django",
+   "split": "heldout",
+   "n_correct": 1,
+   "labels": {
+    "C1": false,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C2",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C2",
+    "VOTE-P": "C2"
+   },
+   "info": {
+    "B1": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": true
+    },
+    "B2": {
+     "tests": 2,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 2,
+     "fallback": true
+    },
+    "P": {
+     "tests": 1,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": false
+    }
+   },
+   "correct": {
+    "B0": false,
+    "SIM": true,
+    "VOTE-B1": false,
+    "VOTE-B2": false,
+    "VOTE-P": true,
+    "B1": false,
+    "B2": false,
+    "P": false,
+    "B1-norev": false,
+    "B2-norev": false,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "django__django-15916",
+   "repo": "django/django",
+   "split": "heldout",
+   "n_correct": 1,
+   "labels": {
+    "C1": false,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C1",
+    "B1": "C2",
+    "B1-norev": "C2",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 3,
+     "disc": 1,
+     "fallback": false,
+     "fails": {
+      "C1": 1,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": false
+    },
+    "B2": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": true
+    },
+    "P": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": true
+    }
+   },
+   "correct": {
+    "B0": false,
+    "SIM": false,
+    "VOTE-B1": false,
+    "VOTE-B2": false,
+    "VOTE-P": false,
+    "B1": true,
+    "B2": false,
+    "P": false,
+    "B1-norev": true,
+    "B2-norev": false,
+    "P-norev": false
+   }
+  },
+  {
+   "instance_id": "django__django-15930",
+   "repo": "django/django",
+   "split": "heldout",
+   "n_correct": 0,
+   "labels": {
+    "C1": false,
+    "C2": false
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C2",
+    "B1": "C1",
+    "B1-norev": "C2",
+    "VOTE-B1": "C2",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 1,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 1,
+      "C2": 1
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": false
+    },
+    "B2": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 2,
+      "C2": 2
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": true
+    },
+    "P": {
+     "tests": 1,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 1,
+      "C2": 1
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": true
+    }
+   },
+   "correct": {
+    "B0": false,
+    "SIM": false,
+    "VOTE-B1": false,
+    "VOTE-B2": false,
+    "VOTE-P": false,
+    "B1": false,
+    "B2": false,
+    "P": false,
+    "B1-norev": false,
+    "B2-norev": false,
+    "P-norev": false
+   }
+  },
+  {
+   "instance_id": "django__django-16333",
+   "repo": "django/django",
+   "split": "heldout",
+   "n_correct": 2,
+   "labels": {
+    "C1": true,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C2",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": true
+    },
+    "B2": {
+     "tests": 1,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": true
+    },
+    "P": {
+     "tests": 2,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 2,
+     "fallback": true
+    }
+   },
+   "correct": {
+    "B0": true,
+    "SIM": true,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "django__django-16612",
+   "repo": "django/django",
+   "split": "heldout",
+   "n_correct": 1,
+   "labels": {
+    "C1": false,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C1",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C2",
+    "B2-norev": "C2",
+    "VOTE-B2": "C2",
+    "P": "C2",
+    "P-norev": "C2",
+    "VOTE-P": "C2"
+   },
+   "info": {
+    "B1": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 0,
+     "fallback": true
+    },
+    "B2": {
+     "tests": 3,
+     "disc": 2,
+     "fallback": false,
+     "fails": {
+      "C1": 2,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": false
+    },
+    "P": {
+     "tests": 3,
+     "disc": 2,
+     "fallback": false,
+     "fails": {
+      "C1": 2,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": false
+    }
+   },
+   "correct": {
+    "B0": false,
+    "SIM": false,
+    "VOTE-B1": false,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": false,
+    "B2": true,
+    "P": true,
+    "B1-norev": false,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "django__django-16801",
+   "repo": "django/django",
+   "split": "heldout",
+   "n_correct": 2,
+   "labels": {
+    "C1": true,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C2",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": true
+    },
+    "B2": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": true
+    },
+    "P": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": true
+    }
+   },
+   "correct": {
+    "B0": true,
+    "SIM": true,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "django__django-16938",
+   "repo": "django/django",
+   "split": "heldout",
+   "n_correct": 1,
+   "labels": {
+    "C1": false,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C1",
+    "B1": "C2",
+    "B1-norev": "C2",
+    "VOTE-B1": "C2",
+    "B2": "C2",
+    "B2-norev": "C2",
+    "VOTE-B2": "C2",
+    "P": "C2",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 1,
+     "disc": 1,
+     "fallback": false,
+     "fails": {
+      "C1": 1,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": false
+    },
+    "B2": {
+     "tests": 1,
+     "disc": 1,
+     "fallback": false,
+     "fails": {
+      "C1": 1,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": false
+    },
+    "P": {
+     "tests": 1,
+     "disc": 1,
+     "fallback": false,
+     "fails": {
+      "C1": 1,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 2,
+     "fallback": true
+    }
+   },
+   "correct": {
+    "B0": false,
+    "SIM": false,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": false,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": false
+   }
+  },
+  {
+   "instance_id": "django__django-17029",
+   "repo": "django/django",
+   "split": "heldout",
+   "n_correct": 2,
+   "labels": {
+    "C1": true,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C2",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": true
+    },
+    "B2": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": true
+    },
+    "P": {
+     "tests": 2,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 2,
+     "fallback": true
+    }
+   },
+   "correct": {
+    "B0": true,
+    "SIM": true,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "django__django-11333",
+   "repo": "django/django",
+   "split": "heldout_qwen",
+   "n_correct": 1,
+   "labels": {
+    "C1": false,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C1",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 0,
+     "fallback": true
+    },
+    "B2": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 0,
+     "fallback": true
+    },
+    "P": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 0,
+     "fallback": true
+    }
+   },
+   "correct": {
+    "B0": false,
+    "SIM": false,
+    "VOTE-B1": false,
+    "VOTE-B2": false,
+    "VOTE-P": false,
+    "B1": false,
+    "B2": false,
+    "P": false,
+    "B1-norev": false,
+    "B2-norev": false,
+    "P-norev": false
+   }
+  },
+  {
+   "instance_id": "django__django-13033",
+   "repo": "django/django",
+   "split": "heldout_qwen",
+   "n_correct": 1,
+   "labels": {
+    "C1": false,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C2",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C2",
+    "B2-norev": "C2",
+    "VOTE-B2": "C2",
+    "P": "C2",
+    "P-norev": "C2",
+    "VOTE-P": "C2"
+   },
+   "info": {
+    "B1": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 0,
+     "fallback": true
+    },
+    "B2": {
+     "tests": 3,
+     "disc": 2,
+     "fallback": false,
+     "fails": {
+      "C1": 2,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 3,
+     "fallback": false
+    },
+    "P": {
+     "tests": 3,
+     "disc": 2,
+     "fallback": false,
+     "fails": {
+      "C1": 2,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": false
+    }
+   },
+   "correct": {
+    "B0": false,
+    "SIM": true,
+    "VOTE-B1": false,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": false,
+    "B2": true,
+    "P": true,
+    "B1-norev": false,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "django__django-15128",
+   "repo": "django/django",
+   "split": "heldout_qwen",
+   "n_correct": 1,
+   "labels": {
+    "C1": false,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C1",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 0,
+     "fallback": true
+    },
+    "B2": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 0,
+     "fallback": true
+    },
+    "P": {
+     "tests": 1,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 1,
+      "C2": 1
+     }
+    },
+    "VOTE-P": {
+     "tests": 2,
+     "fallback": true
+    }
+   },
+   "correct": {
+    "B0": false,
+    "SIM": false,
+    "VOTE-B1": false,
+    "VOTE-B2": false,
+    "VOTE-P": false,
+    "B1": false,
+    "B2": false,
+    "P": false,
+    "B1-norev": false,
+    "B2-norev": false,
+    "P-norev": false
+   }
+  },
+  {
+   "instance_id": "django__django-16801",
+   "repo": "django/django",
+   "split": "heldout_qwen",
+   "n_correct": 2,
+   "labels": {
+    "C1": true,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C2",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": true
+    },
+    "B2": {
+     "tests": 1,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 2,
+     "fallback": true
+    },
+    "P": {
+     "tests": 3,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": true
+    }
+   },
+   "correct": {
+    "B0": true,
+    "SIM": true,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
+    "B1-norev": true,
+    "B2-norev": true,
+    "P-norev": true
+   }
+  },
+  {
+   "instance_id": "django__django-11265",
+   "repo": "django/django",
+   "split": "ext_qwen",
+   "n_correct": 1,
+   "labels": {
+    "C1": false,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C1",
+    "B1": "C1",
+    "B1-norev": "C1",
+    "VOTE-B1": "C1",
+    "B2": "C1",
+    "B2-norev": "C1",
+    "VOTE-B2": "C1",
+    "P": "C1",
+    "P-norev": "C1",
+    "VOTE-P": "C1"
+   },
+   "info": {
+    "B1": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 0,
+     "fallback": true
+    },
+    "B2": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 0,
+     "fallback": true
+    },
+    "P": {
+     "tests": 0,
+     "disc": 0,
+     "fallback": true,
+     "fails": {
+      "C1": 0,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 0,
+     "fallback": true
+    }
+   },
+   "correct": {
+    "B0": false,
+    "SIM": false,
+    "VOTE-B1": false,
+    "VOTE-B2": false,
+    "VOTE-P": false,
+    "B1": false,
+    "B2": false,
+    "P": false,
+    "B1-norev": false,
+    "B2-norev": false,
+    "P-norev": false
+   }
+  },
+  {
+   "instance_id": "django__django-12050",
+   "repo": "django/django",
+   "split": "ext_qwen",
+   "n_correct": 1,
+   "labels": {
+    "C1": false,
+    "C2": true
+   },
+   "picks": {
+    "B0": "C1",
+    "SIM": "C2",
+    "B1": "C2",
+    "B1-norev": "C2",
+    "VOTE-B1": "C2",
+    "B2": "C2",
+    "B2-norev": "C2",
+    "VOTE-B2": "C2",
+    "P": "C2",
+    "P-norev": "C2",
+    "VOTE-P": "C2"
+   },
+   "info": {
+    "B1": {
+     "tests": 3,
+     "disc": 2,
+     "fallback": false,
+     "fails": {
+      "C1": 2,
+      "C2": 0
+     }
+    },
+    "VOTE-B1": {
+     "tests": 3,
+     "fallback": false
+    },
+    "B2": {
+     "tests": 2,
+     "disc": 1,
+     "fallback": false,
+     "fails": {
+      "C1": 1,
+      "C2": 0
+     }
+    },
+    "VOTE-B2": {
+     "tests": 2,
+     "fallback": false
+    },
+    "P": {
+     "tests": 3,
+     "disc": 3,
+     "fallback": false,
+     "fails": {
+      "C1": 3,
+      "C2": 0
+     }
+    },
+    "VOTE-P": {
+     "tests": 3,
+     "fallback": false
+    }
+   },
+   "correct": {
+    "B0": false,
+    "SIM": true,
+    "VOTE-B1": true,
+    "VOTE-B2": true,
+    "VOTE-P": true,
+    "B1": true,
+    "B2": true,
+    "P": true,
     "B1-norev": true,
     "B2-norev": true,
     "P-norev": true
