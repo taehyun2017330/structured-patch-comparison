@@ -1,1 +1,1 @@
-{"splits": [{"name": "Pilot", "done": 20, "total": 24}, {"name": "Held-out", "done": 0, "total": 60}], "calls": 187, "tokens": 1483507, "model": "Claude Sonnet 5.5", "time": "03:33"}
+{"splits": [{"name": "Pilot", "done": 24, "total": 24}, {"name": "Held-out", "done": 15, "total": 60}], "calls": 369, "tokens": 2997536, "model": "Claude Sonnet 5.5", "time": "03:43"}

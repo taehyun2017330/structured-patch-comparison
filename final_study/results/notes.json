@@ -9,7 +9,11 @@
   "03:17 Pilot launched: 24 issues, 4 in parallel. Code pushed to branch final-study.",
   "03:24 First 8 pilot issues clean: all patches apply, ~2 min per issue, 11\u201341k tokens per arm (cap 60k). ETAs moved up.",
   "03:25 Added core metrics from the midterm plan: harmful rejection (a correct patch fails an admitted test) and bug reproduction (an admitted test fails on the original code).",
-  "03:26 Slides drafted with placeholders: https://claude.ai/artifact/2nX7UMM9TBTtvV7e26KjpU"
+  "03:26 Slides drafted with placeholders: https://claude.ai/artifact/2nX7UMM9TBTtvV7e26KjpU",
+  "03:32 Pilot: 20/24 done; 4 matplotlib issues hit a container UID bug (fixed) and are retrying.",
+  "03:32 Pilot one-correct (n=10): B0 7, SIM 6, B1 9, B2 10, P 10, VOTE-B2 10. B2 is near ceiling, so P vs B2 may be underpowered.",
+  "03:33 Pre-registration committed and pushed (b620b3a). Held-out run started (60 issues, Sonnet 5.5, 4 parallel).",
+  "03:34 Second generator in setup: Qwen3-Coder-30B FP8 downloaded; vLLM job goes to cml-wriva-high (1x H100)."
  ],
  "eta": {
   "pilot": "~3:35am Wed",
@@ -18,8 +22,8 @@
  "checklist": [
   {
    "item": "(1) Get past n = 1: run B1, B2, P cheaply on 20\u201330 issues and see where they disagree",
-   "detail": "24-issue stratified pilot of real pairs, all three arms",
-   "status": "run",
+   "detail": "24-issue pilot: 20 done (4 matplotlib retrying). Arms disagree on 6/20; one-correct: B1 9/10, B2 10/10, P 10/10, B0 7/10",
+   "status": "done",
    "eta": "~3:35am Wed"
   },
   {
@@ -30,13 +34,13 @@
   {
    "item": "(1) Scale the held-out set to at least 50 issues",
    "detail": "60 held-out issues: 36 one-correct, 12 both, 12 neither",
-   "status": "todo",
+   "status": "run",
    "eta": "~4:30am Wed"
   },
   {
    "item": "(1) Pre-register one metric: selection accuracy vs hidden tests where candidates differ",
-   "detail": "Accuracy on held-out one-correct issues, P vs B2, sign test. Committed to GitHub before held-out runs",
-   "status": "todo",
+   "detail": "Committed b620b3a at 03:33, before the first held-out issue. Primary: P vs B2 accuracy on 36 held-out one-correct issues",
+   "status": "done",
    "eta": "~3:40am Wed"
   },
   {
@@ -57,8 +61,8 @@
   },
   {
    "item": "(3) Cheap non-LLM baseline that finds divergent inputs and votes",
-   "detail": "SIM (patch-consensus vote, no LLM): 60.4% vs 48.1% fixed order. VOTE (behavior vote over 3 other systems on generated inputs, no expected values) running",
-   "status": "run",
+   "detail": "SIM (no LLM): 60.4% on all 106. VOTE (behavior vote over 3 other systems, no expected values): 10/10 on pilot with B2 inputs",
+   "status": "done",
    "eta": "~3:35am Wed"
   },
   {
@@ -71,6 +75,12 @@
    "item": "First: how often is exactly one candidate correct in real pairs?",
    "detail": "21% across 10 real system pairs (17\u201326%); median 27% over 9,045 pairs",
    "status": "done"
+  },
+  {
+   "item": "Extra: second generator (open weights) for robustness",
+   "detail": "Qwen3-Coder-30B on our H100 via vLLM; same held-out issues + 58 extension issues, fanned out as Slurm jobs",
+   "status": "run",
+   "eta": "~6:00am Wed"
   }
  ]
 }
