@@ -13,6 +13,7 @@ def j(name, default=None):
 
 data = {"a0": j("a0_headroom.json", {}), "a1": j("a1_static_baselines.json", {}),
         "summary": j("summary.json", {}), "progress": j("progress.json", {}),
+        "sel": {k: v for k, v in (j("selection_results.json", {}) or {}).items() if k != "rows"},
         "notes": j("notes.json", {"items": []}), "updated": time.strftime("%a %b %d, %-I:%M %p ET")}
 
 TEMPLATE = r"""<title>Patch Selection Study</title>
@@ -87,14 +88,33 @@ tr.hl td{font-weight:600}
 </div></section>
 
 <section class="band hr"><div class="wrap">
+  <h2>Midterm feedback checklist</h2>
+  <p class="sub">Each point from Furong's midterm feedback, with status and when we expect it.</p>
+  <div class="scroll"><table id="fb"></table></div>
+</div></section>
+
+<section class="band hr"><div class="wrap">
   <h2 id="seltitle">Selection accuracy where exactly one candidate is correct</h2>
   <p class="sub" id="selsub"></p>
   <div class="scroll"><table id="sel"></table></div>
 </div></section>
 
 <section class="band hr"><div class="wrap two">
+  <div>
+    <h2>Head-to-head, same issues</h2>
+    <p class="sub">Wins and losses on the issues where exactly one candidate is correct. P vs B2 on held-out is the pre-registered comparison.</p>
+    <div class="scroll"><table id="pairs2"></table></div>
+  </div>
+  <div>
+    <h2>What the tests did</h2>
+    <p class="sub">Per arm, over all finished issues (pilot + held-out).</p>
+    <div class="scroll"><table id="util"></table></div>
+  </div>
+</div></section>
+
+<section class="band hr"><div class="wrap two">
   <div><h2>Run progress</h2><div id="prog"></div></div>
-  <div><h2>Midterm feedback</h2><div class="scroll"><table id="fb"></table></div></div>
+  <div><h2>Candidate pool</h2><p class="sub">Agentless-1.5 vs OpenHands-2.1 on SWE-bench Verified.</p><div class="scroll"><table id="pool"></table></div></div>
 </div></section>
 
 <section class="band hr"><div class="wrap">
@@ -125,26 +145,47 @@ document.getElementById("pairs").innerHTML = pairs.map(p => {
   const t = p.n0 + p.n1 + p.n2;
   return `<div class="row"><div>${esc(p.pair)}</div><div class="bar"><span class="s1" style="width:${100*p.n1/t}%"></span><span class="s2" style="width:${100*p.n2/t}%"></span><span class="s0" style="width:${100*p.n0/t}%"></span></div><div class="num">${(100*p.n1/t).toFixed(0)}%</div></div>`;
 }).join("");
-const cols = S.columns || ["pilot", "held-out"];
-const cell = v => v && v.n ? `${v.k}/${v.n} <span style="color:var(--mute)">(${pct(v.k/v.n)})</span>` : "–";
-const rows = S.table || [
-  {arm:"B0 · fixed order", uses:"nothing", cells:{"pilot":{k:a1.B0_pilot_one_correct?.[0],n:a1.B0_pilot_one_correct?.[1]},"held-out":{k:a1.B0_heldout_one_correct?.[0],n:a1.B0_heldout_one_correct?.[1]}}, all:one},
-  {arm:"SIM · patch-consensus vote", uses:"3 other systems' patches", cells:{"pilot":{k:a1.SIM_pilot_one_correct?.[0],n:a1.SIM_pilot_one_correct?.[1]},"held-out":{k:a1.SIM_heldout_one_correct?.[0],n:a1.SIM_heldout_one_correct?.[1]}}, all:a1.SIM?.by_n_correct["1"]},
-  {arm:"VOTE · behavior vote on generated inputs", uses:"inputs, no expectations", cells:{}},
-  {arm:"B1 · issue-only tests", uses:"LLM", cells:{}},
-  {arm:"B2 · candidate-aware tests", uses:"LLM", cells:{}},
-  {arm:"P · structured differences + justified expectations", uses:"LLM", cells:{}, hl:true}
+const SEL = D.sel || {}, BY = SEL.by || {}, ETA = (D.notes.eta || {});
+const cols = [["pilot","Pilot"],["heldout","Held-out"]];
+const pend = c => `<span class="pill todo">pending${ETA[c] ? " · " + esc(ETA[c]) : ""}</span>`;
+const cellv = (v, c) => v && v.n ? `${v.k}/${v.n} <span style="color:var(--mute)">(${pct(v.k/v.n)})</span>` : pend(c);
+const M = [
+  ["B0","Fixed order","nothing"],
+  ["SIM","Patch-consensus vote","3 other systems' patches, no LLM"],
+  ["VOTE-B2","Behavior vote on B2's inputs","LLM inputs, no expected values"],
+  ["VOTE-P","Behavior vote on P's inputs","LLM inputs, no expected values"],
+  ["B1","Issue-only tests","LLM, issue + code"],
+  ["B2","Candidate-aware tests","LLM, + both diffs"],
+  ["P","Structured differences + justified expectations","LLM, + both diffs", true],
+  ["B2-norev","B2 without reviewer","ablation"],
+  ["P-norev","P without reviewer","ablation"]
 ];
-document.getElementById("selsub").textContent = S.sel_sub || "Chance is 50%. Each cell is correct picks / issues. LLM arms fill in as issues finish.";
+const allE = {"B0": a1.B0?.by_n_correct["1"], "SIM": a1.SIM?.by_n_correct["1"]};
+const doneN = c => (BY[c + "/1"] && BY[c + "/1"].B0 && BY[c + "/1"].B0.n) || 0;
+const totN = {pilot:12, heldout:36};
+document.getElementById("selsub").textContent = "Chance is 50%. Cells show correct picks / finished issues so far (target: 12 pilot, 36 held-out). Held-out P vs B2 is the pre-registered metric.";
 document.getElementById("sel").innerHTML =
-  `<thead><tr><th>Method</th><th>Uses</th>${cols.map(c=>`<th class="n">${esc(c)}</th>`).join("")}<th class="n">all eligible</th></tr></thead><tbody>` +
-  rows.map(r => `<tr class="${r.hl?"hl":""}"><td>${esc(r.arm)}</td><td style="color:var(--mute)">${esc(r.uses)}</td>${cols.map(c => `<td class="n">${cell((r.cells||{})[c] && {k:(r.cells[c]).k,n:(r.cells[c]).n})}</td>`).join("")}<td class="n">${r.all ? cell({k:r.all.correct,n:r.all.n}) : "–"}</td></tr>`).join("") + "</tbody>";
-const sp = P.splits || [{name:"Smoke test", done:0, total:1},{name:"Pilot", done:0, total:24},{name:"Held-out", done:0, total:60}];
-document.getElementById("prog").innerHTML = sp.map(s => `<div class="plab"><span>${esc(s.name)}</span><span class="num">${s.done} / ${s.total} issues</span></div><div class="prog"><span style="width:${100*s.done/Math.max(1,s.total)}%"></span></div>`).join("") +
-  `<p class="sub num" style="text-align:left">${P.calls ?? 0} model calls · ${((P.tokens||0)/1e6).toFixed(2)}M tokens · ${esc(P.model || "Claude Sonnet 5.5")} via Pro subscription</p>` +
-  (P.eta ? `<p class="sub" style="text-align:left">${esc(P.eta)}</p>` : "");
-const fb = (D.notes.feedback || []);
-document.getElementById("fb").innerHTML = "<tbody>" + fb.map(([t,s]) => `<tr><td>${esc(t)}</td><td class="n"><span class="pill ${esc(s)}">${s==="run"?"running":s==="todo"?"next":"done"}</span></td></tr>`).join("") + "</tbody>";
+  `<thead><tr><th>Method</th><th>Uses</th>${cols.map(([c,l])=>`<th class="n">${l}</th>`).join("")}<th class="n">All 106 eligible</th></tr></thead><tbody>` +
+  M.map(([k,name,uses,hl]) => `<tr class="${hl?"hl":""}"><td>${esc(k)} · ${esc(name)}</td><td style="color:var(--mute)">${esc(uses)}</td>${cols.map(([c]) => {
+      const v = BY[c + "/1"] && BY[c + "/1"][k];
+      const partial = v && v.n && doneN(c) < totN[c] ? ` <span style="color:var(--mute);font-size:12px">so far</span>` : "";
+      return `<td class="n">${cellv(v, c)}${partial}</td>`; }).join("")}<td class="n">${allE[k] ? cellv({k:allE[k].correct,n:allE[k].n}) : '<span style="color:var(--mute)">needs LLM runs</span>'}</td></tr>`).join("") + "</tbody>";
+const PP = SEL.paired || {};
+const cmp = [["P","B2"],["P","B1"],["B2","B1"],["P","B0"],["P","SIM"],["P","VOTE-P"]];
+document.getElementById("pairs2").innerHTML = `<thead><tr><th>Comparison</th>${cols.map(([c,l])=>`<th class="n">${l} W–L</th>`).join("")}</tr></thead><tbody>` +
+  cmp.map(([a,b]) => `<tr class="${a==="P"&&b==="B2"?"hl":""}"><td>${a} vs ${b}</td>${cols.map(([c]) => { const v = PP[c+":"+a+"_vs_"+b]; return `<td class="n">${v && doneN(c) ? v.wins+"–"+v.losses+` <span style="color:var(--mute)">p=${v.p_sign}</span>` : pend(c)}</td>`; }).join("")}</tr>`).join("") + "</tbody>";
+const U = SEL.utility || {};
+document.getElementById("util").innerHTML = `<thead><tr><th>Arm</th><th class="n">Issues</th><th class="n">Usable tests</th><th class="n">Separates C1/C2</th><th class="n">Reproduces bug</th><th class="n">Rejects a correct patch</th><th class="n">Fallback</th><th class="n">Tokens</th></tr></thead><tbody>` +
+  ["B1","B2","P"].map(a => { const u = U[a]; return u && u.issues ? `<tr><td>${a}</td><td class="n">${u.issues}</td><td class="n">${u.with_admitted_usable_tests}</td><td class="n">${u.with_discriminating_test}</td><td class="n">${u.bug_reproduced_issues ?? "–"}</td><td class="n">${u.harmful_rejection_issues ?? "–"}</td><td class="n">${u.fallback}</td><td class="n">${(u.mean_tokens/1000).toFixed(1)}k</td></tr>` : `<tr><td>${a}</td><td class="n" colspan="7">${pend("pilot")}</td></tr>`; }).join("") + "</tbody>";
+const cs = D.notes.pool || null;
+document.getElementById("pool").innerHTML = `<thead><tr><th>Stratum</th><th class="n">Eligible</th><th class="n">Pilot</th><th class="n">Held-out</th></tr></thead><tbody>` +
+  [["Exactly one correct","1",12,36],["Both correct","2",6,12],["Neither correct","0",6,12]].map(([l,k,p,h]) => `<tr><td>${l}</td><td class="n">${a1.B0 ? a1.B0.by_n_correct[k].n : "–"}</td><td class="n">${p}</td><td class="n">${h}</td></tr>`).join("") +
+  `<tr><td style="color:var(--mute)">Excluded (identical 31, missing 11)</td><td class="n">42</td><td></td><td></td></tr></tbody>`;
+const sp = P.splits || [{name:"Pilot", done:0, total:24},{name:"Held-out", done:0, total:60}];
+document.getElementById("prog").innerHTML = sp.map(s => `<div class="plab"><span>${esc(s.name)}${ETA[s.name==="Pilot"?"pilot":"heldout"] ? ' <span style="color:var(--mute)">· ETA ' + esc(ETA[s.name==="Pilot"?"pilot":"heldout"]) + "</span>" : ""}</span><span class="num">${s.done} / ${s.total} issues</span></div><div class="prog"><span style="width:${100*s.done/Math.max(1,s.total)}%"></span></div>`).join("") +
+  `<p class="sub num" style="text-align:left">${P.calls ?? 0} model calls · ${((P.tokens||0)/1e6).toFixed(2)}M tokens · ${esc(P.model || "Claude Sonnet 5.5")} via Pro subscription</p>`;
+const fb = (D.notes.checklist || []);
+document.getElementById("fb").innerHTML = `<thead><tr><th>Feedback</th><th>What we did</th><th class="n">Status</th></tr></thead><tbody>` + fb.map(x => `<tr><td>${esc(x.item)}</td><td style="color:var(--mute)">${esc(x.detail)}</td><td class="n"><span class="pill ${esc(x.status)}">${x.status==="run"?"running":x.status==="todo"?"next":"done"}</span>${x.eta && x.status!=="done" ? `<div style="font-size:12px;color:var(--mute);margin-top:4px">ETA ${esc(x.eta)}</div>` : ""}</td></tr>`).join("") + "</tbody>";
 document.getElementById("log").innerHTML = (D.notes.items || []).slice().reverse().map(x => `<li>${esc(x)}</li>`).join("");
 }
 </script>

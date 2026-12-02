@@ -145,10 +145,23 @@ def main():
     util = {}
     for a in ARMS:
         xs = [x["info"][a] for x in rows]
+        harm = repro = n_adm = n_gen = n_withheld = 0
+        for r in recs:
+            rec = r["arms"].get(a, {})
+            final = rec.get("final") or {}
+            adm = usable_tests(final, rec.get("admitted") or [])
+            n_adm += len(rec.get("admitted") or [])
+            n_gen += len(final)
+            # harmful rejection: a candidate that passes hidden tests fails >=1 admitted usable test
+            harm += any(r["labels"][v] and any(final[fn][v][0]["status"] != "pass" for fn in adm) for v in ("C1", "C2"))
+            # bug reproduction: >=1 admitted usable test fails on original code
+            repro += any(final[fn].get("orig", [{}])[0].get("status") not in ("pass", None) for fn in adm)
         util[a] = {"issues": len(xs), "with_admitted_usable_tests": sum(i["tests"] > 0 for i in xs),
                    "with_discriminating_test": sum(i["disc"] > 0 for i in xs),
                    "fallback": sum(i["fallback"] for i in xs),
-                   "mean_tokens": round(sum(tok[a]) / max(1, len(tok[a])))}
+                   "mean_tokens": round(sum(tok[a]) / max(1, len(tok[a]))),
+                   "harmful_rejection_issues": harm, "bug_reproduced_issues": repro,
+                   "tests_generated": n_gen, "tests_admitted": n_adm}
     out["utility"] = util
     out["arm_disagreement"] = sum(len({x["picks"][a] for a in ARMS}) > 1 for x in rows)
     out["rows"] = rows

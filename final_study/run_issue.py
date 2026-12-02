@@ -22,7 +22,11 @@ TOKEN_CAP = int(os.environ.get("SEL_TOKEN_CAP", "60000"))
 MAX_TESTS = 3
 REPEATS = 2
 FN_TIMEOUT = 60
-PODMAN = ["podman", "--root", "/tmp/tbanerje/podroot", "--runroot", "/tmp/tbanerje/podrun"]
+PODMAN = ["podman", "--root", os.environ.get("SEL_PODROOT", "/tmp/tbanerje/podroot"),
+          "--runroot", os.environ.get("SEL_PODRUN", "/tmp/tbanerje/podrun"),
+          "--storage-opt", "overlay.ignore_chown_errors=true"]  # images with UIDs outside subuid range
+if os.environ.get("SEL_CGROUPFS"):  # compute nodes without a systemd user session
+    PODMAN += ["--cgroup-manager=cgroupfs"]
 CTX_CHARS = 48000
 CASES = HERE / "data" / "cases.jsonl"
 VERIFIED = HERE / "data" / "swebench_verified.jsonl"
@@ -37,17 +41,36 @@ class RateLimited(Exception):
     pass
 
 
+# Never pay per call: strip every API-key / alternate-provider variable so the CLI can only use the
+# user's claude.ai subscription login, and refuse to run if the login is anything else.
+SUBSCRIPTION_ENV = {k: v for k, v in os.environ.items()
+                    if not (k.startswith("ANTHROPIC_") or k in ("CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX",
+                                                                "AWS_BEARER_TOKEN_BEDROCK"))}
+
+
+def assert_subscription():
+    if os.environ.get("SEL_BACKEND") == "openai":
+        return  # local open-weights server, no Anthropic calls
+    out = subprocess.run(["claude", "auth", "status"], capture_output=True, text=True, env=SUBSCRIPTION_ENV).stdout
+    st = json.loads(out)
+    if not (st.get("loggedIn") and st.get("authMethod") == "claude.ai" and st.get("apiProvider") == "firstParty"):
+        raise SystemExit(f"refusing to run: claude CLI is not on the claude.ai subscription login ({st})")
+
+
 def llm(prompt, acct, label, outdir):
     """One headless call, no tools, custom system prompt. Records full receipt."""
     est = len(prompt) // 3 + 8000
     if acct["tokens"] + est > TOKEN_CAP:
         acct["skipped"].append(label)
         return None
+    if os.environ.get("SEL_BACKEND") == "openai":
+        return llm_openai(prompt, acct, label, outdir)
     cmd = ["claude", "-p", "--model", MODEL, "--system-prompt", PR.SYSTEM, "--tools", "",
            "--setting-sources", "", "--strict-mcp-config", "--no-session-persistence",
            "--output-format", "json"]
     for attempt in range(6):
-        p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=900, cwd="/tmp")
+        p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=900, cwd="/tmp",
+                           env=SUBSCRIPTION_ENV)
         try:
             d = json.loads(p.stdout)
         except Exception:
@@ -72,6 +95,34 @@ def llm(prompt, acct, label, outdir):
     with open(outdir / "llm_calls.jsonl", "a") as f:
         f.write(json.dumps(rec) + "\n")
     return None if d.get("is_error") else d.get("result", "")
+
+
+def llm_openai(prompt, acct, label, outdir):
+    """Same budget accounting, via a local vLLM OpenAI-compatible server (open-weights generator)."""
+    import urllib.request
+    base = open(os.environ["SEL_OPENAI_BASE_FILE"]).read().strip() if os.environ.get("SEL_OPENAI_BASE_FILE") \
+        else os.environ["SEL_OPENAI_BASE"]
+    body = {"model": MODEL, "temperature": 0.2, "max_tokens": 8000,
+            "messages": [{"role": "system", "content": PR.SYSTEM}, {"role": "user", "content": prompt}]}
+    d, err = None, None
+    for attempt in range(5):
+        try:
+            req = urllib.request.Request(base.rstrip("/") + "/v1/chat/completions", data=json.dumps(body).encode(),
+                                         headers={"Content-Type": "application/json"})
+            d = json.loads(urllib.request.urlopen(req, timeout=900).read())
+            break
+        except Exception as e:  # server busy / restarting
+            err = repr(e)
+            time.sleep(30 * (attempt + 1))
+    text = d["choices"][0]["message"]["content"] if d else None
+    u = (d or {}).get("usage", {}) or {}
+    toks = int(u.get("total_tokens", 0) or 0)
+    acct["tokens"] += toks
+    acct["calls"] += 1
+    with open(outdir / "llm_calls.jsonl", "a") as f:
+        f.write(json.dumps({"label": label, "prompt": prompt, "response": text, "usage": u, "tokens": toks,
+                            "is_error": d is None, "error": err, "model": MODEL}) + "\n")
+    return text
 
 
 def extract(text, lang):
@@ -144,6 +195,8 @@ class Box:
 
     def stop(self):
         subprocess.run(PODMAN + ["rm", "-f", self.name], capture_output=True)
+        # free /tmp: each instance image is used by exactly one issue
+        subprocess.run(PODMAN + ["rmi", "-f", self.image], capture_output=True)
 
 
 def file_windows(box, patches):
@@ -304,4 +357,5 @@ def main(iid, outdir):
 
 
 if __name__ == "__main__":
+    assert_subscription()
     main(sys.argv[1], sys.argv[2])

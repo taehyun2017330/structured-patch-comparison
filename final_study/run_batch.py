@@ -28,6 +28,10 @@ def one(iid):
 
 
 progress()
-with cf.ThreadPoolExecutor(workers) as ex:
-    list(ex.map(one, ids))
+for attempt in range(2):  # second pass retries issues without a result (infra failures)
+    todo = [i for i in ids if not (RUNS / split / i / "result.json").exists()]
+    if not todo:
+        break
+    with cf.ThreadPoolExecutor(workers) as ex:
+        list(ex.map(one, todo))
 print("BATCH DONE", split)
