@@ -1,0 +1,235 @@
+{
+ "images": {
+  "pilot": {
+   "dockerhub": 24
+  },
+  "heldout": {
+   "dockerhub": 48,
+   "ghcr": 12
+  },
+  "ext": {
+   "ghcr": 34
+  },
+  "heldout_qwen": {
+   "dockerhub": 48,
+   "ghcr": 4
+  },
+  "pilot_qwen": {
+   "dockerhub": 19,
+   "ghcr": 2
+  },
+  "ext_qwen": {
+   "dockerhub": 26,
+   "ghcr": 31
+  },
+  "pair2_qwen": {
+   "ghcr": 75,
+   "dockerhub": 5
+  },
+  "pair3_qwen": {
+   "ghcr": 107
+  },
+  "pair4_qwen": {
+   "ghcr": 113
+  },
+  "heldout_devstral-small": {
+   "ghcr": 60
+  },
+  "heldout_gpt-oss-120b": {
+   "ghcr": 59
+  }
+ },
+ "paired_diff": {
+  "sonnet_heldout:P-B2": {
+   "n": 36,
+   "discordant": [
+    2,
+    1
+   ],
+   "diff_ci_pct": [
+    2.8,
+    -7.6,
+    13.5
+   ]
+  },
+  "sonnet_heldout:B2-norev-B2": {
+   "n": 36,
+   "discordant": [
+    5,
+    0
+   ],
+   "diff_ci_pct": [
+    13.9,
+    2.4,
+    27.4
+   ]
+  },
+  "sonnet_heldout:P-norev-P": {
+   "n": 36,
+   "discordant": [
+    5,
+    2
+   ],
+   "diff_ci_pct": [
+    8.3,
+    -6.5,
+    23.5
+   ]
+  },
+  "qwen_pooled:P-B2": {
+   "n": 399,
+   "discordant": [
+    16,
+    13
+   ],
+   "diff_ci_pct": [
+    0.8,
+    -1.9,
+    3.4
+   ]
+  },
+  "qwen_pooled:B2-norev-B2": {
+   "n": 399,
+   "discordant": [
+    0,
+    1
+   ],
+   "diff_ci_pct": [
+    -0.3,
+    -0.8,
+    0.3
+   ]
+  },
+  "qwen_pooled:P-norev-P": {
+   "n": 399,
+   "discordant": [
+    2,
+    3
+   ],
+   "diff_ci_pct": [
+    -0.3,
+    -1.4,
+    0.9
+   ]
+  },
+  "devstral_heldout:P-B2": {
+   "n": 36,
+   "discordant": [
+    2,
+    2
+   ],
+   "diff_ci_pct": [
+    0.0,
+    -10.4,
+    10.4
+   ]
+  },
+  "devstral_heldout:B2-norev-B2": {
+   "n": 36,
+   "discordant": [
+    1,
+    1
+   ],
+   "diff_ci_pct": [
+    0.0,
+    -7.3,
+    7.3
+   ]
+  },
+  "devstral_heldout:P-norev-P": {
+   "n": 36,
+   "discordant": [
+    1,
+    0
+   ],
+   "diff_ci_pct": [
+    2.8,
+    -2.4,
+    7.8
+   ]
+  }
+ },
+ "norev": {
+  "heldout": {
+   "B1": 30,
+   "B2": 28,
+   "P": 29,
+   "B1-norev": 29,
+   "B2-norev": 33,
+   "P-norev": 32,
+   "n": 36
+  },
+  "heldout_qwen": {
+   "B1": 18,
+   "B2": 19,
+   "P": 18,
+   "B1-norev": 18,
+   "B2-norev": 18,
+   "P-norev": 18,
+   "n": 33
+  },
+  "heldout_devstral-small": {
+   "B1": 17,
+   "B2": 18,
+   "P": 18,
+   "B1-norev": 17,
+   "B2-norev": 18,
+   "P-norev": 19,
+   "n": 36
+  }
+ },
+ "harmful_rejection_heldout": {
+  "B1": {
+   "with_review": 2,
+   "without_review": 9
+  },
+  "B2": {
+   "with_review": 3,
+   "without_review": 6
+  },
+  "P": {
+   "with_review": 4,
+   "without_review": 8
+  }
+ },
+ "p_analysis": {
+  "parsed": 84,
+  "issues": 84,
+  "diffs_mean": 3.19,
+  "diffs_total": 268,
+  "sources": {
+   "issue text": 173,
+   "tested": 225,
+   "ambiguous": 47,
+   "documentation": 18,
+   "original-code contract": 30
+  }
+ },
+ "time": {
+  "heldout": {
+   "n": 60,
+   "median_s": 125.9,
+   "total_h": 2.8
+  },
+  "heldout_qwen": {
+   "n": 52,
+   "median_s": 885.9,
+   "total_h": 11.8
+  },
+  "heldout_devstral-small": {
+   "n": 60,
+   "median_s": 192.4,
+   "total_h": 3.5
+  }
+ },
+ "calls": {
+  "total": 7632,
+  "tokens": 48640745,
+  "by_model": {
+   "claude-sonnet-5-5": 1077,
+   "qwen3-coder-30b": 5516,
+   "devstral-small": 504,
+   "gpt-oss-120b": 535
+  }
+ }
+}

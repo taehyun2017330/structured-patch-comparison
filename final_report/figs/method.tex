@@ -1,0 +1,38 @@
+% Method overview (TikZ). Requires \usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\begin{tikzpicture}[
+  font=\footnotesize, node distance=4mm and 5mm,
+  box/.style={draw=gray!60, rounded corners=2pt, fill=white, align=center, inner sep=3pt, minimum height=8mm},
+  arm/.style={box, minimum width=27mm},
+  pkey/.style={box, draw=pblue, fill=pblue!8, minimum width=27mm},
+  stage/.style={box, minimum width=22mm},
+  data/.style={box, fill=gray!8, minimum width=24mm},
+  lab/.style={font=\scriptsize, text=gray!70!black},
+  ->, >={Stealth[length=2mm]}, line width=0.5pt, draw=gray!70!black]
+  % inputs
+  \node[data] (issue) {Issue +\\original-code excerpts};
+  \node[data, below=of issue] (diffs) {Two anonymous\\candidate diffs C1, C2};
+  % arms
+  \node[arm, right=9mm of issue, yshift=6mm] (b1) {\textbf{B1} issue-only tests};
+  \node[arm, below=2.5mm of b1] (b2) {\textbf{B2} candidate-aware tests};
+  \node[pkey, below=2.5mm of b2] (p) {\textbf{P} list differences $\rightarrow$\\quote what decides each $\rightarrow$\\test justified ones};
+  \draw (issue.east) -- (b1.west); \draw (issue.east) -- (b2.west); \draw (issue.east) -- (p.west);
+  \draw (diffs.east) -- (b2.west); \draw (diffs.east) -- (p.west);
+  % shared stages
+  \node[stage, right=7mm of b2] (rev) {Run round 1,\\revise once};
+  \node[stage, right=of rev] (review) {Blind reviewer\\{\scriptsize no candidates, no outcomes}};
+  \node[stage, right=of review] (exec) {Run admitted tests\\$\times 2$ on C1, C2\\{\scriptsize SWE-bench image}};
+  \node[stage, right=of exec, draw=pblue, fill=pblue!8] (sel) {\textbf{Select}\\fewer failures;\\tie $\rightarrow$ C1};
+  \draw (b1.east) -- (rev.west); \draw (b2.east) -- (rev.west); \draw (p.east) -- (rev.west);
+  \draw (rev) -- (review); \draw (review) -- (exec); \draw (exec) -- (sel);
+  % bottom row (below the budget frame): baselines and evaluation
+  \node[data, anchor=north, minimum width=24mm] (vote) at ([yshift=-7mm]p.south -| rev) {\textbf{VOTE}: same inputs on\\3 other systems' patches,\\majority behavior};
+  \node[data, anchor=north, minimum width=24mm] (sim) at ([yshift=-7mm]p.south -| exec) {\textbf{B0} fixed order\\\textbf{SIM} patch consensus};
+  \node[data, anchor=north, minimum width=24mm] (eval) at ([yshift=-7mm]p.south -| sel) {Official hidden tests\\{\scriptsize labels never shown}};
+  \draw[dashed] (rev.south) -- (vote.north);
+  \draw[dashed] (sel.south) -- node[lab, right] {score} (eval.north);
+  % budget bracket
+  \begin{scope}[on background layer]
+    \node[draw=gray!40, dashed, rounded corners, fit=(b1)(p)(rev)(review), inner sep=4pt,
+          label={[lab]above:same model, $\leq$3 calls, 60k-token cap per arm}] {};
+  \end{scope}
+\end{tikzpicture}

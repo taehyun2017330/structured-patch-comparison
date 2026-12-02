@@ -18,7 +18,12 @@
   "04:00 Shared scratch quota full: new model servers now download weights to the GPU node's local disk.",
   "04:02 Added: gpt-oss-120b and Devstral generators, two more system pairs (SWE-agent vs Agentless, OpenHands vs Moatless), Qwen repeats and 20k/35k budget sweep, developer-patch validity check.",
   "04:44 HELD-OUT DONE (pre-registered). Decisive n=36: B0 18, SIM 17, B1 30, B2 28, P 29, VOTE-B2 31, B2-norev 33, P-norev 32. P vs B2: 2\u20131, p=1.0.",
-  "04:45 Reviewer ablation: B2-norev vs B2 5\u20130 (p=0.06). The blind reviewer withholds discriminating tests more often than it blocks wrong ones."
+  "04:45 Reviewer ablation: B2-norev vs B2 5\u20130 (p=0.06). The blind reviewer withholds discriminating tests more often than it blocks wrong ones.",
+  "04:50 Devstral held-out done: B0 18, B1 17, B2 18, P 18 of 36 (near chance). Most open-model tests crash before testing.",
+  "04:58 Qwen across 4 pairs (399 decisive): B0 187, SIM 239, B1 233, B2 225, P 228; P vs B2 16\u201313 (p=0.71).",
+  "05:00 Failure analysis: with Sonnet, 5 of 7 P errors and 5 of 8 B2 errors are separating tests withheld by the reviewer.",
+  "05:05 Report (Overleaf repo) now 10 pages with 5 figures, worked example, cross-model and cross-pair tables. Slides: added example and cross-model slides.",
+  "05:06 Final sweep queued: retries for failed issues, then developer-patch validity backfill over all runs."
  ],
  "eta": {
   "pilot": "done",
@@ -83,15 +88,25 @@
   },
   {
    "item": "Extra: more model families and system pairs",
-   "detail": "Qwen3-Coder-30B (H100) on held-out, pilot, extension and 3 more system pairs; gpt-oss-120b and Devstral on held-out; repeats and token-budget sweep on Qwen",
+   "detail": "Qwen: 399 decisive issues across 4 pairs, P vs B2 16\u201313 (p=0.71); SIM 239 > B1 233 > P 228 > B2 225. Devstral held-out: P 18 = B2 18 of 36. gpt-oss running",
    "status": "run",
-   "eta": "~6\u20137am Wed"
+   "eta": "~6am Wed"
   },
   {
    "item": "Test validity vs developer fix (proposal metric)",
    "detail": "Admitted tests run on the official fix after selection, evaluation only",
    "status": "run",
    "eta": "~7am Wed"
+  },
+  {
+   "item": "Failure analysis + figures",
+   "detail": "Sonnet errors are mostly reviewer-withheld separating tests; open-model errors are tests that don't run. 5 figures in the report",
+   "status": "done"
+  },
+  {
+   "item": "Worked example (django-11333)",
+   "detail": "P's justified expectation gets the decisive test past the reviewer; B2's equivalent test was withheld",
+   "status": "done"
   }
  ]
 }

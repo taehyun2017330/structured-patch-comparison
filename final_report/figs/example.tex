@@ -1,0 +1,49 @@
+% Worked example: django-11333 (held-out). Text excerpted from the recorded run, lightly trimmed and re-wrapped.
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,breakatwhitespace=true,columns=fullflexible}
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{\small P: difference analysis (excerpt)}\par\smallskip
+\begin{lstlisting}[language={}]
+d1: Candidate 1 removes @lru_cache from
+get_resolver (so it has no cache_clear) but
+leaves clear_url_caches() calling
+get_resolver.cache_clear(), which raises
+AttributeError. Candidate 2 changes it to
+_get_resolver.cache_clear().
+justification: clear_url_caches() is an
+existing public function whose contract is to
+clear the URL caches. The issue does not ask
+to break it.
+\end{lstlisting}
+\textbf{\small P: admitted test}\par\smallskip
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.6}{7.8}\selectfont]
+def test_clear_url_caches_drops_cached_resolver():
+    clear_url_caches()
+    first = get_resolver(None)
+    assert get_resolver(settings.ROOT_URLCONF) is first
+    clear_url_caches()
+    second = get_resolver(None)
+    assert second is not first
+\end{lstlisting}
+{\scriptsize original: fail \quad C1: \textbf{error} \quad C2: \textbf{pass} \quad $\Rightarrow$ P selects C2 (correct)}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{\small B2: test on the same behavior}\par\smallskip
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.6}{7.8}\selectfont]
+def test_clear_url_caches_works_and_resets():
+    clear_url_caches()
+    r1 = get_resolver(None)
+    clear_url_caches()
+    r2 = get_resolver(None)
+    assert r1 is not r2
+    assert get_resolver(settings.ROOT_URLCONF) is r2
+\end{lstlisting}
+{\scriptsize original: fail \quad C1: \textbf{error} \quad C2: \textbf{pass}}\par\medskip
+\textbf{\small Blind reviewer on B2's test}\par\smallskip
+\begin{lstlisting}[language={}]
+WITHHOLD: It asserts that clear_url_caches
+must drop the cached resolver. That is
+plausible, but the issue does not specify
+it ...
+\end{lstlisting}
+{\scriptsize B2's two admitted tests pass on both candidates $\Rightarrow$ tie $\Rightarrow$\\ fixed order selects C1 (incorrect)}
+\end{minipage}
