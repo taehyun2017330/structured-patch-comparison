@@ -89,8 +89,7 @@ written by a model that sees both patches at the same budget, and methods that u
 \para{Hypothesis.}
 Before running the held-out set, we committed one hypothesis to our public repository, so it could not change after we
 saw the results (it was \emph{pre-registered}). On held-out issues where exactly one candidate is correct, P chooses the
-correct candidate more often than B2 at the same model, budget, reviewer and selection rule. B2 is the strongest baseline
-we know of for this setting, so the comparison isolates the component we add, which is justifying each expected value.
+correct candidate more often than B2 at the same model, budget, reviewer and selection rule. B2 is the strongest baseline we know of for this setting, and P differs from it in one component, justifying each expected value.
 
 \para{Terms.}
 We call the two candidate patches C1 and C2. Most results count only the issues where exactly one of the two candidates passes the hidden tests, since only there can the choice change the outcome. A generated test is \emph{usable} when it gives the same pass or fail result on repeated runs on both candidates. It \emph{tells the candidates apart} when it passes on one and fails on the other. We call such a test a \emph{deciding test}. Only the deciding tests that the reviewer admits count toward the choice.
@@ -99,8 +98,7 @@ We call the two candidate patches C1 and C2. Most results count only the issues 
 \begin{enumerate}[itemsep=1pt,topsep=2pt]
 \item We measure how often the choice between two real patches matters. Across ten pairs of repair systems on
 SWE-bench Verified, exactly one patch is correct on about 21\% of issues.
-\item We compare P with candidate-aware (B2) and issue-only (B1) test generation in a pre-registered study. Every method has the same budget, and we also compare against baselines that use no model or no expected values. Relative to CodeMonkeys \citep{ehrlich2025codemonkeys}, the closest prior work, this holds the rest of the pipeline fixed and changes only how expected values are chosen, so it tests that
-step on its own. We also report versions without the reviewer and without P's rule to skip unclear cases, and runs with lower token caps.
+\item We compare P with candidate-aware (B2) and issue-only (B1) test generation in a pre-registered study. Every method has the same budget. We compare against baselines that use no model or no expected values. Relative to CodeMonkeys \citep{ehrlich2025codemonkeys}, the closest prior work, this keeps the rest of the pipeline fixed and changes only how expected values are chosen. We also report versions without the reviewer and without P's rule to skip unclear cases, and runs with lower token caps.
 \item We show that disagreement-guided tests from a strong model choose the correct patch 85\% of the time on 316 issues with one correct patch, 40 points above always choosing the first patch and 6 points above tests that do not see the patches. Justified expected values did
 not add to this. Across four models and four pairs of systems, the result depends mostly on whether the tests run and
 how strictly a reviewer filters them.
@@ -268,8 +266,8 @@ same commit declared the Qwen replication and the extension set as supporting an
 We report RQ2 before RQ1, since it holds the main result. Appendix~\ref{app:details} gives the intervals and test statistics behind each finding.
 
 \subsection{How often the choice matters (RQ0)}
-Most of the time the choice between two plausible patches does not matter. Across ten pairs of real systems, exactly one patch is correct on only about one issue in five (Figure~\ref{fig:headroom}). The same holds over all 9,045 pairs of systems submitted to Verified (median 26.8\%). On the other issues both patches are right or both are wrong, so
-no test can help. Even a perfect selector would add only 12 points over always taking the first patch on our main pair.
+Most of the time the choice between two plausible patches does not matter. Across ten pairs of real systems, exactly one patch is correct on about one issue in five (Figure~\ref{fig:headroom}). The same holds over all 9,045 pairs of systems submitted to Verified (median 26.8\%). On the other issues both patches are right or both are wrong, so
+no test can help. A perfect selector would add 12 points over always taking the first patch on our main pair.
 We therefore measure accuracy only on issues with one correct patch.
 
 \begin{figure*}[t]
@@ -308,7 +306,7 @@ results. Appendix~\ref{app:details} gives the counts for each set.}
 \end{table*}
 
 \para{Pre-registered test.}
-Our hypothesis was not supported (Table~\ref{tab:main}). On the 36 held-out issues with one correct patch, P chose correctly 29 times and B2 28 times. They disagreed on only three issues (sign test $p=1.0$, difference $+2.8$ points, 95\% CI $-7.6$ to $+13.5$). The
+Our hypothesis was not supported (Table~\ref{tab:main}). On the 36 held-out issues with one correct patch, P chose correctly 29 times and B2 28 times. They disagreed on three issues (sign test $p=1.0$, difference $+2.8$ points, 95\% CI $-7.6$ to $+13.5$). The
 test is too small to tell no effect from a moderate benefit, but it rules out a large harm from P. Two repeated runs
 moved each method by about one issue, so the gaps on this set are within noise.
 
@@ -316,8 +314,7 @@ moved each method by about one issue, so the gaps on this set are within noise.
 Tests aimed at the differences between the patches work well. Over all 316 test issues, B2 chose correctly
 85\% of the time, 40 points above taking the first patch and 6 points above B1, which writes tests from the issue alone
 ($p=0.008$). Justifying expected values did not add to this. P was 4 points below B2 ($p=0.023$, not significant after a Bonferroni correction, which multiplies each $p$-value by the three comparisons) and close to B1. We chose this pool after seeing the per-set results,
-so it supports the pre-registered test but does not replace it. The expected values themselves matter: voting on B2's
-test inputs without them lost 15 points.
+so it supports the pre-registered test but does not replace it. Without B2's expected values, a vote on its test inputs was 15 points less accurate.
 
 \para{Where P loses.}
 P's deficit comes from the two other pairs of systems, where B2 won 15 of their 18 disagreements. On
@@ -330,8 +327,7 @@ already pass them, and choosing with them stayed near chance (50\% to 54\%).
 
 \para{Coverage-driven tests.}
 Tests aimed at differences beat tests aimed at coverage. COV, which tries to run every changed line, chose correctly on
-196 of 258 issues against 217 for B2 ($p<0.001$), and its tests rejected fewer wrong patches. Running the changed code
-does not help unless the test checks a behavior on which the patches differ.
+196 of 258 issues against 217 for B2 ($p<0.001$), and its tests rejected fewer wrong patches.
 
 \subsection{What the tests contain (RQ1)}\label{sec:rq1}
 \para{P's analysis.}
@@ -341,8 +337,7 @@ can add something (Section~\ref{sec:rq3}). It marked 20\% of the differences as 
 
 \para{Test behavior.}
 Reproducing the bug is easy, and telling the patches apart is the hard part. Nearly every issue got a test that failed
-on the original code, but only about half got one that told the candidates apart (Table~\ref{tab:util} in Appendix~\ref{app:details}). The rest fell
-back to C1, so the share of issues with an admitted deciding test limits accuracy.
+on the original code, but only about half got one that told the candidates apart (Table~\ref{tab:util} in Appendix~\ref{app:details}). The rest fell back to C1, which is right about half the time on these issues.
 
 \para{The reviewer.}
 The reviewer cost correct choices but protected correct patches. It withheld tests that tell the candidates apart more often than other
@@ -351,8 +346,8 @@ With more candidates, or when a single patch must be accepted or rejected, the p
 (Appendix~\ref{app:models}).
 
 \para{Expected values.}
-The expected values were mostly right, so they are not the bottleneck. On the developer's fix, which no method saw, 95\%
-to 97\% of each method's admitted tests passed, and P's were only slightly more accurate than B2's. The reviewer does remove wrong tests, but a wrong expected value is rare and a missing deciding test is common, so removing wrong tests changes few choices.
+The expected values were mostly right. On the developer's fix, which no method saw, 95\%
+to 97\% of each method's admitted tests passed, and P's were slightly more accurate than B2's. The reviewer does remove wrong tests, but a wrong expected value is rare and a missing deciding test is common, so removing wrong tests changes few choices.
 
 \subsection{Why choices go wrong (RQ3)}\label{sec:rq3}
 \para{Failure causes.}
@@ -425,8 +420,7 @@ P's justifications might matter only when a reviewer reads them. Without the rev
 \para{The skip rule.}
 The skip rule explains part of the gap but not all of it. When PALL had to test the ambiguous differences with its best
 guess, it got an admitted deciding test on more issues. But the reviewer withheld more of its tests, and more of its admitted tests were wrong on the developer's fix.
-It ended one issue ahead of P and still behind B2. Guesses on differences the issue does not settle are wrong often
-enough to cancel what they add.
+It ended one issue ahead of P and still behind B2.
 
 \subsection{Other models and settings}\label{sec:models}
 The method needs a strong model. With three open-weights models every method stayed near chance, mainly since their tests did not run. P was no better than B2 (0.8 points behind over 784 issue-runs of all four models, where each run of one model on one issue counts once, 95\% CI $-2.7$ to $+1.2$).
@@ -437,13 +431,12 @@ Sonnet pairs, which ran after we designed the rule, and left B2 unchanged.
 The tests catch most wrong candidates but miss boundary mistakes. B2's tests rejected 73\% of the wrong Sonnet
 candidates and about 7\% of the correct ones, more wrong ones than P (68\%) or B1 (64\%). On faults we planted in the
 developer fixes, every method caught 57\% to 60\%, but almost never a fault that moves a boundary, such as \texttt{<=}
-changed to \texttt{<}. Asking for boundary tests (BND) caught only 4 of 31 such faults.
+changed to \texttt{<}. Asking for boundary tests (BND) caught 4 of 31 such faults.
 
 \section{Discussion}
 \para{Summary.}
-A selector can help on only about one issue in five, and on those issues the strongest signal came from tests aimed at
-the inputs where the patches differ. Our addition targeted the expected values, but those were already mostly right. The
-weak points were elsewhere: tests that did not run, and a reviewer that withheld deciding tests. Justified expected
+A selector can help on about one issue in five, and on those issues the strongest signal came from tests aimed at
+the inputs where the patches differ. Our addition targeted the expected values, but those were already mostly right. Most errors came from tests that did not run or from a reviewer that withheld deciding tests. Justified expected
 values got a deciding test past the reviewer in a few cases (Figure~\ref{fig:example}), but the rule to skip ambiguous
 differences left it without a deciding test on more issues.
 
@@ -491,7 +484,7 @@ model calls with 105.7 million tokens. Of these, 6,949 calls and 60.3 million to
  \texttt{python scripts/demo\_issue.py} replays
 one recorded issue (by default the example in Figure~\ref{fig:example}): each method's tests, the reviewer's decisions,
 the results on both candidates and the choice, with no model calls. We reuse the SWE-bench evaluation harness and images,
-Epoch AI's rebuild of the images and the public submissions in the SWE-bench experiments repository. All are cited above.
+Epoch AI's rebuild of the images and the public submissions in the SWE-bench experiments repository.
 
 \bibliographystyle{icml2027}
 \bibliography{references}
