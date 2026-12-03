@@ -87,5 +87,27 @@ out["seeded"] = {"issues": issues, "mutants": total,
                  "caught_pct": {a: round(100 * caught[a] / max(1, total), 1) for a in ARMS + ["COV", "any"]},
                  "by_op": {op: dict(v) for op, v in by_op.items()},
                  "cov_issues_with_seeded": sum(1 for ds in seed.values() if len(ds) > 1)}
+# Fair comparison with COV: only issues where COV was run (held-out and the two new pairs)
+c = collections.Counter(); n = 0; iss = 0
+for cs, base in PAIRS.items():
+    for f in glob.glob(f"{R}/seeded/{cs}/*/seeded.json"):
+        cv = json.load(open(f)); bf = f.replace(f"/{cs}/", f"/{base}/")
+        if not pathlib.Path(bf).exists():
+            continue
+        b = json.load(open(bf))
+        if not b["mutants"]:
+            continue
+        iss += 1
+        for i, m in enumerate(b["mutants"]):
+            if not m["compiles"]:
+                continue
+            n += 1; arms = dict(m["caught"])
+            if i < len(cv["mutants"]) and cv["mutants"][i]["compiles"]:
+                arms.update(cv["mutants"][i]["caught"])
+            for a in ARMS + ["COV"]:
+                c[a] += bool(arms.get(a))
+            c["any"] += any(map(bool, arms.values()))
+out["seeded_common"] = {"issues": iss, "mutants": n, "caught": dict(c),
+                        "caught_pct": {k: round(100 * v / max(1, n), 1) for k, v in c.items()}}
 (HERE / "results" / "cov_seeded.json").write_text(json.dumps(out, indent=1))
 print(json.dumps({"cov_all": out["cov"]["all"], "seeded": {k: v for k, v in out["seeded"].items() if k != "by_op"}}, indent=1))

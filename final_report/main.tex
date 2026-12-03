@@ -263,7 +263,7 @@ What does the reviewer do? & Sonnet, 36 held-out issues & Without it B2 gets 33,
 How many wrong patches are rejected? & Sonnet, 340 wrong and 340 correct & Wrong: B1 64\%, B2 73\%, P 68\%. Correct: about 7\% for all \\
 Repositories not in the pilot? & Sonnet, 21 issues & B0 13, B1 17, B2 19, P 18 \\
 Coverage-driven tests? & Sonnet, 258 decisive issues & Worse than B2: COV 196, B2 217, P 206, B1 201 ($p<0.001$ against B2) \\
-Seeded faults? & 364 issues & \pt{pending, Wed Dec 2, 9:30pm} \\
+Seeded faults? & 597 mutants on 236 issues & Close: B1 57\%, B2 60\%, P 59\%, COV 57\% caught \\
 \bottomrule
 \end{tabularx}
 \caption{Results at a glance. Counts are correct picks on decisive issues (exactly one patch correct) unless noted.}
@@ -638,7 +638,14 @@ Our candidates are natural faults. The brief also asked for seeded faults, so we
 developer fix, each changing one added line: a flipped comparison, \texttt{and} and \texttt{or} swapped, a dropped
 \texttt{not}, \texttt{True} and \texttt{False} swapped, a constant increased by one, or a statement replaced by
 \texttt{pass}. A mutant counts as caught by an arm if one of its admitted tests passes on the developer fix and fails on
-the mutant. \pending{seeded-fault results for B1, B2, P and COV, ETA Wed Dec 2, 9:30pm}
+the mutant. We ran this on all 364 Sonnet issues. 304 developer fixes had at least one line we could mutate, which gave
+773 mutants that compile. B1's tests caught 57.3\% of them, B2's 60.3\% and P's 59.1\%. To compare with COV fairly, we
+also counted only the 236 issues where COV ran (597 mutants). There B1 caught 57.1\%, B2 60.3\%, P 58.8\% and COV
+57.0\%, and at least one arm caught 66.3\%. Deleting a statement was caught most often (72\% to 73\% for B1, B2 and P).
+Swapping \texttt{True} and \texttt{False} was caught about a quarter of the time. Moving a boundary,
+such as changing \texttt{<=} to \texttt{<} or \texttt{>} to \texttt{>=}, was almost never caught. Of 35 such mutants,
+no arm caught more than 2. So on seeded faults the
+arms are close, and the tests rarely check the edge values where a boundary mistake would show.
 
 \para{Stability.}
 Every final test ran twice on each candidate. Over about 700 repeated runs per arm on the Sonnet held-out and extension
@@ -703,9 +710,10 @@ difference. Generated tests do help when they run. What limits
 them is whether they run and how strictly they are filtered. We release the pipeline, the pre-registration and every
 per-issue record so others can check these results.
 
-Several questions remain open. Our held-out set is small, so a difference of a few points between P and B2 would
+Tests written to run the changed code picked worse than B2, and on seeded faults every arm caught 57\% to 60\% of
+the mutants. Several questions remain open. Our held-out set is small, so a difference of a few points between P and B2 would
 not show up. We split by issue rather than by repository, and the check on unseen repositories is post hoc. We studied
-only Python repositories and pairs of candidates, and tests written for larger pools may behave differently. We also do not yet know how the arms compare with coverage-driven tests and on seeded faults. \pending{update once the coverage and seeded-fault runs finish, ETA Wed Dec 2, 9:30pm}
+only Python repositories and pairs of candidates, and tests written for larger pools may behave differently. Our tests also rarely check boundary values, since they almost never caught a mutant that changes a comparison at a boundary.
 
 
 \section*{Code and Artifacts}

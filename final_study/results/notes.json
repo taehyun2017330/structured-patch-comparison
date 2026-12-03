@@ -43,7 +43,8 @@
   "12:55 Report and slides updated. No pending results remain.",
   "Dec 2, 7pm: added the brief's measures; launched the coverage-driven arm and the seeded-fault runs.",
   "Dec 2, 7:15pm: report moved to the course ICML template. Curated cases and the SymPy explanation added.",
-  "Dec 2, 7:50pm: coverage-driven arm finished on all 282 issues. It picks worse than B2."
+  "Dec 2, 7:50pm: coverage-driven arm finished on all 282 issues. It picks worse than B2.",
+  "Dec 2, 8:15pm: seeded-fault runs finished. All experiments are done."
  ],
  "eta": {
   "pilot": "done",
@@ -138,9 +139,9 @@
   },
   {
    "item": "Brief: seeded faults",
-   "detail": "Up to 4 mutants of each developer fix. Which arms' tests catch them. 364 issues.",
-   "status": "run",
-   "eta": "Wed Dec 2, 8:30pm"
+   "detail": "773 mutants on 304 issues. On the 236 issues with COV: B1 57%, B2 60%, P 59%, COV 57% caught. Boundary changes almost never caught.",
+   "status": "done",
+   "eta": ""
   },
   {
    "item": "Brief: wrong and correct patches rejected, bugs per test",
