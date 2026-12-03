@@ -1,4 +1,4 @@
-"""Curated cases (project brief): decisive Sonnet issues where the methods disagree, with the reason each method
+"""Curated cases: Sonnet issues with one correct patch where the methods disagree, with the reason each method
 succeeded or failed, taken mechanically from the recorded runs. Writes results/curated_cases.json and a LaTeX table
 (results/curated_cases.tex) for the report appendix. Selection is deterministic: issues sorted by id, then up to
 MAX per pattern of (B1, B2, P) correctness."""
@@ -54,25 +54,34 @@ out = {"n_disagree_or_all_wrong": len(cases), "patterns": dict(collections.Count
 
 CHECK, CROSS = r"\checkmark", r"$\times$"
 esc = lambda s: s.replace("_", r"\_")
+SHORT = {"wrote no tests": "no tests", "no test ran cleanly": "broken",
+         "no admitted test told the patches apart, so C1 was chosen": "tie",
+         "the reviewer withheld the test that told them apart": "withheld",
+         "an admitted test favored the wrong patch": "misled",
+         "tie, and C1 happened to be correct": "tie"}
+short = lambda w: "test" if w.startswith("its test ") else SHORT[w]
 rows = []
 for c in picked:
-    why = ". ".join(f"{a}: {esc(c['why'][a])}" for a in ARMS) + "."
-    cells = " & ".join(CHECK if c["correct"][a] else CROSS for a in ARMS)
-    why = why.replace("its test ", "its test \\texttt{").replace(" failed on", "} failed on")
-    why = why.replace("\\_", "\\_\\allowbreak{}")  # let long test names wrap
-    rows.append("\\texttt{" + esc(c["instance_id"]) + "} & " + cells + " & " + why + " \\\\")
-tex = (r"""\begin{table*}[t]
-\centering\scriptsize
-\begin{tabularx}{\linewidth}{@{}lccc X@{}}
+    cells = " & ".join((CHECK if c["correct"][a] else CROSS) + " " + short(c["why"][a]) for a in ARMS)
+    rows.append("\\texttt{" + esc(c["instance_id"].split("__")[1]) + "} & " + cells + " \\\\")
+tex = (r"""\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{@{}llll@{}}
 \toprule
-Issue & B1 & B2 & P & Why each method chose as it did \\
+Issue & B1 & B2 & P \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
-\end{tabularx}
-\caption{\textbf{Curated cases.} Each row is a decisive Sonnet issue from the held-out set or the two other pairs on which the methods disagree or all choose wrong. A check mark means the method chose the correct candidate and a cross means it did not. The table shows up to three issues per pattern of right and wrong methods, taken in order of issue id. The reasons come from the recorded test results.}
+\end{tabular}
+\caption{\textbf{Curated cases.} Each row is a Sonnet issue with one correct patch, from the held-out set or the two
+other pairs, on which the methods disagree or all choose wrong. The table shows up to three issues per pattern of right
+and wrong methods, in order of issue id. A check mark means the method chose the correct candidate and a cross means it
+did not. The word gives the reason, taken from the recorded test results. ``test'': an admitted test failed on the
+wrong patch. ``tie'': no admitted test told the patches apart, so C1 was chosen. ``withheld'': the reviewer withheld
+the test that told the patches apart. ``misled'': an admitted test failed on the correct patch. ``broken'': no test ran
+cleanly. ``no tests'': the model wrote no tests.}
 \label{tab:curated}
-\end{table*}
+\end{table}
 """)
 (HERE / "results" / "curated_cases.tex").write_text(tex)
 print(json.dumps(out["patterns"], indent=1), len(picked))

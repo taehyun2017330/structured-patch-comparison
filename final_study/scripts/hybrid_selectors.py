@@ -7,7 +7,7 @@ sys.path.insert(0, str(HERE))
 from analyze import select_tests, select_vote
 
 RUNS = _P.RUNS
-GROUPS = {"sonnet_heldout": ["heldout"], "qwen_all": ["heldout_qwen", "pilot_qwen", "ext_qwen", "pair2_qwen", "pair3_qwen", "pair4_qwen"],
+GROUPS = {"sonnet_heldout": ["heldout"], "qwen_all": ["heldout_qwen", "ext_qwen", "pair2_qwen", "pair3_qwen", "pair4_qwen"],
           "devstral_heldout": ["heldout_devstral-small"], "gptoss_heldout": ["heldout_gpt-oss-120b"]}
 
 

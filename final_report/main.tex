@@ -30,6 +30,11 @@
 \renewcommand{\Notice@String}{\textit{CMSC 848N Final Project Report, Fall 2026.}}
 \makeatother
 
+% Let full-width figures and tables sit nearer the text that cites them.
+\renewcommand{\dbltopfraction}{0.8}
+\setcounter{dbltopnumber}{3}
+\renewcommand{\dblfloatpagefraction}{0.7}
+
 \icmltitlerunning{Tests That Break Plausible Patches}
 
 \begin{document}
@@ -54,8 +59,7 @@ developer has to choose one without a reference fix. We study disagreement-guide
 patches, writes tests for inputs on which they behave differently, and the patch with fewer failing tests is chosen. We
 used real submissions to SWE-bench Verified from four repair systems and scored every choice with the official hidden
 tests, which the developers wrote and no agent or model saw. The choice matters on about one issue in five, since on the
-rest both patches are right or both are wrong. On the 316 issues that ran after we froze the protocol and have exactly
-one correct patch, disagreement-guided tests (B2) chose the correct patch 85.1\% of the time (95\% CI 80.8 to 88.6),
+rest both patches are right or both are wrong. After freezing the protocol, we ran every method on 316 issues with exactly one correct patch. On these, disagreement-guided tests (B2) chose the correct patch 85.1\% of the time (95\% CI 80.8 to 88.6),
 against 44.6\% for always choosing the first patch, 60.8\% for the best method without a model and 79.4\% for tests
 written from the issue alone ($p=0.008$ against the last). We also tested one addition, requiring each expected value to
 be justified from the issue or the original code (P). It did not help. P chose correctly 81.3\% of the time, 3.8 points
@@ -65,12 +69,10 @@ download and run) stayed near chance, since their tests often did not run.
 \end{abstract}
 
 \section{Introduction}
-LLM-based repair systems can produce several patches for the same bug. The existing tests catch some bad patches, but
-often several patches pass them and still fail in cases the tests do not cover \citep{wang2025solved}. Earlier work
+LLM-based repair systems can produce several patches for the same bug. The existing tests catch some bad patches, but often several patches pass them and still fail in cases the tests do not cover \citep{wang2025solved}. We call a patch that passes the existing tests \emph{plausible}. Earlier work
 checks a patch by comparing it with the fix the developers wrote. That fix does not exist yet while developers are still
 deciding which patch to accept. We instead write tests for the inputs where the candidate patches behave differently and
-choose the candidate that passes. A test's \emph{expected value} is the output it asserts is correct. We also test
-whether it helps to make the model justify each expected value from the issue or the original code. We score every
+choose the candidate that passes. We call this method B2, and the same method without the patches, which writes tests from the issue alone, B1. A test's \emph{expected value} is the output it asserts is correct. Our method, P, also makes the model justify each expected value from the issue or the original code. In all three, a separate model call, the \emph{blind reviewer}, reads each test without seeing the patches and withholds tests whose expected values it doubts. We score every
 choice with SWE-bench Verified, a set of 500 real GitHub issues from Python projects whose \emph{hidden tests}, written by
 the developers, show which patch is correct. We ask four questions.
 
@@ -91,31 +93,23 @@ correct candidate more often than B2 at the same model, budget, reviewer and sel
 we know of for this setting, so the comparison isolates the component we add, which is justifying each expected value.
 
 \para{Terms.}
-We call the two candidate patches C1 and C2. An issue is \emph{decisive} when exactly one of the two candidates passes
-the hidden tests. A generated test is \emph{usable} when it gives the same pass or fail result on repeated runs on both
-candidates, and it \emph{tells the candidates apart} when it passes on one and fails on the other.
+We call the two candidate patches C1 and C2. Most results count only the issues where exactly one of the two candidates passes the hidden tests, since only there can the choice change the outcome. A generated test is \emph{usable} when it gives the same pass or fail result on repeated runs on both candidates. It \emph{tells the candidates apart} when it passes on one and fails on the other. We call such a test a \emph{deciding test}. Only the deciding tests that the reviewer admits count toward the choice.
 
 \para{Contributions.}
 \begin{enumerate}[itemsep=1pt,topsep=2pt]
 \item We measure how often the choice between two real patches matters. Across ten pairs of repair systems on
 SWE-bench Verified, exactly one patch is correct on about 21\% of issues.
-\item We compare P with candidate-aware (B2) and issue-only (B1) test generation in a pre-registered study with the same
-budget for every method, against baselines that use no model or no expected values. Relative to CodeMonkeys, the closest
-prior work, this holds the rest of the pipeline fixed and changes only how expected values are chosen, so it tests that
-step on its own. We also report versions without the reviewer and without P's rule to skip unclear cases, and a budget
-sweep.
-\item We show that disagreement-guided tests from a strong model choose the correct patch 85\% of the time on 316 test
-issues, 40 points above the default and 6 points above tests that do not see the patches. Justified expected values did
+\item We compare P with candidate-aware (B2) and issue-only (B1) test generation in a pre-registered study. Every method has the same budget, and we also compare against baselines that use no model or no expected values. Relative to CodeMonkeys \citep{ehrlich2025codemonkeys}, the closest prior work, this holds the rest of the pipeline fixed and changes only how expected values are chosen, so it tests that
+step on its own. We also report versions without the reviewer and without P's rule to skip unclear cases, and runs with lower token caps.
+\item We show that disagreement-guided tests from a strong model choose the correct patch 85\% of the time on 316 issues with one correct patch, 40 points above always choosing the first patch and 6 points above tests that do not see the patches. Justified expected values did
 not add to this. Across four models and four pairs of systems, the result depends mostly on whether the tests run and
 how strictly a reviewer filters them.
 \end{enumerate}
 
-
 \section{Related Work}
 \para{Checking a patch.}
-SWE-bench evaluates repair on real repository issues with hidden \texttt{FAIL\_TO\_PASS} and \texttt{PASS\_TO\_PASS}
-tests \citep{jimenez2024swebench}. SWE-bench Verified is its 500-issue subset that people checked by hand
-\citep{openai2024verified}. SWT-Bench evaluates models that write tests reproducing an issue, and uses those tests to
+SWE-bench evaluates repair on real repository issues with hidden tests \citep{jimenez2024swebench}. The \texttt{FAIL\_TO\_PASS} tests fail before the developer's fix and pass after it, and the \texttt{PASS\_TO\_PASS} tests must keep passing. SWE-bench Verified is its 500-issue subset that people checked by hand
+\citep{jimenez2024swebench}. SWT-Bench evaluates models that write tests reproducing an issue, and uses those tests to
 filter fixes \citep{mundler2024swtbench}. PatchDiff writes tests that show where a candidate behaves differently from the
 developer fix, and finds bugs in patches that passed the benchmark \citep{wang2025solved}. We do not use the developer
 fix. Our tests come from differences between unverified candidates, and their expected values come only from the issue
@@ -125,14 +119,11 @@ and the code.
 Agentless combines regression tests, tests that reproduce the issue, and majority voting over normalized patches
 \citep{xia2024agentless}. In CodeMonkeys, a model writes tests that tell candidate edits apart and chooses one from the
 results, including when the candidates come from different systems \citep{ehrlich2025codemonkeys}. For code generation,
-CodeT ranks programs by how well they agree with generated tests \citep{chen2023codet}, and S* generates inputs on which
+CodeT ranks programs by how well they agree with generated tests \citep{chen2022codet}, and S* generates inputs on which
 programs differ and lets the execution results decide \citep{li2025sstar}. Our B2 method is closest to CodeMonkeys. These
 papers report gains for the whole pipeline of generating tests and selecting with them. They do not test how the
 expected values in the tests are chosen, which is the only part we change between B2 and P. We also compare against
-votes that use no expected values at all. The idea of comparing implementations on the same inputs comes from
-differential testing \citep{mckeeman1998differential}, and choosing the right assertion is an instance of the test oracle
-problem, which is deciding what output a test should expect \citep{barr2015oracle}.
-
+votes that use no expected values at all. Comparing implementations on the same inputs is differential testing \citep{mckeeman1998differential}. Deciding what output a test should expect is the test oracle problem \citep{barr2015oracle}.
 
 \section{Method}\label{sec:method}
 \para{Pipeline.}
@@ -168,10 +159,8 @@ dashed lines show where each patch is applied.}
 \begin{description}[leftmargin=4.6em,style=sameline,itemsep=2pt]
 \item[Stage 1.] \textbf{Context.} Every method gets the same excerpts of the original code: the module header and 50
 lines on each side of every part that either candidate changes, up to 48k characters in total.
-\item[Stage 2.] \textbf{Generate.} The model writes up to three test functions. B1 sees the issue and the excerpts. B2
-also sees both candidate diffs, without names or test-file changes, and targets inputs where they may differ. P sees the
-same as B2. It first lists each difference with the quote from the issue, documentation or code that decides the correct
-behavior, marks a difference as ambiguous if nothing decides it, and tests only the justified ones.
+\item[Stage 2.] \textbf{Generate.} The model writes up to three test functions. B1 sees the issue and the excerpts. B2 also sees both candidate diffs (the lines each patch removes and adds), without names or test-file changes, and targets inputs where they may differ. P sees the
+same as B2. It first lists each difference with the quote from the issue, documentation or code that decides the correct behavior. If nothing decides it, P marks the difference as ambiguous. It tests only the justified differences.
 \item[Stage 3.] \textbf{Revise once.} The model sees the first-round results, on the original code for B1 and also on
 both candidates for B2 and P. It may fix broken tests, but not change a justified expected value to make a candidate pass.
 \item[Stage 4.] \textbf{Blind review.} A separate call sees the issue, the excerpts and the tests, but no candidates or
@@ -180,41 +169,6 @@ results, and admits or withholds each test. A review that cannot be parsed admit
 candidates. We drop tests whose runs disagree or that raise the same non-assertion error on both candidates. The
 candidate that fails fewer admitted tests is chosen, and a tie, including when no test is usable, goes to C1.
 \end{description}
-
-\para{Model and budget.}
-All methods use Claude Sonnet 5.5 through the \texttt{claude} command-line tool, with no tools enabled. Each method gets
-at most three calls (generate, revise and review) and at most 60,000 tokens per issue, which we check against the usage reported for each call. The tool does not let us set the temperature, so Sonnet uses its default sampling, and we measure the run-to-run variation by repeating the held-out set. The code excerpts and the two diffs are long, and 43\% of the Sonnet held-out method runs used
-more than 24k tokens, so a much lower cap would have cut the revision or the review on many issues. We used Sonnet since a Claude subscription was the
-only model access we could use without new spending.
-
-\para{Environment.}
-Each issue runs in its SWE-bench evaluation image with networking turned off. Partway through the runs, Docker Hub
-started refusing our downloads of the images due to its limit on anonymous downloads. From then on we used Epoch AI's
-rebuild of the same images, hosted on GitHub's container registry. The rebuild has the same base commit and the same
-Python environment, and our tests give identical results on both (Section~\ref{sec:limits}). Each result records which
-image it used. The rebuild was used for 12 of the 60 Sonnet held-out issues and for most of the open-model runs.
-
-
-\section{Evaluation Setup}\label{sec:setup}
-\para{Candidates and labels.}
-We used public submissions to SWE-bench Verified \citep{openai2024verified}. In our main pair, the two candidates for
-each issue are the patches submitted by Agentless-1.5 \citep{xia2024agentless} and OpenHands-CodeAct-2.1
-\citep{wang2025openhands}. Both systems use Claude 3.5 Sonnet and resolve about the same share of issues (50.8\% and
-53.0\%). A patch is labeled correct if the official SWE-bench report marks it as resolved. No generator or reviewer ever
-sees these labels. We dropped 11 issues where a patch was missing and 31 where the two patches were identical. That left
-458 issues: 106 decisive, 177 with both candidates correct and 175 with neither. The candidate order does not depend on
-the labels, since C1 is always the patch with the lower SHA-256 hash. Patches from three other systems, SWE-agent with
-Claude 3.7 Sonnet \citep{yang2024sweagent}, AutoCodeRover v2.1 and Moatless with Claude 4 Sonnet, are used only as
-voters in the voting baselines. We could not include CodeMonkeys' own patches, since they are not among the public
-submissions for SWE-bench Verified and we could not find another public copy.
-
-\para{Test sets.}
-With a fixed random seed we drew a 24-issue pilot and a separate 60-issue held-out set from the main pair. The pilot has
-12, 6 and 6 issues with one, two and zero correct candidates, and the held-out set has 36, 12 and 12. We used the pilot
-to check the pipeline and then froze the protocol. With the frozen protocol we also ran Sonnet on the \emph{extension
-set}, which is the other 58 decisive issues of the main pair, and on every decisive issue of two other pairs, SWE-agent
-and Agentless (108 issues) and OpenHands and Moatless (114 issues). For these pairs the voters are the three systems not
-in the pair. The held-out set, the extension set and the two other pairs give 316 decisive \emph{test issues}.
 
 \begin{table*}[t]
 \centering\small
@@ -252,37 +206,71 @@ budget, reviewer and selection rule. The voters are three systems' patches that 
 \label{tab:methods}
 \end{table*}
 
+\para{Model and budget.}
+All methods use Claude Sonnet 5.5 through the \texttt{claude} command-line tool, with no tools enabled. Each method gets
+at most three calls (generate, revise and review) and at most 60,000 tokens per issue, which we check against the usage reported for each call. The tool does not let us set the temperature, so Sonnet uses its default sampling. We measure the run-to-run variation by repeating the held-out set. The code excerpts and the two diffs are long, and 43\% of the Sonnet held-out method runs used
+more than 24k tokens, so a much lower cap would have cut the revision or the review on many issues. We used Sonnet since a Claude subscription was the only model access we could use without new spending. We also ran three \emph{open-weights} models, which anyone can download and run, on university GPUs: Qwen3-Coder-30B, Devstral-Small and gpt-oss-120b (Appendix~\ref{app:models}).
+
+\para{Environment.}
+Each issue runs in its SWE-bench evaluation image with networking turned off. Partway through the runs, Docker Hub
+started refusing our downloads of the images due to its limit on anonymous downloads. From then on we used Epoch AI's
+rebuild of the same images, hosted on GitHub's container registry. The rebuild has the same base commit and the same
+Python environment, and our tests give identical results on both (Section~\ref{sec:limits}). Each result records which
+image it used. The rebuild was used for 12 of the 60 Sonnet held-out issues and for most of the open-model runs.
+
+\section{Evaluation Setup}\label{sec:setup}
+\para{Candidates and labels.}
+We used public submissions to SWE-bench Verified \citep{jimenez2024swebench}. In our main pair, the two candidates for
+each issue are the patches submitted by Agentless-1.5 \citep{xia2024agentless} and OpenHands-CodeAct-2.1
+\citep{wang2025openhands}. Both systems use Claude 3.5 Sonnet and resolve about the same share of issues (50.8\% and
+53.0\%). A patch is labeled correct if the official SWE-bench report marks it as resolved. No generator or reviewer ever
+sees these labels. We dropped 11 issues where a patch was missing and 31 where the two patches were identical. That left
+458 issues: 106 with one correct candidate, 177 with both candidates correct and 175 with neither. The candidate order does not depend on
+the labels, since C1 is always the patch with the lower SHA-256 hash. Patches from three other systems, SWE-agent with
+Claude 3.7 Sonnet \citep{yang2024sweagent}, AutoCodeRover v2.1 and Moatless with Claude 4 Sonnet, are used only as
+voters in the voting baselines. We could not include CodeMonkeys' own patches, since they are not among the public
+submissions for SWE-bench Verified and we could not find another public copy.
+
+\para{Test sets.}
+We used four sets of issues. We drew the pilot and the held-out set from the main pair with a fixed random seed.
+\begin{description}[leftmargin=1em,itemsep=1pt,topsep=2pt]
+\item[Pilot.] 24 issues: 12 with one correct candidate, 6 with two and 6 with none. We used it to check the pipeline
+before freezing the protocol, so we report no results from it.
+\item[Held-out set.] 60 different issues: 36 with one correct candidate, 12 with two and 12 with none. It holds the
+pre-registered test. The issues with two or zero correct candidates show how often tests reject a correct patch.
+\item[Extension set.] The other 58 issues of the main pair with one correct candidate. It adds issues from the same pair
+of systems, since 36 issues give a wide interval.
+\item[Other pairs.] Every issue with one correct candidate in two more pairs: SWE-agent and Agentless (108 issues), and
+OpenHands and Moatless (114). They test whether the result holds when the candidates come from other systems. For these
+pairs the voters are the three systems not in the pair.
+\end{description}
+All but the pilot ran with the frozen protocol. Together they give 316 \emph{test issues} with one correct candidate,
+which we pool for the larger comparison.
+
 \para{Methods.}
 Table~\ref{tab:methods} lists every method. We planned BND and PALL in writing before
 running them (\texttt{data/bnd\_plan.md} and \texttt{data/pall\_plan.md}).
 
 \para{Metrics.}
-The primary metric is how often a method chooses the correct candidate on decisive issues. We also report how many wrong
+The primary metric is how often a method chooses the correct candidate on issues with one correct patch. We also report how many wrong
 and correct candidates a method's tests reject, where a candidate is rejected when it fails at least one admitted,
-usable test. Other measures are how often admitted tests pass on the developer's fix, the share of seeded faults the
-tests catch (small bugs we plant in the developer's fix, also called mutants), and the tokens used per issue and per
-correct choice. Single proportions have Wilson 95\% intervals, paired differences have Newcombe intervals, and
+usable test. Other measures are how often admitted tests pass on the developer's fix and how many tokens each method uses. Finally, we plant small bugs in the developer's fix (seeded faults, also called mutants) and count how many the tests catch. Differences are in percentage points. Single proportions have Wilson 95\% confidence intervals (CIs), paired differences have Newcombe intervals, and
 comparisons between two methods use an exact two-sided sign test. The sign test looks only at the issues where the two
 methods choose different patches and asks whether one wins more of them than chance would give.
 
 \para{Pre-registration.}
 Before any held-out issue ran, we committed the protocol to the repository (commit \texttt{b620b3a}, at 03:33 ET on
-December 2). The primary metric is how often a method chooses the correct candidate on the 36 held-out decisive issues, and the primary comparison is P against B2 with an exact two-sided sign test. Everything else is secondary or supporting. We report those
+December 2). The primary metric is how often a method chooses the correct candidate on the 36 held-out issues with one correct patch. The primary comparison is P against B2 with an exact two-sided sign test. Everything else is secondary or supporting. We report those
 results without correcting for multiple comparisons, and we do not base any claim on a single secondary $p$-value. The
-same commit declared the Qwen replication and the extension set as supporting analyses. We chose to pool the 316 test
-issues after seeing the results of each set. Table~\ref{tab:status} in Appendix~\ref{app:status} lists every analysis
-and its status.
-
+same commit declared the Qwen replication and the extension set as supporting analyses. We planned the two other pairs, the repeated runs, the other open models, the lower token caps, BND and PALL before running them. We chose the 316-issue pool, the existing-test baselines, the reviewer and failure analyses, the tie-breaking vote and the five-candidate analysis after seeing earlier results.
 
 \section{Results}
-We report RQ2 before RQ1, since it holds the main result.
+We report RQ2 before RQ1, since it holds the main result. Appendix~\ref{app:details} gives the intervals and test statistics behind each finding.
 
 \subsection{How often the choice matters (RQ0)}
-Figure~\ref{fig:headroom} shows, for ten pairs of real systems, the share of the 500 Verified issues with zero, one or two correct patches. Exactly one patch is correct on 16.8\% to 25.6\% of issues, with a mean of 21.3\%. Over all 9,045 pairs of the 135 systems submitted to Verified, the median is
-26.8\%, and 80\% of pairs fall between 16.2\% and 48.6\%. Among the 103 systems that resolve at least 40\% of issues, the
-median is 23.0\%. For our main pair, a perfect selector would resolve 61.8\% of the 458 issues and always choosing C1
-resolves 49.8\%. Of the 106 decisive issues, C1 is already correct on 51. A selector can improve the result only on the
-other 55, which are 12\% of the 458 issues.
+Most of the time the choice between two plausible patches does not matter. Across ten pairs of real systems, exactly one patch is correct on only about one issue in five (Figure~\ref{fig:headroom}). The same holds over all 9,045 pairs of systems submitted to Verified (median 26.8\%). On the other issues both patches are right or both are wrong, so
+no test can help. Even a perfect selector would add only 12 points over always taking the first patch on our main pair.
+We therefore measure accuracy only on issues with one correct patch.
 
 \begin{figure*}[t]
 \centering
@@ -293,135 +281,95 @@ blue where both pass and gray where neither passes. A selector can change the ou
 \label{fig:headroom}
 \end{figure*}
 
-
 \subsection{Selection accuracy (RQ2)}
 \begin{table*}[t]
 \centering\small
-\setlength{\tabcolsep}{4pt}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}llccccc@{}}
+\begin{tabular}{@{}llcc@{}}
 \toprule
-Method & Uses & Pilot (12) & Held-out (36) & Extension (58) & Other pairs (222) & All (316) \\
+Method & Uses & Held-out (36) & All test issues (316) \\
 \midrule
-B0 fixed order        & nothing                          & 8  & 18 & 25 & 98 & 141 (44.6\%) \\
-SIM patch similarity  & 3 other systems' patches         & 7  & 17 & 40 & 135 & 192 (60.8\%) \\
-VOTE-B2               & B2's inputs, no expected values  & 12 & 31 & 46 & 145 & 222 (70.3\%) \\
-VOTE-P                & P's inputs, no expected values   & 11 & 29 & 46 & 148 & 223 (70.6\%) \\
-B1 issue-only tests   & model                            & 11 & 30 & 50 & 171 & 251 (79.4\%) \\
-B2 candidate-aware    & model and both diffs             & 11 & 28 & 52 & 189 & \textbf{269 (85.1\%)} \\
-\textbf{P justified expected values} & model, both diffs and analysis & \textbf{11} & \textbf{29} & \textbf{51} &
-\textbf{177} & \textbf{257 (81.3\%)} \\
-B2 without review     & as B2, no reviewer              & 12 & 33 & 52 & 197 & 282 (89.2\%) \\
-P without review      & as P, no reviewer               & 12 & 32 & 50 & 190 & 272 (86.1\%) \\
+B0 fixed order & nothing & 18 (50.0\%) & 141 (44.6\%) \\
+SIM patch similarity & 3 other systems' patches & 17 (47.2\%) & 192 (60.8\%) \\
+VOTE-B2 & B2's inputs, no expected values & 31 (86.1\%) & 222 (70.3\%) \\
+VOTE-P & P's inputs, no expected values & 29 (80.6\%) & 223 (70.6\%) \\
+B1 issue-only tests & model & 30 (83.3\%) & 251 (79.4\%) \\
+B2 candidate-aware & model and both diffs & 28 (77.8\%) & \textbf{269 (85.1\%)} \\
+\textbf{P justified expected values} & model, both diffs and analysis & \textbf{29 (80.6\%)} & \textbf{257 (81.3\%)} \\
+B2 without review & as B2, no reviewer & 33 (91.7\%) & 282 (89.2\%) \\
+P without review & as P, no reviewer & 32 (88.9\%) & 272 (86.1\%) \\
 \bottomrule
-\end{tabular}}
-\caption{\textbf{Correct choices with Sonnet.} Each cell counts the decisive issues, where exactly one candidate passes
-the hidden tests, on which a method chose the correct candidate. Chance is 50\%. The number in each column header is
-the number of decisive issues in that set. P against B2 on the held-out set is the pre-registered comparison. The last
-column pools every decisive issue that ran after the protocol was frozen (held-out, extension and the two other pairs).
-It excludes the pilot, and we chose it after seeing the results.}
+\end{tabular}
+\caption{\textbf{Correct choices with Sonnet.} Each cell counts the issues with exactly one correct candidate on which a
+method chose the correct candidate, with the share in parentheses. Chance is 50\%. The held-out column holds the
+pre-registered comparison, P against B2. The last column pools all 316 issues with one correct patch that ran after the
+protocol was frozen: the held-out set, the extension set and the two other pairs. We chose this pool after seeing the
+results. Appendix~\ref{app:details} gives the counts for each set.}
 \label{tab:main}
 \end{table*}
 
 \para{Pre-registered test.}
-On the 36 held-out decisive issues, P chose correctly 29 times (80.6\%, Wilson 95\% CI 65.0\% to 90.2\%) and B2 28 times
-(77.8\%, CI 61.9\% to 88.3\%). The two methods disagreed on only three issues. P was right on \texttt{django-11333} and
-\texttt{pytest-7236}, and B2 was right on \texttt{scikit-learn-14629}. The exact sign test gives $p=1.0$. The paired
-difference is $+2.8$ points, with a 95\% Newcombe interval of $-7.6$ to $+13.5$. The data rule out a large harm from P,
-but they fit both no effect and a moderate benefit. The pre-registered comparison finds no measurable benefit of
-justified expected values over candidate-aware test generation at the same budget (Table~\ref{tab:main} and
-Figure~\ref{fig:heldout}).
+Our hypothesis was not supported (Table~\ref{tab:main}). On the 36 held-out issues with one correct patch, P chose correctly 29 times and B2 28 times. They disagreed on only three issues (sign test $p=1.0$, difference $+2.8$ points, 95\% CI $-7.6$ to $+13.5$). The
+test is too small to tell no effect from a moderate benefit, but it rules out a large harm from P. Two repeated runs
+moved each method by about one issue, so the gaps on this set are within noise.
 
 \para{All test issues.}
-Over all 316 test issues, B2 chose correctly 269 times (85.1\%, CI 80.8\% to 88.6\%). It beat always choosing C1 on 132
-issues and lost on 4 (40.5 points), and beat SIM 103 to 26 (24.4 points). P chose correctly 257 times (81.3\%, CI 76.7\%
-to 85.2\%) and B1 251 times (79.4\%). B2 won 18 of the 24 issues where it disagreed with P (sign test $p=0.023$), a
-difference of 3.8 points (Newcombe CI 0.8 to 7.0). B2 also beat B1, 30 to 12 ($p=0.008$, 5.7 points, CI 1.7 to 9.8),
-while P and B1 were close (23 to 17, $p=0.43$). These $p$-values are uncorrected. With a Bonferroni correction over the
-three LLM comparisons, B2's lead over B1 stays significant and its lead over P does not. We chose to pool after seeing
-the results, so we treat this as supporting evidence. Seeing both patches helped, and P lost part of that gain. Both votes chose correctly less often than the methods whose test inputs they reuse. VOTE-B2 was right 222 times, 14.9 points below
-B2 (CI 9.7 to 20.1). Without the reviewer, B2 was right 282 times, 4.1 points more than with it (16 to 3, $p=0.004$, CI
-1.4 to 7.0).
+Tests aimed at the differences between the patches work well. Over all 316 test issues, B2 chose correctly
+85\% of the time, 40 points above taking the first patch and 6 points above B1, which writes tests from the issue alone
+($p=0.008$). Justifying expected values did not add to this. P was 4 points below B2 ($p=0.023$, not significant after a Bonferroni correction, which multiplies each $p$-value by the three comparisons) and close to B1. We chose this pool after seeing the per-set results,
+so it supports the pre-registered test but does not replace it. The expected values themselves matter: voting on B2's
+test inputs without them lost 15 points.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.82\linewidth]{figs/fig_heldout.pdf}
-\caption{\textbf{Selection accuracy with Sonnet.} Each row is a method from Table~\ref{tab:methods}. Dots show the share
-of decisive issues on which the method chose the correct candidate, and lines show 95\% Wilson intervals. Filled dots and
-the upper counts on the right pool all 316 test issues, which we chose to pool after seeing the results. Open dots and
-the lower counts are the 36 pre-registered held-out issues. The dashed line marks chance. P (blue) against B2 (black) is
-the pre-registered comparison. The rows ``without reviewer'' use every generated test.}
-\label{fig:heldout}
-\end{figure*}
-
-\begin{table*}[t]
-\centering\small
-\begin{tabular}{@{}lccc|ccc@{}}
-\toprule
-& \multicolumn{3}{c|}{Pilot (24 issues)} & \multicolumn{3}{c}{Held-out (60 issues)} \\
-Per method & B1 & B2 & P & B1 & B2 & P \\
-\midrule
-Tests generated / admitted        & 71 / 64 & 71 / 56 & 69 / 58 & 178 / 143 & 180 / 138 & 175 / 137 \\
-Issues: admitted test fails on original & 22 & 21 & 22 & 56 & 55 & 56 \\
-Issues: a test separates C1 and C2      & 13 & 14 & 15 & 30 & 31 & 27 \\
-Issues: a correct patch is rejected     & 4  & 4  & 6  & 2 & 3 & 4 \\
-Issues: fallback to fixed order         & 11 & 10 & 10 & 31 & 29 & 34 \\
-Mean tokens per issue                   & 20.7k & 24.2k & 25.1k & 22.5k & 26.4k & 27.4k \\
-\bottomrule
-\end{tabular}
-\caption{\textbf{What the tests did.} Counts are over all issues in each set, including those with zero or two correct
-candidates. ``Admitted'' tests are those the blind reviewer kept. ``Fails on original'' means the test failed on the
-unpatched code, so it reproduced the bug. A test separates C1 and C2 when it is admitted, gives stable results, and
-passes on one candidate but fails on the other. ``Fallback to fixed order'' counts ties, where C1 is chosen. Each method
-had a cap of 60k tokens per issue.}
-\label{tab:util}
-\end{table*}
-
-\para{Each test set.}
-On the held-out set, P beat B0 on 11 issues and lost on none ($p=0.001$), and beat SIM 16 to 4 ($p=0.012$). B1, which never sees the candidates, chose correctly 30 times, so on this set seeing the diffs did not help. The vote on P's inputs tied with P (4 to 4). Two more Sonnet runs of the held-out set gave P 29, 30 and 29 and B2
-28, 29 and 28, so P was one issue ahead in every run. Between 4 and 6 issues changed their choice across runs for each
-method, so a one-issue gap is within the run-to-run variation. On the two other pairs B2 did better than P, with 97
-against 92 on SWE-agent and Agentless and 92 against 85 on OpenHands and Moatless. Over the 222 issues, P won 3 of the issues where they disagreed and lost 15 (sign test $p=0.008$). On
-the first of these pairs, P's tests more often failed to tell the patches apart (13 issues against 7 for B2), since P
-leaves out the differences it marks as ambiguous. On the second, the reviewer withheld more of P's deciding tests (13
-against 8), and a few of P's tests pointed to the wrong patch (6 against 2). Appendix~\ref{app:models} describes the
-pilot.
+\para{Where P loses.}
+P's deficit comes from the two other pairs of systems, where B2 won 15 of their 18 disagreements. On
+one pair P more often had no test that told the patches apart, since it skips the differences it cannot justify. On the
+other, the reviewer withheld more of its deciding tests.
 
 \para{Methods without a model.}
-On all 106 decisive issues of the main pair, always choosing C1 is right 51 times (48.1\%, Wilson 95\% CI 38.8\% to
-57.5\%). SIM is right 64 times (60.4\%, CI 50.9\% to 69.2\%), so an LLM method has to beat about 60\% to be worth its
-cost. SIM varies a lot between samples, and on the held-out set it was below B0 (Table~\ref{tab:main}). The existing tests rarely told the candidates apart. We found related existing tests for 97 of the 106 issues, but they gave different results on the two candidates for only 25, since both candidates already pass the existing tests. EXTEST chose correctly 57 times (54\%) and EXVOTE 53 times (50\%), against 51 for B0. On the held-out issues they
-were right 20 and 19 times out of 36. SWE-bench's hidden \texttt{PASS\_TO\_PASS} tests are also existing tests, so these baselines can see part of what the labels check, and they were still close to chance. The gains of the LLM methods come
-from the new test inputs the models write.
+Without a model, the choices were much worse. The best of them chooses the patch most similar to other systems' patches. It reached 60\% on the main pair but only 47\% on the held-out set. The existing tests rarely separate the candidates, since both
+already pass them, and choosing with them stayed near chance (50\% to 54\%).
 
 \para{Coverage-driven tests.}
-We ran COV on the same 282 Sonnet issues as the held-out set and the two other pairs. On the 258 decisive issues, COV
-chose correctly 196 times, against 217 for B2, 206 for P, 201 for B1 and 116 for always choosing C1. B2 beat COV on 24
-of the 27 issues where they disagreed (sign test $p<0.001$). Against P and B1 the differences are small (17 losses and 7
-wins against P, $p=0.06$, and 18 losses and 13 wins against B1). On the 36 held-out issues, COV got 28, the same as B2.
-COV's tests failed 61.0\% of the wrong patches and 8.2\% of the correct ones, so they reject fewer wrong patches than
-B2's tests (73.2\%) and slightly more correct ones. Tests written to run the changed code choose worse than tests written
-to find where the two patches behave differently.
+Tests aimed at differences beat tests aimed at coverage. COV, which tries to run every changed line, chose correctly on
+196 of 258 issues against 217 for B2 ($p<0.001$), and its tests rejected fewer wrong patches. Running the changed code
+does not help unless the test checks a behavior on which the patches differ.
 
 \subsection{What the tests contain (RQ1)}\label{sec:rq1}
 \para{P's analysis.}
-We could parse P's analysis for all 84 Sonnet pilot and held-out issues. It listed 268 behavioral differences, or 3.2
-per issue. P justified 173 of them (65\%) by quoting the issue, 30 (11\%) by pointing to what the original code was meant
-to do, and 18 (7\%) by documentation. It marked 47 (18\%) as ambiguous and did not test them. Most of P's expected values
-come from the issue text, which is where B1 and B2 also get theirs. The cases that set P apart are the ones it justified
-from the original code, as in the worked example in Section~\ref{sec:rq3}.
+P's analysis mostly restates the issue. Nearly two thirds of its expected values quote the issue text, which is also
+where B1 and B2 get theirs. Only 9\% come from what the original code was meant to do, and those are the cases where P
+can add something (Section~\ref{sec:rq3}). It marked 20\% of the differences as ambiguous and left them untested.
+
+\para{Test behavior.}
+Reproducing the bug is easy, and telling the patches apart is the hard part. Nearly every issue got a test that failed
+on the original code, but only about half got one that told the candidates apart (Table~\ref{tab:util} in Appendix~\ref{app:details}). The rest fell
+back to C1, so the share of issues with an admitted deciding test limits accuracy.
+
+\para{The reviewer.}
+The reviewer cost correct choices but protected correct patches. It withheld tests that tell the candidates apart more often than other
+tests, and without it B2 was right on 5 more held-out issues (33 instead of 28). But tests also failed a correct patch on more held-out issues, 6 instead of 3 for B2 and 8 instead of 4 for P. With two candidates the cost outweighs the benefit.
+With more candidates, or when a single patch must be accepted or rejected, the protection matters more
+(Appendix~\ref{app:models}).
+
+\para{Expected values.}
+The expected values were mostly right, so they are not the bottleneck. On the developer's fix, which no method saw, 95\%
+to 97\% of each method's admitted tests passed, and P's were only slightly more accurate than B2's. The reviewer does remove wrong tests, but a wrong expected value is rare and a missing deciding test is common, so removing wrong tests changes few choices.
+
+\subsection{Why choices go wrong (RQ3)}\label{sec:rq3}
+\para{Failure causes.}
+Strong and weak models fail for different reasons (Figure~\ref{fig:failures}). With Sonnet, most wrong choices by B2 and
+P came from a deciding test that the reviewer withheld. With the open models, most came from tests that crashed or never
+told the patches apart. Wrong expected values caused few mistakes for any model.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.82\linewidth]{figs/fig_failures.pdf}
-\caption{\textbf{Causes of wrong choices.} Each bar is one model and method. Its length is the share of decisive issues
+\caption{\textbf{Causes of wrong choices.} Each bar is one model and method. Its length is the share of issues with one correct patch
 on which the method chose the wrong candidate, split by cause. ``Reviewer withheld the deciding test'': a usable test
 told the candidates apart in the right direction, but the reviewer withheld it. ``Admitted test favored wrong patch'': an
 admitted test passed on the wrong candidate and failed on the correct one. ``No test told the patches apart'': no
 admitted, usable test separated the candidates, so the tie went to C1. ``Tests did not run'': tests were written, but none
 was usable, since they crashed the same way on both candidates or gave unstable results. ``No tests written'': the model
-produced no tests. Sonnet and Devstral use the 36 held-out decisive issues, and Qwen pools its 396 decisive issues
-outside the pilot.}
+produced no tests. Sonnet and Devstral use the 36 held-out issues with one correct patch, and Qwen pools its 396 such issues from four pairs.}
 \label{fig:failures}
 \end{figure*}
 
@@ -440,45 +388,6 @@ went to C1.}
 \label{fig:example}
 \end{figure*}
 
-\para{Test behavior.}
-Table~\ref{tab:util} shows how each method's tests behaved. In both sets, almost every issue got an admitted test that
-failed on the original code, which means it reproduced the bug. Only about half got a test that told the candidates
-apart, and the rest fell back to C1. In the pilot, the methods that saw the candidates did not reject a correct patch
-more often than B1, and these rejections were mostly on issues where both candidates were correct. On the held-out set,
-P fell back to C1 a little more often than B2 (34 issues against 29).
-
-\para{The reviewer.}
-We added the blind reviewer to admit only tests whose expected values are justified. On the held-out set it cost correct
-choices. Without the reviewer, B2 was right on 33 of 36 issues instead of 28 (5 to 0, $p=0.06$, 13.9 points, CI 2.4 to 27.4), and P on 32 instead of
-29 (5 to 2). The reviewer withheld 42 of B2's 180 tests and 38 of P's 175. The tests it withheld were more likely to
-tell the candidates apart than the tests it admitted. Among usable tests, this was 51\% against 41\% for B2, 61\% against
-36\% for P, and 50\% against 38\% for B1. The reviewer also protects correct patches. Without it, the number of
-held-out issues where some test fails a patch that passes the hidden tests rises from 2 to 9 for B1, from 3 to 6 for B2
-and from 4 to 8 for P. With two candidates this rarely changes the choice. It would matter with more candidates, or if the tests were used to reject a single patch.
-
-\para{Expected values.}
-After all selections were fixed, we ran every method's final tests once on the developer's fix. This is only for
-evaluation, and no method ever saw the result. A test that fails on the developer's fix has an expected value that the
-real fix does not meet. Across all Sonnet runs, 94.8\% of B1's admitted tests passed on the developer's fix (1,106 of
-1,167), 96.2\% of B2's (1,098 of 1,141) and 97.2\% of P's (1,093 of 1,124). P's tests are the most often right, but the
-difference from B2 is small and the 95\% intervals overlap (96.1\% to 98.1\% against 95.0\% to 97.2\%). The reviewer does
-remove wrong tests. Of the tests it withheld, only 79.6\% of B1's, 89.7\% of B2's and 91.3\% of P's passed on the
-developer's fix. Neither the reviewer's filtering nor P's slightly more accurate expected values turn into better
-choices, since a wrong expected value on one candidate is rare and a missing deciding test is common. The open models'
-tests passed on the developer's fix much less often (for example 59\% to 63\% of Qwen's admitted tests). Most of this gap
-comes from tests that crash.
-
-\subsection{Why choices go wrong (RQ3)}\label{sec:rq3}
-\para{Failure causes.}
-We sorted every wrong choice on a decisive issue by its cause (Figure~\ref{fig:failures}). With Sonnet, most of B2's and
-P's mistakes (5 of 8 and 5 of 7) happened when a usable test told the candidates apart in the right direction but the
-reviewer withheld it. Only one mistake came from an admitted test that favored the wrong patch. With the open models,
-most mistakes came from tests that did not run or that never told the candidates apart. Tests that pointed to the wrong
-patch were rare for every model, so the expected values the models wrote were mostly right. The losses came from tests
-that were missing, broken or filtered out.
-
-
-
 \para{Worked example.}
 In \texttt{django-11333}, the issue asks that \texttt{get\_resolver(None)} and
 \texttt{get\_resolver(settings.ROOT\_URLCONF)} return the same cached resolver. The Agentless patch (C1, wrong according
@@ -488,83 +397,67 @@ test that calls \texttt{clear\_url\_caches()}, but the reviewer withheld it with
 it.'' With no test left that told the candidates apart, B2 chose C1. P listed this difference in its analysis and
 justified the expected value from the original code: ``\texttt{clear\_url\_caches()} is an existing public function
 whose contract is to clear the URL caches \ldots\ The issue does not ask to break it.'' The reviewer admitted P's test.
-The test crashed on C1 and passed on C2, and P chose correctly (Figure~\ref{fig:example}). P was designed for cases like
-this one. On the held-out set such cases decided two issues in P's favor and one against.
-
-
+The test crashed on C1 and passed on C2, and P chose correctly (Figure~\ref{fig:example}). On the held-out set, cases like
+this one decided two issues in P's favor and one against.
 
 \para{Cost.}
-With Sonnet, each correct choice cost 27.6k tokens for B1, 34.6k for B2 and 34.7k for P. P used about 4\% more tokens
-than B2 per issue without choosing better, and B1 was the cheapest per correct choice.
+Justifying expected values costs tokens without benefit. P used about 4\% more tokens per issue than B2, and B1 was the
+cheapest per correct choice.
 
 \subsection{Why P did not help}
-We tested five explanations for why P did not help, and none of them accounts for it.
+We checked five explanations for P's result. None of them accounts for the whole result.
 
 \para{Budget.}
-P's prompt asks for more work, so the token cap might hold it back. With Qwen, caps of 20k and 35k gave the same accuracy
-as 60k, so the cap was not what limited the methods.
+P's prompt asks for more work, so the 60k cap might have held it back. With Qwen, caps of 20k and 35k gave the same
+accuracy as 60k.
 
 \para{Model strength.}
-P might help only weaker models that need more structure, or only Sonnet. With the three open-weights models P was not
-reliably better than B2 either (Section~\ref{sec:models}).
+P might help only weaker models that need more structure. With the three open-weights models it was not reliably better
+than B2 either (Section~\ref{sec:models}).
 
 \para{Noise.}
-On the held-out set the difference is within noise. Over all 316 test issues it is not, since P lost 18 of the 24 issues
-where it disagreed with B2 ($p = 0.023$, sign test).
+The held-out difference is within noise, but the pooled one is not. P lost 18 of its 24 disagreements with B2.
 
-\para{Review.} P's justifications might help only if the reviewer reads them. Without the reviewer, B2 was still ahead of P over all 316
-issues (282 against 272), so the reviewer does not hide a gain.
+\para{Review.}
+P's justifications might matter only when a reviewer reads them. Without the reviewer, B2 was still ahead of P on the
+316 issues.
 
 \para{The skip rule.}
-P marks some differences as ambiguous and does not test them. PALL removes this rule. It chose correctly 258 times out of
-316 (81.6\%, CI 77.0\% to 85.5\%), against 257 for P and 269 for B2. It won 15 and lost 14 of the issues where it
-disagreed with P ($p=1.0$), and won 8 and lost 19 against B2 ($p=0.052$, difference $-3.5$ points, CI $-6.8$ to $-0.3$).
-Testing the ambiguous differences did give PALL more deciding tests. An admitted test told the patches apart on 237
-issues, against 226 for P and 241 for B2. But the reviewer withheld more of PALL's tests (204 of 915, against 137 of 892
-for P), and fewer of its admitted tests passed on the developer's fix (93.7\% against 96.5\% for P). The extra tests are
-guesses on differences the issue does not settle, and they are wrong often enough to cancel out what they add. The skip
-rule explains why P writes fewer deciding tests, but removing it does not close the gap.
+The skip rule explains part of the gap but not all of it. When PALL had to test the ambiguous differences with its best
+guess, it got an admitted deciding test on more issues. But the reviewer withheld more of its tests, and more of its admitted tests were wrong on the developer's fix.
+It ended one issue ahead of P and still behind B2. Guesses on differences the issue does not settle are wrong often
+enough to cancel what they add.
 
 \subsection{Other models and settings}\label{sec:models}
-Appendix~\ref{app:models} gives the details. With three open-weights models (Qwen3-Coder-30B, Devstral-Small and
-gpt-oss-120b) the choices stay near chance. The main reason is that their tests do not run. Over 408 decisive Qwen issues
-from four pairs of systems, P and B2 split their disagreements 16 to 13 ($p=0.71$). Pooled over all 796 issue-runs of the four models, P was 0.6 points behind B2 (28 against 33 wins, $p=0.61$, 95\% CI $-2.6$ to $+1.4$ from a bootstrap that resamples whole issues). Lower token caps, repeated runs and choosing among five candidates
-gave the same result. One change helped. If we keep the reviewer but use the behavior vote when the tests tie, B2 rises
-from 28 to 32 and P from 29 to 32 of the 36 Sonnet held-out issues. We designed this rule after seeing those results, so
-we tested it on the two other Sonnet pairs, which ran afterwards. There it left B2 unchanged (189) and raised P from 177
-to 185.
+The method needs a strong model. With three open-weights models every method stayed near chance, mainly since their tests did not run. P was no better than B2 (0.8 points behind over 784 issue-runs of all four models, where each run of one model on one issue counts once, 95\% CI $-2.7$ to $+1.2$).
+Breaking ties with a vote over the voter patches helps the methods that tie often. It raised P from 177 to 185 on the two other
+Sonnet pairs, which ran after we designed the rule, and left B2 unchanged.
 
 \subsection{Wrong patches and seeded faults}
-Appendix~\ref{app:faults} gives the details. Over 340 wrong and 340 correct Sonnet candidates, at least one admitted test
-failed 73.2\% of the wrong patches for B2, 68.2\% for P and 63.5\% for B1, and about 7\% of the correct patches for every
-method. On 597 seeded faults, B2's tests caught 60.3\%, P's 58.8\%, B1's 57.1\% and COV's 57.0\%. Almost none of the
-faults that move a boundary, such as \texttt{<=} changed to \texttt{<}, were caught. BND chose about as well as B2, 211
-against 217 of 258 decisive issues, and caught 62.0\% of the seeded faults and 4 of 31 boundary faults.
-
+The tests catch most wrong candidates but miss boundary mistakes. B2's tests rejected 73\% of the wrong Sonnet
+candidates and about 7\% of the correct ones, more wrong ones than P (68\%) or B1 (64\%). On faults we planted in the
+developer fixes, every method caught 57\% to 60\%, but almost never a fault that moves a boundary, such as \texttt{<=}
+changed to \texttt{<}. Asking for boundary tests (BND) caught only 4 of 31 such faults.
 
 \section{Discussion}
 \para{Summary.}
-In real pools of candidates, the choice matters on only about one issue in five, so any selector has limited room to
-help. When it does matter, aiming the tests at the inputs where the patches differ gives most of the gain, and justified
-expected values do not add to it. Whether the tests run and how strictly they are filtered matter more than how the
-expected values are chosen. Weaker models lose most of the gain when their tests crash. The blind reviewer withholds the
-tests that tell the candidates apart more often than other tests, which costs correct choices, but it also stops correct
-patches from being rejected. Justified expected values help when they get a deciding test past this filter
-(Figure~\ref{fig:example}), but these cases are rare, and P's rule to skip ambiguous differences also leaves out other
-deciding tests.
+A selector can help on only about one issue in five, and on those issues the strongest signal came from tests aimed at
+the inputs where the patches differ. Our addition targeted the expected values, but those were already mostly right. The
+weak points were elsewhere: tests that did not run, and a reviewer that withheld deciding tests. Justified expected
+values got a deciding test past the reviewer in a few cases (Figure~\ref{fig:example}), but the rule to skip ambiguous
+differences left it without a deciding test on more issues.
 
 \para{Recommendations.}
-To choose between two candidate patches, we would generate tests with a strong model that sees both patches, make sure
-the tests run, and keep a conservative assertion filter. When the tests tie, a vote over other systems' patches is a
+To choose between two candidate patches, we would generate tests with a strong model that sees both patches, and make sure the tests run. With two candidates we would drop the reviewer, since B2 without it chose correctly on 282 of the 316 issues instead of 269. We would keep it when tests decide whether to accept a single patch or choose among many. When the tests tie, a vote over other systems' patches is a
 reasonable tie-breaker if such patches exist, but on new data it helped only the methods that tie often. We would not ask
 the model to justify each expected value. It costs extra tokens and leads to fewer tests that tell the patches apart.
 
 \para{Limitations.}\label{sec:limits}
-\emph{Power.} The pre-registered comparison has 36 decisive issues. One issue changes accuracy by 2.8 points, and the
+\emph{Power.} The pre-registered comparison has 36 issues with one correct patch. One issue changes accuracy by 2.8 points, and the
 interval on P minus B2 is wide. The pooled Sonnet comparison over 316 issues is tighter, but we decided to pool after
 seeing the per-set results. The pooled Qwen comparison is also tighter, but Qwen is a weaker model.
 \emph{Contamination.} SWE-bench Verified is public, and the models we used were trained after it was released. To test this, we gave Sonnet 5.5 only the issue text and no code. It wrote a fix whose changed lines matched the
-developer patch with a mean similarity of 0.51 on the 36 held-out decisive issues. Eight were at 0.8 or higher and five
+developer patch with a mean similarity of 0.51 on the 36 held-out issues with one correct patch. Eight were at 0.8 or higher and five
 were exact. Its fixes were much less similar to either candidate (0.17 and 0.12). Some fixes are short and partly spelled
 out in the issue, so this measures a mix of memory and inference. It does not explain the selection results. On the 18
 issues where the model reproduced the fix (similarity of at least 0.5), B1, B2 and P were right 14, 14 and 15 times. On
@@ -577,24 +470,19 @@ held-out issues on the rebuild, on the original code and both candidates, and al
 \emph{Scope.} We designed the study for pairs of candidates. The five-candidate analysis reuses tests that were written
 from two diffs, so it likely understates what tests written for five candidates could do.
 
-
 \section{Conclusion}
-When two real repair agents disagree, tests from a model that sees both patches chose correctly on 85\% of 316 decisive
-issues, against 45\% for always taking the first patch and 79\% for tests that do not see the patches. Our hypothesis,
+When two real repair agents disagree, tests from a model that sees both patches chose correctly on 85\% of 316 issues with one correct patch, against 45\% for always taking the first patch and 79\% for tests that do not see the patches. Our hypothesis,
 that justifying each expected value would help further, was not supported. Justified tests chose correctly 81\% of the
 time, the pre-registered comparison on 36 issues agreed within noise, and with three open-weights models there was no
 difference. The results depend more on whether the tests run and how strictly they are filtered. Our pre-registered set
 is small, and we chose to pool the larger set after seeing the results. We release the code, the pre-registration and
 every per-issue record.
 
-
 \section*{Code and Artifacts}
 The code, prompts and pre-registration are on the \texttt{final-study} branch of
 \url{https://github.com/taehyun2017330/structured-patch-comparison}. Every per-issue record (prompts, responses, token
 usage, reviews and test results) is in \texttt{records.tar.zst}, a 27~MB asset of the repository's
-\texttt{final-study-records-final} release. The file \texttt{final\_study/README.md} explains how to unpack it, lists
-every run setting (model, token cap, number of tests, repeats and timeouts) and the dependencies (Python 3.11 and
-matplotlib), and gives the command that produces each table and figure. We checked this on a fresh clone: every analysis
+\texttt{final-study-records-final} release. The file \texttt{final\_study/README.md} explains how to unpack it and gives the command that produces each table and figure. It also lists every run setting (model, token cap, number of tests, repeats and timeouts) and the dependencies (Python 3.11 and matplotlib). We checked this on a fresh clone: every analysis
 script runs and reproduces the committed results. All data sources are public: SWE-bench Verified, the SWE-bench
 experiments repository with its public submission logs, and the evaluation images. The Sonnet calls ran on a Claude Pro
 subscription, and the open models ran on university GPUs (vLLM on up to four H100s). In total the study made 14,300
@@ -610,37 +498,105 @@ Epoch AI's rebuild of the images and the public submissions in the SWE-bench exp
 
 \onecolumn
 \appendix
-\section{Status of Each Analysis}\label{app:status}
+\section{Detailed Results}\label{app:details}
+This section gives the intervals, tests and counts behind each finding in Section~5, in the same order.
+
+\para{Pre-registered test.}
+On the 36 held-out issues with one correct patch, P chose correctly 29 times (80.6\%, Wilson 95\% CI 65.0\% to 90.2\%)
+and B2 28 times (77.8\%, CI 61.9\% to 88.3\%). P won \texttt{django-11333} and \texttt{pytest-7236}, and B2 won
+\texttt{scikit-learn-14629}. Two more Sonnet runs gave P 29, 30 and 29 and B2 28, 29 and 28, and 4 to 6 issues changed
+their choice between runs for each method. On this set P beat B0 11 to 0 ($p=0.001$) and SIM 16 to 4 ($p=0.012$), and
+B1 chose correctly 30 times.
+
+\para{All test issues.}
+Over the 316 test issues, B2 chose correctly 269 times (85.1\%, CI 80.8\% to 88.6\%), P 257 times (81.3\%, CI 76.7\% to
+85.2\%) and B1 251 times (79.4\%). B2 beat P on 18 of 24 disagreements (3.8 points, Newcombe CI 0.8 to 7.0) and B1 on
+30 of 42 (5.7 points, CI 1.7 to 9.8). P and B1 split 23 to 17 ($p=0.43$). B2 won 132 issues against choosing C1 and lost
+4 (40.5 points), and beat SIM 103 to 26 (24.4 points). VOTE-B2 was right 222 times, 14.9 points below B2 (CI 9.7 to
+20.1). Without the reviewer B2 was right 282 times (16 wins and 3 losses, $p=0.004$, 4.1 points, CI 1.4 to 7.0), and P
+272 times.
+
+\para{Other pairs.}
+On the extension set, B0, SIM, VOTE-B2, VOTE-P, B1, B2 and P chose correctly 25, 40, 46, 46, 50, 52 and 51 times
+out of 58. On the two other pairs together, they chose correctly 98, 135, 145, 148, 171, 189 and 177 times out of 222.
+On SWE-agent and Agentless, B2 chose correctly 97 times and P 92 times, and on OpenHands and Moatless 92 and 85 times
+(15 to 3 in B2's favor, $p=0.008$). On the first pair, P had no test that told the patches apart on 13 issues against 7
+for B2. On the second, the reviewer withheld 13 of P's deciding tests against 8 of B2's, and 6 of P's admitted tests
+favored the wrong patch against 2 of B2's.
+
+\para{Methods without a model.}
+On the 106 issues of the main pair with one correct patch, choosing C1 was right 51 times (48.1\%, CI 38.8\% to 57.5\%)
+and SIM 64 times (60.4\%, CI 50.9\% to 69.2\%). We found related existing tests for 97 of these issues, and they gave
+different results on the two candidates for 25. EXTEST and EXVOTE chose correctly 57 and 53 times, and 20 and 19 times
+on the held-out set. SWE-bench's hidden \texttt{PASS\_TO\_PASS} tests are also existing tests, so these baselines see
+part of what the labels check.
+
+\para{Coverage-driven tests.}
+On the 258 issues with one correct patch in the held-out set and the two other pairs, COV chose correctly 196 times,
+B2 217, P 206, B1 201 and choosing C1 116. B2 beat COV 24 to 3. COV won 7 and lost 17 against P ($p=0.06$) and won 13
+and lost 18 against B1. On the held-out set COV got 28, the same as B2. COV's tests failed 61.0\% of the wrong patches
+and 8.2\% of the correct ones, against 73.2\% of the wrong patches for B2.
+
+\para{P's analysis and the tests.}
+P's analysis could be parsed for all 60 Sonnet held-out issues. It listed 194 differences (3.2 per issue). It justified 122 (63\%) from the issue, 18 (9\%) from what the original code was meant to do and 16 (8\%) from documentation, and marked 38 (20\%) as ambiguous. On the held-out set, P fell back to C1 on 34 issues and B2 on 29.
+
 \begin{table}[!htbp]
 \centering\small
-\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\begin{tabular}{@{}lccc@{}}
 \toprule
-Analysis & Data & Status \\
+Held-out set (60 issues) & B1 & B2 & P \\
 \midrule
-P vs B2 selection accuracy & Sonnet, 36 held-out decisive issues & \textbf{pre-registered} \\
-B0, SIM, B1, VOTE and no-review comparisons & the same issues & declared secondary \\
-Extension set and Qwen replication & 58 issues, and Qwen on the held-out set & declared as supporting \\
-Sonnet repeats and the two other Sonnet pairs & 36 issues twice, and 222 issues & supporting, planned before running \\
-Existing-test baselines (EXTEST, EXVOTE) & 106 issues & supporting, chosen after seeing results \\
-Devstral, gpt-oss, other Qwen pairs, repeats, budget & open models & supporting, planned before running \\
-Reviewer trade-off, RQ1, RQ3 (failure causes) & recorded runs & supporting, chosen after seeing results \\
-All 316 test issues pooled & Sonnet, held-out, extension and the two other pairs & supporting, chosen after seeing
-results \\
-Tie-breaking vote, five-candidate pools, all models pooled & recorded runs & supporting, chosen after seeing results \\
-Boundary-value method (BND) & 282 Sonnet issues and their seeded faults & supporting, planned before running \\
-P without its skip rule (PALL) & 316 Sonnet test issues & supporting, planned before running \\
-Contamination check, image check, expected-value check & recorded runs and extra checks & checks on the setup \\
+Tests generated / admitted        & 178 / 143 & 180 / 138 & 175 / 137 \\
+Issues: test fails on original    & 56 & 55 & 56 \\
+Issues: a test separates C1 and C2 & 30 & 31 & 27 \\
+Issues: a correct patch is rejected & 2 & 3 & 4 \\
+Issues: fallback to fixed order   & 31 & 29 & 34 \\
+Mean tokens per issue             & 22.5k & 26.4k & 27.4k \\
 \bottomrule
-\end{tabularx}
-\caption{\textbf{Status of each analysis.} ``Pre-registered'' means the analysis and its test were committed before the
-held-out set ran. ``Declared'' means the same commit named it as secondary or supporting. ``Planned before running''
-means we wrote the plan before the runs, after the pre-registration. ``Chosen after seeing results'' means we decided on
-the analysis after seeing earlier results. Only the first row tests our hypothesis.}
-\label{tab:status}
+\end{tabular}
+\caption{\textbf{What the tests did.} Counts are over all 60 held-out issues, including those with zero or two correct
+candidates. ``Admitted'' tests are those the blind reviewer kept. ``Test fails on original'' counts issues where an
+admitted test failed on the unpatched code, so it reproduced the bug. A test separates C1 and C2 when it is admitted,
+gives stable results, and passes on one candidate but fails on the other. ``Fallback to fixed order'' counts ties, where
+C1 is chosen. Each method had a cap of 60k tokens per issue.}
+\label{tab:util}
 \end{table}
 
+\para{The reviewer.}
+Without the reviewer, B2 was right on 33 held-out issues instead of 28 (5 to 0, $p=0.06$, 13.9 points, CI 2.4 to 27.4)
+and P on 32 instead of 29 (5 to 2). The reviewer withheld 42 of B2's 180 tests and 38 of P's 175. Among usable tests,
+the share that told the candidates apart was 51\% for withheld and 41\% for admitted tests with B2, 61\% and 36\% with
+P, and 50\% and 38\% with B1. Without the reviewer, the number of held-out issues where a test fails a correct patch
+rises from 2 to 9 for B1, 3 to 6 for B2 and 4 to 8 for P.
+
+\para{Expected values.}
+With Sonnet, 95.1\% of B1's admitted tests passed on the developer's fix (1,057 of 1,112), 96.3\% of B2's (1,050 of 1,090) and 97.3\% of P's (1,044 of 1,073), with 95\% intervals of 95.0\% to 97.3\% for B2 and 96.1\% to 98.1\% for P. Of the withheld tests, 79.8\% of B1's, 89.9\% of B2's and 92.0\% of P's passed. Qwen's admitted tests passed 59\% to 63\% of
+the time, mostly since they crashed.
+
+\para{Failure causes and cost.}
+With Sonnet on the held-out set, the reviewer withheld a deciding test in 5 of B2's 8 mistakes and 5 of P's 7, and one
+mistake came from an admitted test that favored the wrong patch. A correct choice cost 27.6k tokens with B1, 34.6k with
+B2 and 34.7k with P.
+
+\para{Why P did not help.}
+Without the reviewer, B2 was right on 282 of the 316 test issues and P on 272. PALL chose correctly 258 times (81.6\%,
+CI 77.0\% to 85.5\%). It won 15 and lost 14 against P ($p=1.0$) and won 8 and lost 19 against B2 ($p=0.052$, $-3.5$
+points, CI $-6.8$ to $-0.3$). An admitted test told the patches apart on 237 issues for PALL, 226 for P and 241 for B2.
+The reviewer withheld 204 of PALL's 915 tests against 137 of P's 892, and 93.7\% of PALL's admitted tests passed on the
+developer's fix against 96.5\% for P.
+
+\para{Other models and ties.}
+Over 396 Qwen issues from four pairs, P and B2 split their disagreements 15 to 13 ($p=0.85$). Over all 784 issue-runs, P won 27 and B2 won 33 ($p=0.52$), and the interval comes from a bootstrap that resamples whole issues. Breaking ties with
+a vote over the voter patches raised B2 from 28 to 32 and P from 29 to 32 on the Sonnet held-out set. On the two other Sonnet pairs
+it raised P from 177 to 185 and left B2 at 189.
+
+\para{Wrong patches and seeded faults.}
+Over 340 wrong and 340 correct Sonnet candidates, at least one admitted test failed 73.2\% of the wrong patches for B2,
+68.2\% for P and 63.5\% for B1. On 597 seeded faults, B2's tests caught 60.3\%, P's 58.8\%, B1's 57.1\%, COV's 57.0\% and
+BND's 62.0\%. BND chose correctly on 211 of 258 issues against 217 for B2.
+
 \section{Curated Cases}
-Table~\ref{tab:curated} lists cases that show where the tests succeed and fail. Among the 258 decisive Sonnet issues in
+Table~\ref{tab:curated} lists cases that show where the tests succeed and fail. Among the 258 Sonnet issues with one correct patch in
 the held-out set and the two other pairs, the three methods disagree or all choose wrong on 73. All three choose wrong on
 29. B2 and P are right while B1 is wrong on 16. Only B2 is right on 9, only B1 on 7, and B1 and B2 but not P on 7. P
 alone is right on 3, and B1 and P on 2. The table shows up to three issues of each kind. The reasons repeat. When a method
@@ -652,15 +608,11 @@ wrong patch is rare.
 
 \clearpage
 \section{Additional Results}\label{app:models}
-\subsection{Pilot}
+\subsection{Changes after the pilot}
 We used the pilot to check the pipeline before freezing it. After the pilot we did not change any prompt, rule or
 budget. We only fixed infrastructure: we added a storage option for container images whose files have unusual owners
 (four matplotlib issues were re-run), deleted images after each issue, added a retry pass, and made sure model calls
-could only use the subscription login. On the 12 decisive pilot issues, B1, B2 and P each chose correctly 11 times,
-VOTE-B2 12 times, B0 8 times and SIM 7 times (Table~\ref{tab:main}). The three LLM methods chose different candidates on
-8 of the 24 issues, but almost all of these had zero or two correct candidates, so accuracy did not change. On
-\texttt{matplotlib-25311} the reviewer withheld the only test that told the candidates apart. Without the reviewer, B2
-and P were right on all 12.
+could only use the subscription login.
 
 \subsection{Other models}
 We repeated B1, B2 and P with three open-weights models served with vLLM \citep{kwon2023vllm} on H100 GPUs:
@@ -672,64 +624,51 @@ run. Sonnet's admitted tests ran cleanly on both candidates for 55 or 56 of the 
 and Devstral's for 34 to 39. A test that told the candidates apart existed on about half of Sonnet's issues but on fewer
 than a quarter of the open models' issues. Most of the failures were Django tests that used database tables that had not
 been created, and imports of modules that do not exist. gpt-oss-120b wrote usable admitted tests on only 7 to 11 of 60
-issues. P was right on 22 of 36 decisive issues and B2 on 18 (4 to 0, $p=0.13$), so gpt-oss is the only model where P is ahead, but with usable tests on so few issues this is weak evidence. Since each open model was also its own reviewer, we checked whether the reviewer
+issues. P was right on 22 of 36 issues with one correct patch and B2 on 18 (4 to 0, $p=0.13$), so gpt-oss is the only model where P is ahead, but with usable tests on so few issues this is weak evidence. Since each open model was also its own reviewer, we checked whether the reviewer
 explains the gap. For Qwen and Devstral, removing the reviewer changes accuracy by at most one issue, so the problem is
 writing the tests, not filtering them.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.82\linewidth]{figs/fig_models.pdf}
-\caption{\textbf{Selection accuracy by model.} Bars show the share of the 36 held-out decisive issues on which each
+\caption{\textbf{Selection accuracy by model.} Bars show the share of the 36 held-out issues with one correct patch on which each
 method chose the correct candidate, with 95\% Wilson intervals. B0 always chooses C1, B1 writes tests from the issue
-alone, B2 also sees both patches, and P must justify each expected value. The dashed line marks chance. $n$ is the number
-of decisive issues with finished runs for that model.}
+alone, B2 also sees both patches, and P must justify each expected value. The dashed line marks chance. $n$ is the number of these issues with finished runs for that model.}
 \label{fig:models}
 \end{figure}
 
 \subsection{Other pairs of systems}
-To check whether the result depends on the main pair, we ran Qwen on every decisive issue of three other pairs and on the
-58 decisive issues of the extension set (Table~\ref{tab:pairs}). Over 408 decisive issues, P and B2 disagreed on 29 and
-split them 16 to 13 (sign test $p=0.71$). The difference is $+0.7$ points, with a CI of $-1.8$ to $+3.3$. Which method is
+To check whether the result depends on the main pair, we ran Qwen on every issue with one correct patch in three other pairs and on the 58 issues of the extension set (Table~\ref{tab:pairs}). Over 396 issues with one correct patch, P and B2 disagreed on 28 and split them 15 to 13 (sign test $p=0.85$). The difference is $+0.5$ points, with a CI of $-2.1$ to $+3.1$. Which method is
 ahead changes from pair to pair. P led 10 to 3 on SWE-agent and Agentless, and trailed 2 to 4 on OpenHands and Moatless.
-With this weaker model, SIM was right 244 times out of 408, more than any LLM method (B1 240, P 234, B2 231). Always
-choosing C1 was right 192 times.
+With this weaker model, SIM was right 237 times out of 396, more than any LLM method (B1 231, P 224, B2 222). Always choosing C1 was right 184 times.
 
 \begin{table}[!htbp]
 \centering\small
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
-Pair (Qwen3-Coder-30B) & Decisive & B0 & SIM & B1 & B2 & P & P vs B2 \\
+Pair (Qwen3-Coder-30B) & One correct & B0 & SIM & B1 & B2 & P & P vs B2 \\
 \midrule
-Agentless vs OpenHands, held-out & 36  & 18 & 17 & 20 & 20 & 19 & 0--1 \\
-Agentless vs OpenHands, extension & 58 & 25 & 40 & 35 & 36 & 32 & 1--5 \\
+Agentless vs OpenHands   & 94  & 43 & 57 & 55 & 56 & 51 & 1--6 \\
 SWE-agent vs Moatless   & 80  & 43 & 45 & 45 & 42 & 44 & 2--0 \\
 SWE-agent vs Agentless  & 108 & 52 & 66 & 70 & 65 & 72 & 10--3 \\
 OpenHands vs Moatless   & 114 & 46 & 69 & 61 & 59 & 57 & 2--4 \\
 \midrule
-All (with pilot)        & 408 & 192 & 244 & 240 & 231 & 234 & 16--13 \\
+All                     & 396 & 184 & 237 & 231 & 222 & 224 & 15--13 \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Correct choices with Qwen per pair of systems.} Each cell counts the decisive issues on which a method
+\caption{\textbf{Correct choices with Qwen per pair of systems.} Each cell counts the issues with one correct patch on which a method
 chose the correct candidate with Qwen3-Coder-30B. ``P vs B2'' gives the issues P won and lost where the two methods chose
-differently. The last row also includes the 12 decisive pilot issues. These runs were not pre-registered, but we planned
+differently.  These runs were not pre-registered, but we planned
 them before running them.}
 \label{tab:pairs}
 \end{table}
 
 \subsection{Run-to-run variation and budget}
 To see how much of a one- or two-issue gap is noise, we ran Qwen on the held-out set three separate times at temperature
-0.2. On the 36 decisive issues, each method's score changed by up to two issues between runs (B1 19 to 21, B2 19 to 20,
+0.2. On the 36 issues with one correct patch, each method's score changed by up to two issues between runs (B1 19 to 21, B2 19 to 20,
 P 17 to 19), and 2 to 5 issues changed their choice. P minus B2 was $-1$, $-2$ and $-1$ in the three runs. A 2 to 1
-split like the Sonnet primary result is well within this range. Lowering the token cap from 60k to 35k or 20k per method changed accuracy by at most two issues (B2 18 to 20, P 17 to 19, Figure~\ref{fig:budget}). P's extra analysis does not help at smaller
+split like the Sonnet primary result is well within this range. Lowering the token cap from 60k to 35k or 20k per method changed accuracy by at most two issues (B2 18 to 20, P 17 to 19). P's extra analysis does not help at smaller
 budgets either.
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=0.42\linewidth]{figs/fig_budget.pdf}
-\caption{\textbf{Token budget.} The share of the 36 held-out decisive issues on which each method chose the correct
-candidate with Qwen3-Coder-30B, at caps of 20k, 35k and 60k tokens per method and issue. The dashed line marks chance.}
-\label{fig:budget}
-\end{figure}
 
 \subsection{Choosing among five candidates}
 This analysis was not pre-registered. Systems such as Agentless and CodeMonkeys choose among more than two patches, and
@@ -737,7 +676,7 @@ there it matters more when a test wrongly rejects a correct patch. We had alread
 voter systems' patches, so we could measure selection among all five patches without new runs. These tests were written
 from the two candidates' diffs only. On the 97 Sonnet issues where one to four of the five patches are correct, choosing
 the first patch was right 42 times and SIM 64 times. Choosing by B1's, B2's or P's admitted tests was right 80, 80 and 79
-times, and 83, 82 and 81 times when ties went to the behavior vote. The reviewer matters more with five patches. Without
+times, and 83, 82 and 81 times when ties went to a vote over the voter patches. The reviewer matters more with five patches. Without
 it, the number of correct patches that fail at least one test rises from 20 to 32 for B2 and from 21 to 33 for P, out of
 287 correct patches. With Qwen, P's admitted tests failed fewer correct patches than B2's did (216 against 265, out of
 982). P's tests may wrongly reject correct patches less often, but they did not choose better.
@@ -751,11 +690,10 @@ reviewer, they failed 4 correct patches against B2's 6 for gpt-oss, and 21 again
 the counts were 29 against 44 for gpt-oss and 25 against 29 for Qwen.
 
 \subsection{Voting on ties}
-This rule keeps the admitted tests but uses the behavior vote instead of C1 when they tie, so it keeps the reviewer's
+This rule keeps the admitted tests but uses a vote over the voter patches instead of C1 when they tie, so it keeps the reviewer's
 protection for correct patches. Section~\ref{sec:models} gives the Sonnet results. It also helped every open model. Over
-408 Qwen issues, B2 went from 231 to 236 and P from 234 to 238, and with gpt-oss P went from 22 to 24 of 36. On the two
+396 Qwen issues, B2 went from 222 to 228 and P from 224 to 228, and with gpt-oss P went from 22 to 24 of 36. On the two
 other Sonnet pairs, it raised B1 from 171 to 176.
-
 
 \section{Rejected Patches, Held-out Repositories and Seeded Faults}\label{app:faults}
 \para{Rejected patches.}
@@ -763,11 +701,11 @@ The 340 correct and 340 wrong candidates come from all Sonnet runs (held-out, ex
 
 \para{Held-out repositories.}
 Our split was by issue, so the same repositories appear in the pilot and the held-out set. As a check after the fact, we
-looked at the 21 decisive held-out and extension issues from repositories that never appear in the pilot (xarray,
+looked at the 21 held-out and extension issues with one correct patch from repositories that never appear in the pilot (xarray,
 scikit-learn and sphinx). B0 was right 13 times, B1 17, B2 19 and P 18, the same pattern as on all issues.
 
 \para{Existing tests.}
-We did not require both candidates to pass the existing tests. On the 47 of 94 decisive issues where both candidates
+We did not require both candidates to pass the existing tests. On the 47 of 94 issues with one correct patch where both candidates
 pass the existing tests we ran, B0 was right 20 times, B1 and B2 39 times each and P 41 times.
 
 \para{Seeded faults.}
@@ -785,7 +723,7 @@ was caught about a quarter of the time. Moving a boundary, such as changing \tex
 \para{Boundary-value tests.}
 Since the tests almost never caught a fault that moves a boundary, we added BND after seeing the seeded-fault results.
 Everything except its extra instruction matches B2. We ran it on the same 282 Sonnet issues as COV. Five issues failed to
-start their container on one cluster node, and we reran them unchanged on another. On the 258 decisive issues, BND and B2 split their
+start their container on one cluster node, and we reran them unchanged on another. On the 258 issues with one correct patch, BND and B2 split their
 disagreements 8 to 14 (sign test $p=0.29$), and BND and P split theirs 13 to 8 ($p=0.38$). On the 36 held-out issues, BND
 got 29, the same as P and one more than B2. On these issues BND's tests failed 70.9\% of the wrong patches and 9.9\% of
 the correct ones, and the median BND run used 24.2k tokens.  On the 597 seeded faults, with BND included, at least one method caught 68.2\%. Of the 31 faults in this set that move a
@@ -796,7 +734,6 @@ Every final test ran twice on each candidate. Over about 700 repeated runs per m
 extension issues, the two runs never disagreed. Between 9\% and 11\% of the runs ended in an execution error instead of
 a pass or a fail. Methods fell back to C1 on 37 to 49 of the 118 issues, and 5 or 6 issues per method had no usable test
 at all.
-
 
 \section{Team Contributions}
 \textbf{Taehyun Yang} came up with the project and its research questions. He built the original test bench: the B0,

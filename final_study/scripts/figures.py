@@ -86,7 +86,7 @@ for i, (m, lab) in enumerate(order[::-1]):
 ax.axvline(50, color=LGREY, lw=1, ls=(0, (3, 3))); ax.text(50.5, len(order) - 0.45, "chance", fontsize=7, color=INK2)
 ax.set_yticks(range(len(order)), [l for _, l in order[::-1]], fontsize=8); ax.tick_params(axis="y", length=0)
 ax.set_xlim(25, 108); ax.set_xlabel("% correct picks, with 95% interval" if SLIDE else
-                                     "Correct choices on decisive issues (%, with 95% Wilson interval)")
+                                     "Correct choices (%, with 95% Wilson interval)")
 from matplotlib.lines import Line2D
 ax.legend([Line2D([], [], marker="o", color=INK, lw=2, ms=6), Line2D([], [], marker="o", color=INK, mfc="white", lw=1, alpha=0.6, ms=5)],
           ["all 316 test issues", "pre-registered 36 held-out issues"], loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2,
@@ -118,7 +118,7 @@ if fa:
             ylabels.append((y, f"{gname} · {PLAIN[a] if SLIDE else a}")); y += 1
         y += 0.6
     ax.set_yticks([t for t, _ in ylabels], [l for _, l in ylabels], fontsize=7.5); ax.tick_params(axis="y", length=0)
-    ax.invert_yaxis(); ax.set_xlabel("Wrong choices as % of decisive issues, by cause"); ax.set_xlim(0, 60)
+    ax.invert_yaxis(); ax.set_xlabel("Wrong choices as % of issues, by cause"); ax.set_xlim(0, 60)
     h = [plt.Rectangle((0, 0), 1, 1, color=CAT[j]) for j in range(len(cats))]
     ax.legend(h, [l for _, l in cats], fontsize=7, loc="upper left", bbox_to_anchor=(0, -0.2), ncol=3,
               handlelength=1, columnspacing=1.0)

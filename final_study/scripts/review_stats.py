@@ -32,7 +32,7 @@ def newcombe(a, b, c, d):  # paired proportions, Newcombe (1998) method 10
 
 o = json.load(open(pathlib.Path(__file__).resolve().parents[1] / 'results' / 'selection_results.json'))
 diff = {}
-for name, sps in [('sonnet_heldout', ['heldout']), ('qwen_pooled', ['heldout_qwen', 'ext_qwen', 'pilot_qwen', 'pair2_qwen', 'pair3_qwen', 'pair4_qwen']),
+for name, sps in [('sonnet_heldout', ['heldout']), ('qwen_pooled', ['heldout_qwen', 'ext_qwen', 'pair2_qwen', 'pair3_qwen', 'pair4_qwen']),
                   ('devstral_heldout', ['heldout_devstral-small']), ('gptoss_heldout', ['heldout_gpt-oss-120b'])]:
     rows = [r for r in o['rows'] if r['split'] in sps and r['n_correct'] == 1]
     if not rows:
@@ -59,7 +59,7 @@ for a in ['B1', 'B2', 'P']:
     harm[a] = {'with_review': h[0], 'without_review': h[1]}
 out['harmful_rejection_heldout'] = harm
 nd = []; src = collections.Counter(); parsed = total = 0
-for sp in ['heldout', 'pilot']:
+for sp in ['heldout']:
     for f in glob.glob(f'{R}/{sp}/*/result.json'):
         r = json.load(open(f)); an = r['arms']['P'].get('analysis'); total += 1
         try:
