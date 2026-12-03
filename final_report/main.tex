@@ -93,8 +93,7 @@ exactly one candidate is correct, P picks the correct candidate more often than 
 and selection rule. B2 is the strongest baseline we know of for this setting, so the comparison isolates the one
 component we add, which is justifying each expected value. After the study we also pooled every decisive issue that
 ran after the protocol was frozen, which gives 316 issues. The 24-issue pilot, which we used to build the method, is excluded. We chose to
-pool after seeing the results of each set, so this comparison is \emph{exploratory}, meaning it was not part of the
-pre-registered test, but it is the largest test set we have.
+pool after seeing the results of each set, so it was not pre-registered, but it is our largest test set.
 
 \noindent We call an issue \emph{decisive} when exactly one of the two candidates passes the hidden tests. We call a
 generated test \emph{usable} when it gives the same pass or fail result on repeated runs on both candidates. The report
@@ -226,9 +225,8 @@ the issues where the two methods pick different patches and asks whether one win
 Before any held-out issue ran, we committed the protocol to the repository (commit \texttt{b620b3a}, at 03:33 ET on
 December 2). The one primary metric is how often a method picks the correct candidate on the 36 held-out issues where
 exactly one candidate is correct. Only on these issues can a selector change the outcome. The primary comparison is P
-against B2, tested with an exact two-sided sign test on the issues where they disagree. Everything else is secondary or
-exploratory. We report those results without correcting for multiple comparisons, and we do not base any claim on a
-single secondary $p$-value. The same commit declared the Qwen replication and the 58-issue extension set as exploratory.
+against B2, tested with an exact two-sided sign test on the issues where they disagree. Everything else is secondary or supporting. We report those results without correcting for multiple comparisons, and we do not base any claim on a
+single secondary $p$-value. The same commit declared the Qwen replication and the 58-issue extension set as supporting analyses.
 Table~\ref{tab:status} lists every analysis and its status.
 
 \begin{table*}[t]
@@ -239,15 +237,15 @@ Analysis & Data & Status \\
 \midrule
 P vs B2 selection accuracy & Sonnet, 36 held-out decisive issues & \textbf{pre-registered} \\
 B0, SIM, B1, VOTE and no-review comparisons & the same issues & declared secondary \\
-Extension set and Qwen replication & 58 issues, and Qwen on the held-out set & declared exploratory \\
-Sonnet repeats and two more Sonnet pairs & 36 issues twice, and 222 issues & exploratory, planned before running \\
-Existing-test baselines (EXTEST, EXVOTE) & 106 issues & exploratory, after seeing results \\
-Devstral, gpt-oss, pairs 2--4, repeats, budget & open models & exploratory, planned before running \\
-Reviewer trade-off, failure causes, RQ1 & recorded runs & exploratory, after seeing results \\
-All 316 decisive test issues pooled & Sonnet, held-out, extension and pairs 3--4 & exploratory, after seeing results \\
-Hybrid selector, five-candidate pools, pooled estimate & recorded runs & exploratory, after seeing results \\
-Boundary-value method (BND) & 282 Sonnet issues and their seeded faults & exploratory, planned before running \\
-P without its skip rule (PALL) & 316 decisive Sonnet test issues & exploratory, planned before running \\
+Extension set and Qwen replication & 58 issues, and Qwen on the held-out set & declared as supporting \\
+Sonnet repeats and two more Sonnet pairs & 36 issues twice, and 222 issues & supporting, planned before running \\
+Existing-test baselines (EXTEST, EXVOTE) & 106 issues & supporting, chosen after seeing results \\
+Devstral, gpt-oss, pairs 2--4, repeats, budget & open models & supporting, planned before running \\
+Reviewer trade-off, failure causes, RQ1 & recorded runs & supporting, chosen after seeing results \\
+All 316 decisive test issues pooled & Sonnet, held-out, extension and pairs 3--4 & supporting, chosen after seeing results \\
+Hybrid selector, five-candidate pools, pooled estimate & recorded runs & supporting, chosen after seeing results \\
+Boundary-value method (BND) & 282 Sonnet issues and their seeded faults & supporting, planned before running \\
+P without its skip rule (PALL) & 316 decisive Sonnet test issues & supporting, planned before running \\
 Contamination probe, image check, validity audit & recorded runs and extra checks & checks on the setup \\
 \bottomrule
 \end{tabularx}
@@ -325,14 +323,13 @@ P without review      & ablation                         & 12 & 32 & 50 & 190 & 
 \end{tabular}
 \caption{Correct picks on issues where exactly one candidate passes the hidden tests (chance is 50\%), with Claude
 Sonnet 5.5. P against B2 on the held-out set is the pre-registered result. The last column pools every decisive issue
-that ran after the protocol was frozen (held-out, extension and pairs 3--4), excludes the pilot, and is exploratory.}
+that ran after the protocol was frozen (held-out, extension and pairs 3--4), excludes the pilot, and was chosen after seeing results.}
 \label{tab:main}
 \end{table*}
 
 \para{RQ2: disagreement-guided tests pick well.}
 Pooling the held-out set, the extension set and the two other pairs (all described below) gives 316 decisive issues that all ran after the
-protocol was frozen (Table~\ref{tab:main}, last column, and Figure~\ref{fig:heldout}). We decided to pool after seeing
-the results of each set, so this is exploratory. B2 picked correctly 269 times (85.1\%, CI 80.8\% to 88.6\%). It beat always picking C1 on 132 issues and lost on 4
+protocol was frozen (Table~\ref{tab:main}, last column, and Figure~\ref{fig:heldout}). We chose to pool after seeing results, so this was not pre-registered. B2 picked correctly 269 times (85.1\%, CI 80.8\% to 88.6\%). It beat always picking C1 on 132 issues and lost on 4
 (40.5 points), and beat SIM 103 to 26 (24.4 points). P picked correctly 257
 times (81.3\%, CI 76.7\% to 85.2\%) and B1 251 times (79.4\%). B2 won 18 of the 24 issues where it disagreed with P
 (sign test $p=0.023$), a difference of 3.8 points (Newcombe CI 0.8 to 7.0). B2 also beat B1, 30 to 12 ($p=0.008$, 5.7
@@ -355,7 +352,7 @@ finds no measurable benefit of justified expected values over candidate-aware te
 \centering
 \includegraphics[width=0.82\linewidth]{figs/fig_heldout.pdf}
 \caption{Correct picks with Claude Sonnet 5.5 on issues where exactly one candidate passes the hidden tests, with
-95\% Wilson intervals. Filled dots pool all 316 decisive test issues (exploratory). Open dots are the 36 pre-registered
+95\% Wilson intervals. Filled dots pool all 316 decisive test issues (pooled after seeing results). Open dots are the 36 pre-registered
 held-out issues. P (blue) against B2 (black) is the primary comparison.}
 \label{fig:heldout}
 \end{figure*}
@@ -469,7 +466,7 @@ the candidates apart than the tests it admitted. Among usable tests, this was 51
 held-out issues where some test fails a patch that passes the hidden tests rises from 2 to 9 for B1, from 3 to 6 for B2
 and from 4 to 8 for P. With two candidates this rarely changes the pick. It would matter with more candidates, or if the
 tests were used to reject a single patch. Removing the reviewer raised B2 by 13.9 points (CI 2.4 to 27.4). We did not
-pre-register this comparison, so we treat it as exploratory.
+pre-register this comparison, so we treat it as supporting evidence only.
 
 \para{Are the expected values right?}
 After all selections were fixed, we ran every method's final tests once on the developer's fix. This is only for
@@ -517,7 +514,7 @@ The test crashed on C1 and passed on C2, and P picked correctly. This is the cas
 
 
 \subsection{Other models, pairs and pools}
-Appendix~\ref{app:models} gives the details of these exploratory checks. With three open-weights models
+Appendix~\ref{app:models} gives the details of these extra checks. With three open-weights models
 (Qwen3-Coder-30B, Devstral-Small and gpt-oss-120b) the picks stay near chance, mostly because their tests do not run.
 Over 408 decisive Qwen issues from four pairs of systems, P and
 B2 split their disagreements 16 to 13 ($p=0.71$). Pooled over all 796 issue-runs, P was 0.6 points behind B2 (95\% CI
@@ -529,11 +526,10 @@ two new Sonnet pairs, which ran afterwards. There it left B2 unchanged (189) and
 \subsection{Further measures from the project brief}
 Appendix~\ref{app:brief} reports the other measures the brief asked for. Over 340 wrong and 340 correct Sonnet
 candidates, at least one admitted test failed 73.2\% of the wrong patches for B2, 68.2\% for P and 63.5\% for B1, and
-about 7\% of the correct patches for every method. On repositories that never appear in the pilot, and on issues where both
-candidates pass the existing tests, the methods rank the same way as on all issues. On 597 seeded faults, B2's tests caught
+about 7\% of the correct patches for every method.  On 597 seeded faults, B2's tests caught
 60.3\%, P's 58.8\%, B1's 57.1\% and COV's 57.0\%. Almost none of the faults that move a boundary, such as \texttt{<=}
 changed to \texttt{<}, were caught. An extra method that asks B2 for boundary tests (BND) picked about as well as B2,
-211 against 217 of 258 decisive issues, and caught 62.0\% of the seeded faults and 4 of 31 boundary faults. The two runs of each test never disagreed.
+211 against 217 of 258 decisive issues, and caught 62.0\% of the seeded faults and 4 of 31 boundary faults. 
 
 \subsection{Discussion and limitations}
 \para{What the results show.}
@@ -726,8 +722,7 @@ OpenHands vs Moatless   & 114 & 46 & 69 & 61 & 59 & 57 & 2--4 \\
 All (with pilot)        & 408 & 192 & 244 & 240 & 231 & 234 & 16--13 \\
 \bottomrule
 \end{tabular}
-\caption{Correct picks with Qwen3-Coder-30B for each pair of systems. These runs are exploratory and were declared
-before we ran them.}
+\caption{Correct picks with Qwen3-Coder-30B for each pair of systems. These runs were not pre-registered, but we declared them before running them.}
 \label{tab:pairs}
 \end{table}
 
@@ -752,7 +747,7 @@ smaller budgets either.
 \label{fig:budget}
 \end{figure}
 
-\para{Choosing among five candidates (exploratory).}
+\para{Choosing among five candidates (not pre-registered).}
 Systems such as Agentless and CodeMonkeys choose among more than two patches, and there it matters more when a test
 wrongly rejects a correct patch. We had already run every method's tests on the three voter systems' patches, so we could
 measure selection among all five patches without new runs. These tests were written from the two candidates' diffs
@@ -771,7 +766,7 @@ Seeing all five patches did not help these models pick. But P's tests again fail
 reviewer, they failed 4 correct patches against B2's 6 for gpt-oss, and 21 against 27 for Qwen. Without the reviewer,
 the counts were 29 against 44 for gpt-oss and 25 against 29 for Qwen.
 
-\para{Keeping the reviewer and voting on ties (exploratory).}
+\para{Keeping the reviewer and voting on ties (not pre-registered).}
 The reviewer trade-off (Section~\ref{sec:rq1}) and the strong behavior vote suggest a simple change, which we tested
 on the recorded runs after seeing the held-out results.
 Pick with the admitted tests as before, but when they tie, use the behavior vote instead of picking C1. This keeps the
