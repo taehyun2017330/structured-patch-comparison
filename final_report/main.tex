@@ -567,28 +567,27 @@ P's analysis could be parsed for all 84 Sonnet pilot and held-out issues. It lis
 justified 173 (65\%) from the issue, 30 (11\%) from what the original code was meant to do and 18 (7\%) from
 documentation, and marked 47 (18\%) as ambiguous. On the held-out set, P fell back to C1 on 34 issues and B2 on 29.
 
-\begin{table*}[!htbp]
+\begin{table}[!htbp]
 \centering\small
-\begin{tabular}{@{}lccc|ccc@{}}
+\begin{tabular}{@{}lccc@{}}
 \toprule
-& \multicolumn{3}{c|}{Pilot (24 issues)} & \multicolumn{3}{c}{Held-out (60 issues)} \\
-Per method & B1 & B2 & P & B1 & B2 & P \\
+Held-out set (60 issues) & B1 & B2 & P \\
 \midrule
-Tests generated / admitted        & 71 / 64 & 71 / 56 & 69 / 58 & 178 / 143 & 180 / 138 & 175 / 137 \\
-Issues: admitted test fails on original & 22 & 21 & 22 & 56 & 55 & 56 \\
-Issues: a test separates C1 and C2      & 13 & 14 & 15 & 30 & 31 & 27 \\
-Issues: a correct patch is rejected     & 4  & 4  & 6  & 2 & 3 & 4 \\
-Issues: fallback to fixed order         & 11 & 10 & 10 & 31 & 29 & 34 \\
-Mean tokens per issue                   & 20.7k & 24.2k & 25.1k & 22.5k & 26.4k & 27.4k \\
+Tests generated / admitted        & 178 / 143 & 180 / 138 & 175 / 137 \\
+Issues: test fails on original    & 56 & 55 & 56 \\
+Issues: a test separates C1 and C2 & 30 & 31 & 27 \\
+Issues: a correct patch is rejected & 2 & 3 & 4 \\
+Issues: fallback to fixed order   & 31 & 29 & 34 \\
+Mean tokens per issue             & 22.5k & 26.4k & 27.4k \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{What the tests did.} Counts are over all issues in each set, including those with zero or two correct
-candidates. ``Admitted'' tests are those the blind reviewer kept. ``Fails on original'' means the test failed on the
-unpatched code, so it reproduced the bug. A test separates C1 and C2 when it is admitted, gives stable results, and
-passes on one candidate but fails on the other. ``Fallback to fixed order'' counts ties, where C1 is chosen. Each method
-had a cap of 60k tokens per issue.}
+\caption{\textbf{What the tests did.} Counts are over all 60 held-out issues, including those with zero or two correct
+candidates. ``Admitted'' tests are those the blind reviewer kept. ``Test fails on original'' counts issues where an
+admitted test failed on the unpatched code, so it reproduced the bug. A test separates C1 and C2 when it is admitted,
+gives stable results, and passes on one candidate but fails on the other. ``Fallback to fixed order'' counts ties, where
+C1 is chosen. Each method had a cap of 60k tokens per issue.}
 \label{tab:util}
-\end{table*}
+\end{table}
 
 \para{The reviewer.}
 Without the reviewer, B2 was right on 33 held-out issues instead of 28 (5 to 0, $p=0.06$, 13.9 points, CI 2.4 to 27.4)
@@ -685,13 +684,12 @@ choosing C1 was right 192 times.
 \toprule
 Pair (Qwen3-Coder-30B) & One correct & B0 & SIM & B1 & B2 & P & P vs B2 \\
 \midrule
-Agentless vs OpenHands, held-out & 36  & 18 & 17 & 20 & 20 & 19 & 0--1 \\
-Agentless vs OpenHands, extension & 58 & 25 & 40 & 35 & 36 & 32 & 1--5 \\
+Agentless vs OpenHands   & 94  & 43 & 57 & 55 & 56 & 51 & 1--6 \\
 SWE-agent vs Moatless   & 80  & 43 & 45 & 45 & 42 & 44 & 2--0 \\
 SWE-agent vs Agentless  & 108 & 52 & 66 & 70 & 65 & 72 & 10--3 \\
 OpenHands vs Moatless   & 114 & 46 & 69 & 61 & 59 & 57 & 2--4 \\
 \midrule
-All (with pilot)        & 408 & 192 & 244 & 240 & 231 & 234 & 16--13 \\
+All, with pilot         & 408 & 192 & 244 & 240 & 231 & 234 & 16--13 \\
 \bottomrule
 \end{tabular}
 \caption{\textbf{Correct choices with Qwen per pair of systems.} Each cell counts the issues with one correct patch on which a method
