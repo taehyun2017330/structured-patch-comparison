@@ -288,28 +288,26 @@ blue where both pass and gray where neither passes. A selector can change the ou
 \subsection{Selection accuracy (RQ2)}
 \begin{table*}[t]
 \centering\small
-\setlength{\tabcolsep}{4pt}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}llccccc@{}}
+\begin{tabular}{@{}llcc@{}}
 \toprule
-Method & Uses & Pilot (12) & Held-out (36) & Extension (58) & Other pairs (222) & All (316) \\
+Method & Uses & Held-out (36) & All test issues (316) \\
 \midrule
-B0 fixed order        & nothing                          & 8  & 18 & 25 & 98 & 141 (44.6\%) \\
-SIM patch similarity  & 3 other systems' patches         & 7  & 17 & 40 & 135 & 192 (60.8\%) \\
-VOTE-B2               & B2's inputs, no expected values  & 12 & 31 & 46 & 145 & 222 (70.3\%) \\
-VOTE-P                & P's inputs, no expected values   & 11 & 29 & 46 & 148 & 223 (70.6\%) \\
-B1 issue-only tests   & model                            & 11 & 30 & 50 & 171 & 251 (79.4\%) \\
-B2 candidate-aware    & model and both diffs             & 11 & 28 & 52 & 189 & \textbf{269 (85.1\%)} \\
-\textbf{P justified expected values} & model, both diffs and analysis & \textbf{11} & \textbf{29} & \textbf{51} &
-\textbf{177} & \textbf{257 (81.3\%)} \\
-B2 without review     & as B2, no reviewer              & 12 & 33 & 52 & 197 & 282 (89.2\%) \\
-P without review      & as P, no reviewer               & 12 & 32 & 50 & 190 & 272 (86.1\%) \\
+B0 fixed order & nothing & 18 (50.0\%) & 141 (44.6\%) \\
+SIM patch similarity & 3 other systems' patches & 17 (47.2\%) & 192 (60.8\%) \\
+VOTE-B2 & B2's inputs, no expected values & 31 (86.1\%) & 222 (70.3\%) \\
+VOTE-P & P's inputs, no expected values & 29 (80.6\%) & 223 (70.6\%) \\
+B1 issue-only tests & model & 30 (83.3\%) & 251 (79.4\%) \\
+B2 candidate-aware & model and both diffs & 28 (77.8\%) & \textbf{269 (85.1\%)} \\
+\textbf{P justified expected values} & model, both diffs and analysis & \textbf{29 (80.6\%)} & \textbf{257 (81.3\%)} \\
+B2 without review & as B2, no reviewer & 33 (91.7\%) & 282 (89.2\%) \\
+P without review & as P, no reviewer & 32 (88.9\%) & 272 (86.1\%) \\
 \bottomrule
-\end{tabular}}
-\caption{\textbf{Correct choices with Sonnet.} Each cell counts the issues with exactly one correct candidate on which a method chose the correct candidate. Chance is 50\%. The number in each column header is
-the number of issues with one correct patch in that set. P against B2 on the held-out set is the pre-registered comparison. The last
-column pools every issue with one correct patch that ran after the protocol was frozen (held-out, extension and the two other pairs).
-It excludes the pilot, and we chose it after seeing the results.}
+\end{tabular}
+\caption{\textbf{Correct choices with Sonnet.} Each cell counts the issues with exactly one correct candidate on which a
+method chose the correct candidate, with the share in parentheses. Chance is 50\%. The held-out column holds the
+pre-registered comparison, P against B2. The last column pools all 316 issues with one correct patch that ran after the
+protocol was frozen: the held-out set, the extension set and the two other pairs. We chose this pool after seeing the
+results. Appendix~\ref{app:details} gives the counts for each set, and Appendix~\ref{app:models} the pilot.}
 \label{tab:main}
 \end{table*}
 
@@ -544,6 +542,8 @@ the pre-registered comparison. The rows ``without reviewer'' use every generated
 \end{figure*}
 
 \para{Other pairs.}
+On the extension set, B0, SIM, VOTE-B2, VOTE-P, B1, B2 and P chose correctly 25, 40, 46, 46, 50, 52 and 51 times
+out of 58. On the two other pairs together, they chose correctly 98, 135, 145, 148, 171, 189 and 177 times out of 222.
 On SWE-agent and Agentless, B2 chose correctly 97 times and P 92 times, and on OpenHands and Moatless 92 and 85 times
 (15 to 3 in B2's favor, $p=0.008$). On the first pair, P had no test that told the patches apart on 13 issues against 7
 for B2. On the second, the reviewer withheld 13 of P's deciding tests against 8 of B2's, and 6 of P's admitted tests
