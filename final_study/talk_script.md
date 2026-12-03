@@ -74,11 +74,11 @@ barely helps, because both patches already pass them. The best simple trick is p
 other agents' patches, and that's right about 60% of the time. That's the bar a model has to beat.
 
 **Slide 10, main result (0:50).**
-Here's our pre-registered result. On the 36 held-out issues, P picked correctly 29 times and B2 28 times. They only
-disagreed on three issues, so that one-issue gap is just noise. The confidence interval on the difference runs from
-about minus 8 to plus 14 points. Both are far above the 18 you get by always taking the first patch. Then on two other
-pairs of systems, with 222 issues, B2 actually did better, 189 against 177. So our main finding is that making the model
-justify its expected values didn't help. A model that simply sees both patches does at least as well.
+Here's our main result. We pre-registered the comparison on 36 held-out issues, and there P picked correctly 29 times
+and B2 28 times, which is within noise. Every issue we ran after freezing the method is clean test data, so we also
+pooled all 316 of them. On that larger set, B2 was right 85% of the time and P 81%, and B2 won 18 of the 24 issues where
+they disagreed. So our main finding is that making the model justify its expected values didn't help, and it actually
+cost some correct picks. A model that simply sees both patches does better.
 
 **Slide 11, an example (0:25).**
 Here's one case where P did help. The Agentless patch breaks a function called clear_url_caches. B2 wrote the right
@@ -95,7 +95,7 @@ two tests that fail on the wrong patch and picks the right one. Archit will take
 
 **Slide 13, what the tests did (0:30).**
 Now let's look at the tests themselves. Almost every method wrote a test that reproduces the bug, but only
-about half of the issues got a test that tells the two patches apart. The reviewer costs us some correct picks. If we remove it, B2 goes from 28 to 33 out of 36, but correct patches get rejected twice as often.
+about half of the issues got a test that tells the two patches apart. The reviewer costs us some correct picks. If we remove it, B2 goes from 85 to 89 percent over all 316 issues, but correct patches get rejected two to four times as often.
 
 **Slide 14, why picks go wrong (0:25).**
 We went through every wrong pick and sorted it by cause. With Sonnet, the right test usually existed, and the reviewer
@@ -121,7 +121,7 @@ Our conclusions have some limits. The held-out set is small, so one issue moves 
 Sonnet can partly write the developer's fix from memory, but its picks were about as accurate on those issues as on the
 rest. The hidden tests also miss some wrong patches, so a few labels may be off. We also checked other explanations for
 why P didn't help. With Qwen, a smaller token cap gave the same result, so the cap wasn't holding P back. The open
-models didn't show a reliable gain either, so this isn't specific to Sonnet. And on the other pairs, P lost 15 of the 18
+models didn't show a reliable gain either, so this isn't specific to Sonnet. And over all 316 issues, P lost 18 of the 24
 issues where the two disagreed, which is too many to be noise. Tanushree will wrap up.
 
 ## Tanushree
@@ -129,7 +129,7 @@ issues where the two disagreed, which is too many to be noise. Tanushree will wr
 **Slide 19, conclusion (0:35).**
 To wrap up, the choice between two patches only matters on about one issue in five. When it does, tests from a
 strong model help a lot, with around 80% correct picks against 50% for guessing. But our method, where the model
-justifies every expected value, didn't beat a model that simply sees both patches. And the reviewer costs some correct
+justifies every expected value, picked worse than a model that simply sees both patches, 81% against 85%. And the reviewer costs some correct
 picks, but it keeps good patches from being rejected.
 
 **Slide 20, thank you and who did what (0:20).**
@@ -146,8 +146,8 @@ someone asks.
 
 - **Why didn't P help?** P skips differences it can't justify, so it wrote a few fewer tests that tell the patches
   apart. Its justifications changed the reviewer's decision on only a handful of issues, in both directions.
-- **Isn't 36 issues too few?** Yes, the interval is wide. That's why we also ran 58 more issues, two other pairs of
-  systems with 222 issues, three repeat runs and three open models. P never came out clearly ahead.
+- **Isn't 36 issues too few?** Yes, the pre-registered interval is wide. That's why we pooled all 316 issues that ran
+  after we froze the method. There B2 beat P, 85% against 81%, and P lost 18 of the 24 disagreements.
 - **Does Sonnet just remember the fixes?** It partly does, but accuracy is about the same on the issues it remembers and the
   ones it doesn't.
 - **Why keep the reviewer if it costs correct picks?** Without it, twice as many correct patches fail a test. Rejecting

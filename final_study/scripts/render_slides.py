@@ -4,7 +4,7 @@ Needs playwright + chromium (PLAYWRIGHT_BROWSERS_PATH)."""
 import json, pathlib, sys
 from playwright.sync_api import sync_playwright
 A = pathlib.Path(sys.argv[1]); OUT = pathlib.Path(sys.argv[2]); FIG = pathlib.Path(sys.argv[3])
-blobs = {"68f636fccd6fd8247f971bb9aeea1f85": "fig_method.png", "d307b2172ded2c57127a5e2916ce6abb": "fig_heldout.png",
+blobs = {"68f636fccd6fd8247f971bb9aeea1f85": "fig_method.png", "0ea1c56cda89c727bf71bd5a2ee6727f": "fig_heldout.png",
          "421265006a8b35477d06b7d826e6bd6d": "fig_models.png", "91ba00acaa38760b37969d5967f6501c": "fig_failures.png"}
 deck = json.loads((A / "deck.json").read_text()); css = (A / "deck.css").read_text()
 base = "body{margin:0}section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden}h1,h2,h3,p,ul{margin:0}aside{display:none}"

@@ -66,6 +66,11 @@ scripts read only the recorded runs.
 | Hybrid selector | `python scripts/hybrid_selectors.py` | `results/hybrid_selectors.json` |
 | Five-candidate pools (reused tests) | `python scripts/pool5.py` | `results/pool5.json` |
 | Pooled P − B2 estimate | `python scripts/pooled.py` | `results/pooled.json` |
+| Main result on all 316 decisive Sonnet test issues (Table 3 last column, Fig. 3) | `python scripts/pooled_sonnet.py` | `results/pooled_sonnet.json` |
+| Coverage-driven arm (COV) and seeded faults | `python scripts/cov_seeded.py` | `results/cov_seeded.json` |
+| Boundary-value arm (BND) | `ARM=BND python scripts/cov_seeded.py` | `results/bnd_seeded.json` |
+| P without its skip rule (PALL), plan in `data/pall_plan.md` | `ARM=PALL python scripts/cov_seeded.py` | `results/pall_seeded.json` |
+| Replay one issue (demo) | `python scripts/demo_issue.py` | printed |
 | Contamination probe (model calls) | `python scripts/contamination_probe.py` | `results/contamination_probe.json` |
 | Image equivalence (containers) | `python scripts/image_equivalence.py` | `results/image_equivalence.json` |
 | All figures | `python scripts/figures.py <out_dir>` | `fig_*.pdf` |

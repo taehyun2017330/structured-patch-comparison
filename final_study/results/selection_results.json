@@ -2694,9 +2694,9 @@
     "tests_generated": 69,
     "tests_admitted": 62,
     "gold_checked_admitted": 62,
-    "gold_valid_admitted": 33,
+    "gold_valid_admitted": 32,
     "gold_checked_all": 69,
-    "gold_valid_all": 38
+    "gold_valid_all": 37
    },
    "P": {
     "issues": 24,
@@ -2743,7 +2743,7 @@
     "gold_checked_admitted": 155,
     "gold_valid_admitted": 91,
     "gold_checked_all": 176,
-    "gold_valid_all": 107
+    "gold_valid_all": 106
    },
    "P": {
     "issues": 60,
@@ -2820,9 +2820,9 @@
     "tests_generated": 222,
     "tests_admitted": 197,
     "gold_checked_admitted": 194,
-    "gold_valid_admitted": 91,
+    "gold_valid_admitted": 89,
     "gold_checked_all": 222,
-    "gold_valid_all": 110
+    "gold_valid_all": 108
    },
    "B2": {
     "issues": 80,
@@ -2850,9 +2850,9 @@
     "tests_generated": 223,
     "tests_admitted": 174,
     "gold_checked_admitted": 171,
-    "gold_valid_admitted": 80,
+    "gold_valid_admitted": 79,
     "gold_checked_all": 223,
-    "gold_valid_all": 110
+    "gold_valid_all": 108
    }
   },
   "pair3_qwen": {
@@ -2897,9 +2897,9 @@
     "tests_generated": 294,
     "tests_admitted": 252,
     "gold_checked_admitted": 247,
-    "gold_valid_admitted": 135,
+    "gold_valid_admitted": 134,
     "gold_checked_all": 291,
-    "gold_valid_all": 162
+    "gold_valid_all": 161
    }
   },
   "pair4_qwen": {
@@ -2978,7 +2978,7 @@
     "gold_checked_admitted": 26,
     "gold_valid_admitted": 8,
     "gold_checked_all": 141,
-    "gold_valid_all": 82
+    "gold_valid_all": 83
    },
    "P": {
     "issues": 60,
@@ -3038,9 +3038,9 @@
     "tests_generated": 101,
     "tests_admitted": 70,
     "gold_checked_admitted": 70,
-    "gold_valid_admitted": 29,
+    "gold_valid_admitted": 28,
     "gold_checked_all": 101,
-    "gold_valid_all": 43
+    "gold_valid_all": 42
    }
   },
   "heldout_qwen_r2": {
@@ -3055,9 +3055,9 @@
     "tests_generated": 174,
     "tests_admitted": 162,
     "gold_checked_admitted": 156,
-    "gold_valid_admitted": 84,
+    "gold_valid_admitted": 82,
     "gold_checked_all": 171,
-    "gold_valid_all": 89
+    "gold_valid_all": 87
    },
    "B2": {
     "issues": 60,
@@ -3164,9 +3164,9 @@
     "tests_generated": 156,
     "tests_admitted": 43,
     "gold_checked_admitted": 43,
-    "gold_valid_admitted": 29,
+    "gold_valid_admitted": 27,
     "gold_checked_all": 156,
-    "gold_valid_all": 80
+    "gold_valid_all": 78
    },
    "P": {
     "issues": 60,
@@ -3181,7 +3181,7 @@
     "gold_checked_admitted": 45,
     "gold_valid_admitted": 29,
     "gold_checked_all": 153,
-    "gold_valid_all": 81
+    "gold_valid_all": 78
    }
   },
   "heldout_qwen_cap35k": {
@@ -3211,9 +3211,9 @@
     "tests_generated": 177,
     "tests_admitted": 141,
     "gold_checked_admitted": 136,
-    "gold_valid_admitted": 84,
+    "gold_valid_admitted": 83,
     "gold_checked_all": 177,
-    "gold_valid_all": 106
+    "gold_valid_all": 105
    },
    "P": {
     "issues": 60,
@@ -3226,9 +3226,9 @@
     "tests_generated": 165,
     "tests_admitted": 122,
     "gold_checked_admitted": 122,
-    "gold_valid_admitted": 71,
+    "gold_valid_admitted": 70,
     "gold_checked_all": 165,
-    "gold_valid_all": 95
+    "gold_valid_all": 93
    }
   },
   "heldout_r2": {
@@ -3432,9 +3432,9 @@
    "tests_generated": 3638,
    "tests_admitted": 2968,
    "gold_checked_admitted": 2946,
-   "gold_valid_admitted": 2067,
+   "gold_valid_admitted": 2063,
    "gold_checked_all": 3632,
-   "gold_valid_all": 2476
+   "gold_valid_all": 2472
   },
   "B2": {
    "issues": 1288,
@@ -3447,9 +3447,9 @@
    "tests_generated": 3698,
    "tests_admitted": 2944,
    "gold_checked_admitted": 2867,
-   "gold_valid_admitted": 2033,
+   "gold_valid_admitted": 2029,
    "gold_checked_all": 3692,
-   "gold_valid_all": 2584
+   "gold_valid_all": 2580
   },
   "P": {
    "issues": 1288,
@@ -3462,9 +3462,9 @@
    "tests_generated": 3463,
    "tests_admitted": 2658,
    "gold_checked_admitted": 2634,
-   "gold_valid_admitted": 1939,
+   "gold_valid_admitted": 1935,
    "gold_checked_all": 3457,
-   "gold_valid_all": 2484
+   "gold_valid_all": 2475
   }
  },
  "arm_disagreement": 176,

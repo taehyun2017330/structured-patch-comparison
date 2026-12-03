@@ -71,16 +71,26 @@ if SLIDE:  # plainer labels for the talk
              ("P", "P: justified tests (ours)"), ("VOTE-B2", "Vote on B2's test inputs"),
              ("B2-norev", "B2 without the reviewer"), ("P-norev", "P without the reviewer")]
 by = sel["by"]["heldout/1"]
-fig, ax = plt.subplots(figsize=(6.2, 2.9))
+pool = json.load(open(R / "pooled_sonnet.json"))["arms"]
+fig, ax = plt.subplots(figsize=(6.2, 3.3))
 for i, (m, lab) in enumerate(order[::-1]):
-    k, n = by[m]["k"], by[m]["n"]; lo, hi = wilson(k, n)
     c = BLUE if m == "P" else (INK if m == "B2" else GREY)
-    ax.plot([100 * lo, 100 * hi], [i, i], color=c, lw=2, solid_capstyle="round")
-    ax.plot(100 * k / n, i, "o", color=c, ms=7, mec="white", mew=1.5)
-    ax.text(101, i, f"{k}/{n}", va="center", fontsize=8, color=INK2)
+    for dy, k, n, solid in ((0.17, pool[m]["k"], 316, True), (-0.17, by[m]["k"], by[m]["n"], False)):
+        lo, hi = wilson(k, n)
+        ax.plot([100 * lo, 100 * hi], [i + dy] * 2, color=c, lw=2 if solid else 1, alpha=1 if solid else 0.45,
+                solid_capstyle="round")
+        ax.plot(100 * k / n, i + dy, "o", color=c if solid else "white", ms=6 if solid else 5, mec=c, mew=1.3,
+                alpha=1 if solid else 0.8)
+    ax.text(101, i + 0.17, f"{pool[m]['k']}/316", va="center", fontsize=7.5, color=INK)
+    ax.text(101, i - 0.17, f"{by[m]['k']}/{by[m]['n']}", va="center", fontsize=7, color=INK2)
 ax.axvline(50, color=LGREY, lw=1, ls=(0, (3, 3))); ax.text(50.5, len(order) - 0.45, "chance", fontsize=7, color=INK2)
 ax.set_yticks(range(len(order)), [l for _, l in order[::-1]], fontsize=8); ax.tick_params(axis="y", length=0)
-ax.set_xlim(25, 108); ax.set_xlabel("% correct picks, with 95% interval" if SLIDE else "Correct picks on 36 held-out decisive issues (%, 95% Wilson CI)")
+ax.set_xlim(25, 108); ax.set_xlabel("% correct picks, with 95% interval" if SLIDE else
+                                     "Correct picks on decisive issues (%, 95% Wilson CI)")
+from matplotlib.lines import Line2D
+ax.legend([Line2D([], [], marker="o", color=INK, lw=2, ms=6), Line2D([], [], marker="o", color=INK, mfc="white", lw=1, alpha=0.6, ms=5)],
+          ["all 316 test issues", "pre-registered 36 held-out issues"], loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2,
+          fontsize=7.5, handlelength=1.6)
 ax.grid(axis="x", color=GRID, lw=0.6); ax.set_axisbelow(True)
 save(fig, "fig_heldout")
 
