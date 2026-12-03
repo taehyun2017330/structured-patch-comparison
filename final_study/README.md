@@ -1,0 +1,80 @@
+# Final study: selecting between real agent patches
+
+Addresses the midterm feedback: real multi-system candidate pools, stratified by how many
+candidates pass the hidden tests, a pilot (24 issues) then a held-out set (60 issues),
+lower and matched per-arm budget, a non-LLM baseline, and one pre-registered metric.
+
+| Step | Script | Output |
+|---|---|---|
+| How often is exactly one candidate correct? | `scripts/a0_oracle_headroom.py` | `results/a0_headroom.json` |
+| Build pairs + splits (Agentless-1.5 vs OpenHands-2.1, both Claude-3.5-Sonnet) | `scripts/build_cases.py` | `data/cases.jsonl` (gitignored), `results/cases_stats.json` |
+| No-LLM baselines on all eligible pairs (B0, SIM) | `scripts/a1_static_baselines.py` | `results/a1_static_baselines.json` |
+| Per-issue pipeline (B1/B2/P + blind review + container execution + voters) | `run_issue.py`, `prompts.py`, `container_runner.py` | `runs/<split>/<id>/` (outside repo) |
+| Batch driver | `run_batch.py <split> <workers>` | `results/progress.json` |
+| Selection + metrics | `analyze.py` | `results/selection_results.json` |
+| Live progress page | `scripts/build_dashboard.py` | `dashboard.html` |
+
+Data sources (public): SWE-bench Verified (HF `princeton-nlp/SWE-bench_Verified`),
+SWE-bench/experiments `results.json`, per-patch `patch.diff`/`report.json` from the public
+`swe-bench-submissions` S3 bucket, official `swebench/sweb.eval.x86_64.*` images (rootless podman).
+Model: Claude Sonnet 5.5 via the `claude` CLI (no tools, custom system prompt). Correctness labels
+are the official per-patch SWE-bench reports and are never shown to generators or the reviewer.
+Environment: conda env `patchsel` (Python 3.11).
+
+## Reproduce every number in the report
+
+### From a fresh clone (no cluster access needed)
+
+```bash
+git clone -b final-study https://github.com/taehyun2017330/structured-patch-comparison.git
+cd structured-patch-comparison/final_study
+tar -I zstd -xf records.tar.zst      # about 20 MB: unpacks records/ (every per-issue record) and data/*.jsonl
+python -m venv .venv && . .venv/bin/activate && pip install matplotlib   # the analysis uses only the standard library and matplotlib
+python analyze.py                    # then any script in the table below
+```
+
+### Demo: replay one issue
+
+```bash
+python scripts/demo_issue.py                         # heldout django__django-11333, the example in the talk
+python scripts/demo_issue.py heldout <instance_id>   # any other recorded issue
+```
+
+It prints the two candidates and their hidden-test labels, then for the issue-only (B1), both-patch (B2) and justified (P) tests each test, whether the reviewer kept
+it (with the reason when it was dropped), its result on both candidates, the pick, and whether the pick was right. It
+reads only the records, so it needs no model, container or network.
+
+`records.tar.zst` holds every per-issue record (`result.json`, `llm_calls.jsonl` with each prompt, response and token
+count, `seeded.json`, `exvote.json`), the case files and the SWE-bench results the headroom analysis reads.
+`paths.py` finds them in `records/` automatically. To use another location, set `SEL_RUNS` and `SEL_EXPERIMENTS`.
+We checked this on a fresh clone: every analysis script runs, and the regenerated results match the committed ones.
+Two parts need more than the records: new runs need the SWE-bench images and a model, and
+`scripts/contamination_probe.py` and `scripts/image_equivalence.py` make model calls or run containers.
+
+All commands from `final_study/`, in conda env `patchsel`. Runs (model calls) are separate from analysis; the analysis
+scripts read only the recorded runs.
+
+| Report item | Command | Output |
+|---|---|---|
+| Table 2 / Fig. 2 (selection headroom) | `python scripts/a0_oracle_headroom.py` | `results/a0_headroom.json` |
+| Model-free baselines (B0, SIM) | `python scripts/a1_static_baselines.py` | `results/a1_static_baselines.json` |
+| Table 3, Fig. 3, held-out CIs, Table 4 (test utility) | `python analyze.py` | `results/selection_results.json` |
+| Paired-difference CIs, RQ1, no-review, compute | `python scripts/review_stats.py` | `results/review_stats.json` |
+| Table 5 (pairs), Fig. 4 (models) | `python analyze.py` | same |
+| Fig. 6 (failure causes), cost per correct pick | `python scripts/failure_analysis.py` | `results/failure_analysis.json` |
+| Run-to-run variation, Fig. 5 (budget) | `python scripts/repeats_budget.py` | `results/repeats_budget.json` |
+| Hybrid selector | `python scripts/hybrid_selectors.py` | `results/hybrid_selectors.json` |
+| Five-candidate pools (reused tests) | `python scripts/pool5.py` | `results/pool5.json` |
+| Pooled P − B2 estimate | `python scripts/pooled.py` | `results/pooled.json` |
+| Main result on all 316 decisive Sonnet test issues (Table 3 last column, Fig. 3) | `python scripts/pooled_sonnet.py` | `results/pooled_sonnet.json` |
+| Coverage-driven arm (COV) and seeded faults | `python scripts/cov_seeded.py` | `results/cov_seeded.json` |
+| Boundary-value arm (BND) | `ARM=BND python scripts/cov_seeded.py` | `results/bnd_seeded.json` |
+| P without its skip rule (PALL), plan in `data/pall_plan.md` | `ARM=PALL python scripts/cov_seeded.py` | `results/pall_seeded.json` |
+| Replay one issue (demo) | `python scripts/demo_issue.py` | printed |
+| Contamination probe (model calls) | `python scripts/contamination_probe.py` | `results/contamination_probe.json` |
+| Image equivalence (containers) | `python scripts/image_equivalence.py` | `results/image_equivalence.json` |
+| All figures | `python scripts/figures.py <out_dir>` | `fig_*.pdf` |
+
+Runs: `run_batch.py <split> <workers> [ids]` (this node) or `slurm/issue_worker2.sbatch` with a task list
+(`outdir|cases|instance_id` per line; claim-based, so any number of workers can share a list). Model servers:
+`slurm/model_server.sbatch`. Pre-registration: `PREREGISTRATION.md` (commit `b620b3a`).

@@ -1,0 +1,300 @@
+{
+ "heldout": {
+  "n_decisive": 36,
+  "categories": {
+   "B1": {
+    "correct": 30,
+    "no_separation": 4,
+    "broken": 1,
+    "withheld": 1
+   },
+   "B2": {
+    "correct": 28,
+    "withheld": 5,
+    "no_separation": 2,
+    "misled": 1
+   },
+   "P": {
+    "correct": 29,
+    "withheld": 5,
+    "no_separation": 2
+   }
+  },
+  "tokens_per_correct_pick": {
+   "B1": 27606,
+   "B2": 34614,
+   "P": 34681
+  }
+ },
+ "pair3_sonnet": {
+  "n_decisive": 108,
+  "categories": {
+   "B1": {
+    "correct": 89,
+    "withheld": 4,
+    "no_separation": 13,
+    "misled": 2
+   },
+   "B2": {
+    "correct": 97,
+    "no_separation": 7,
+    "withheld": 3,
+    "misled": 1
+   },
+   "P": {
+    "correct": 92,
+    "no_separation": 13,
+    "withheld": 2,
+    "misled": 1
+   }
+  },
+  "tokens_per_correct_pick": {
+   "B1": 26049,
+   "B2": 27348,
+   "P": 30265
+  }
+ },
+ "pair4_sonnet": {
+  "n_decisive": 114,
+  "categories": {
+   "B1": {
+    "correct": 82,
+    "no_separation": 27,
+    "withheld": 5
+   },
+   "B2": {
+    "correct": 92,
+    "no_separation": 12,
+    "withheld": 8,
+    "misled": 2
+   },
+   "P": {
+    "correct": 85,
+    "misled": 6,
+    "withheld": 13,
+    "no_separation": 10
+   }
+  },
+  "tokens_per_correct_pick": {
+   "B1": 29340,
+   "B2": 32669,
+   "P": 36685
+  }
+ },
+ "heldout_qwen": {
+  "n_decisive": 36,
+  "categories": {
+   "B1": {
+    "correct": 20,
+    "broken": 8,
+    "no_separation": 7,
+    "no_tests": 1
+   },
+   "B2": {
+    "correct": 20,
+    "broken": 7,
+    "no_separation": 5,
+    "misled": 4
+   },
+   "P": {
+    "correct": 19,
+    "broken": 6,
+    "no_tests": 2,
+    "misled": 2,
+    "no_separation": 6,
+    "withheld": 1
+   }
+  },
+  "tokens_per_correct_pick": {
+   "B1": 32383,
+   "B2": 35694,
+   "P": 37139
+  }
+ },
+ "heldout_devstral-small": {
+  "n_decisive": 36,
+  "categories": {
+   "B1": {
+    "correct": 17,
+    "broken": 9,
+    "no_separation": 7,
+    "no_tests": 1,
+    "misled": 2
+   },
+   "B2": {
+    "correct": 18,
+    "broken": 5,
+    "no_separation": 8,
+    "misled": 4,
+    "withheld": 1
+   },
+   "P": {
+    "correct": 18,
+    "broken": 6,
+    "no_separation": 9,
+    "no_tests": 1,
+    "withheld": 1,
+    "misled": 1
+   }
+  },
+  "tokens_per_correct_pick": {
+   "B1": 34775,
+   "B2": 39419,
+   "P": 35892
+  }
+ },
+ "heldout_gpt-oss-120b": {
+  "n_decisive": 36,
+  "categories": {
+   "B1": {
+    "correct": 19,
+    "broken": 7,
+    "withheld": 1,
+    "no_separation": 9
+   },
+   "B2": {
+    "correct": 18,
+    "broken": 5,
+    "no_separation": 7,
+    "withheld": 5,
+    "misled": 1
+   },
+   "P": {
+    "correct": 22,
+    "broken": 4,
+    "withheld": 2,
+    "no_separation": 8
+   }
+  },
+  "tokens_per_correct_pick": {
+   "B1": 34309,
+   "B2": 41764,
+   "P": 33119
+  }
+ },
+ "ext_qwen": {
+  "n_decisive": 58,
+  "categories": {
+   "B1": {
+    "no_separation": 13,
+    "correct": 35,
+    "broken": 5,
+    "no_tests": 2,
+    "misled": 3
+   },
+   "B2": {
+    "no_separation": 14,
+    "correct": 36,
+    "no_tests": 4,
+    "misled": 2,
+    "broken": 2
+   },
+   "P": {
+    "no_separation": 11,
+    "correct": 32,
+    "broken": 5,
+    "misled": 4,
+    "no_tests": 6
+   }
+  },
+  "tokens_per_correct_pick": {
+   "B1": 25489,
+   "B2": 28027,
+   "P": 31262
+  }
+ },
+ "pair2_qwen": {
+  "n_decisive": 80,
+  "categories": {
+   "B1": {
+    "no_separation": 21,
+    "broken": 6,
+    "no_tests": 3,
+    "correct": 45,
+    "misled": 5
+   },
+   "B2": {
+    "no_separation": 20,
+    "broken": 10,
+    "correct": 42,
+    "misled": 6,
+    "no_tests": 2
+   },
+   "P": {
+    "no_separation": 25,
+    "broken": 6,
+    "correct": 44,
+    "misled": 4,
+    "no_tests": 1
+   }
+  },
+  "tokens_per_correct_pick": {
+   "B1": 24366,
+   "B2": 30266,
+   "P": 29107
+  }
+ },
+ "pair3_qwen": {
+  "n_decisive": 108,
+  "categories": {
+   "B1": {
+    "no_separation": 18,
+    "correct": 70,
+    "broken": 9,
+    "misled": 6,
+    "no_tests": 5
+   },
+   "B2": {
+    "correct": 65,
+    "broken": 12,
+    "misled": 6,
+    "no_separation": 21,
+    "no_tests": 4
+   },
+   "P": {
+    "correct": 72,
+    "broken": 11,
+    "misled": 5,
+    "no_separation": 16,
+    "no_tests": 3,
+    "withheld": 1
+   }
+  },
+  "tokens_per_correct_pick": {
+   "B1": 23956,
+   "B2": 28484,
+   "P": 26076
+  }
+ },
+ "pair4_qwen": {
+  "n_decisive": 114,
+  "categories": {
+   "B1": {
+    "correct": 61,
+    "no_separation": 32,
+    "broken": 11,
+    "misled": 5,
+    "no_tests": 5
+   },
+   "B2": {
+    "correct": 59,
+    "no_separation": 30,
+    "broken": 13,
+    "no_tests": 4,
+    "misled": 8
+   },
+   "P": {
+    "correct": 57,
+    "no_separation": 33,
+    "broken": 13,
+    "misled": 6,
+    "no_tests": 5
+   }
+  },
+  "tokens_per_correct_pick": {
+   "B1": 28677,
+   "B2": 35049,
+   "P": 36575
+  }
+ }
+}

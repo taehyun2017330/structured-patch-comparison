@@ -1,0 +1,88 @@
+{
+  "B0": {
+    "by_n_correct": {
+      "0": {
+        "n": 175,
+        "correct": 0,
+        "acc": 0.0,
+        "ci95": [
+          0.0,
+          0.021
+        ]
+      },
+      "1": {
+        "n": 106,
+        "correct": 51,
+        "acc": 0.481,
+        "ci95": [
+          0.388,
+          0.575
+        ]
+      },
+      "2": {
+        "n": 177,
+        "correct": 177,
+        "acc": 1.0,
+        "ci95": [
+          0.979,
+          1.0
+        ]
+      }
+    },
+    "overall_acc": 0.498
+  },
+  "SIM": {
+    "by_n_correct": {
+      "0": {
+        "n": 175,
+        "correct": 0,
+        "acc": 0.0,
+        "ci95": [
+          0.0,
+          0.021
+        ]
+      },
+      "1": {
+        "n": 106,
+        "correct": 64,
+        "acc": 0.604,
+        "ci95": [
+          0.509,
+          0.692
+        ]
+      },
+      "2": {
+        "n": 177,
+        "correct": 177,
+        "acc": 1.0,
+        "ci95": [
+          0.979,
+          1.0
+        ]
+      }
+    },
+    "overall_acc": 0.526
+  },
+  "oracle_overall_acc": 0.618,
+  "exactly_one_winner_system": {
+    "20241202_agentless-1.5_claude-3.5-sonnet-20241022": 48,
+    "20241029_OpenHands-CodeAct-2.1-sonnet-20241022": 58
+  },
+  "n_eligible": 458,
+  "SIM_pilot_one_correct": [
+    7,
+    12
+  ],
+  "B0_pilot_one_correct": [
+    8,
+    12
+  ],
+  "SIM_heldout_one_correct": [
+    17,
+    36
+  ],
+  "B0_heldout_one_correct": [
+    18,
+    36
+  ]
+}

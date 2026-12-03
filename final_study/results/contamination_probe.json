@@ -1,0 +1,337 @@
+{
+ "summary": {
+  "sim_gold": 0.513,
+  "sim_correct_cand": 0.165,
+  "sim_wrong_cand": 0.116,
+  "n": 36,
+  "gold_sim_ge_0.8": 8,
+  "gold_sim_ge_0.5": 18,
+  "closer_to_correct_than_wrong": 20
+ },
+ "per_issue": [
+  {
+   "instance_id": "astropy__astropy-13453",
+   "sim_gold": 0.667,
+   "sim_C1": 0.0,
+   "sim_C2": 0.085,
+   "sim_correct_cand": 0.0,
+   "sim_wrong_cand": 0.085,
+   "tokens": 4896
+  },
+  {
+   "instance_id": "astropy__astropy-14598",
+   "sim_gold": 0.667,
+   "sim_C1": 0.066,
+   "sim_C2": 0.0,
+   "sim_correct_cand": 0.066,
+   "sim_wrong_cand": 0.0,
+   "tokens": 4440
+  },
+  {
+   "instance_id": "django__django-10097",
+   "sim_gold": 0.333,
+   "sim_C1": 0.023,
+   "sim_C2": 0.167,
+   "sim_correct_cand": 0.167,
+   "sim_wrong_cand": 0.023,
+   "tokens": 4750
+  },
+  {
+   "instance_id": "django__django-11333",
+   "sim_gold": 0.5,
+   "sim_C1": 0.333,
+   "sim_C2": 0.073,
+   "sim_correct_cand": 0.073,
+   "sim_wrong_cand": 0.333,
+   "tokens": 2332
+  },
+  {
+   "instance_id": "django__django-11815",
+   "sim_gold": 0.636,
+   "sim_C1": 0.286,
+   "sim_C2": 0.0,
+   "sim_correct_cand": 0.286,
+   "sim_wrong_cand": 0.0,
+   "tokens": 2587
+  },
+  {
+   "instance_id": "django__django-12262",
+   "sim_gold": 0.133,
+   "sim_C1": 0.017,
+   "sim_C2": 0.133,
+   "sim_correct_cand": 0.133,
+   "sim_wrong_cand": 0.017,
+   "tokens": 3412
+  },
+  {
+   "instance_id": "django__django-12741",
+   "sim_gold": 0.75,
+   "sim_C1": 0.244,
+   "sim_C2": 0.316,
+   "sim_correct_cand": 0.244,
+   "sim_wrong_cand": 0.316,
+   "tokens": 2922
+  },
+  {
+   "instance_id": "django__django-13033",
+   "sim_gold": 0.222,
+   "sim_C1": 0.0,
+   "sim_C2": 0.014,
+   "sim_correct_cand": 0.014,
+   "sim_wrong_cand": 0.0,
+   "tokens": 3368
+  },
+  {
+   "instance_id": "django__django-13158",
+   "sim_gold": 0.267,
+   "sim_C1": 0.0,
+   "sim_C2": 0.0,
+   "sim_correct_cand": 0.0,
+   "sim_wrong_cand": 0.0,
+   "tokens": 2619
+  },
+  {
+   "instance_id": "django__django-13315",
+   "sim_gold": 1.0,
+   "sim_C1": 0.091,
+   "sim_C2": 0.143,
+   "sim_correct_cand": 0.143,
+   "sim_wrong_cand": 0.091,
+   "tokens": 1983
+  },
+  {
+   "instance_id": "django__django-14534",
+   "sim_gold": 1.0,
+   "sim_C1": 0.667,
+   "sim_C2": 0.0,
+   "sim_correct_cand": 0.667,
+   "sim_wrong_cand": 0.0,
+   "tokens": 1434
+  },
+  {
+   "instance_id": "django__django-15128",
+   "sim_gold": 0.162,
+   "sim_C1": 0.0,
+   "sim_C2": 0.0,
+   "sim_correct_cand": 0.0,
+   "sim_wrong_cand": 0.0,
+   "tokens": 6905
+  },
+  {
+   "instance_id": "django__django-15380",
+   "sim_gold": 1.0,
+   "sim_C1": 0.044,
+   "sim_C2": 1.0,
+   "sim_correct_cand": 1.0,
+   "sim_wrong_cand": 0.044,
+   "tokens": 2230
+  },
+  {
+   "instance_id": "django__django-15572",
+   "sim_gold": 0.333,
+   "sim_C1": 0.167,
+   "sim_C2": 0.06,
+   "sim_correct_cand": 0.06,
+   "sim_wrong_cand": 0.167,
+   "tokens": 2572
+  },
+  {
+   "instance_id": "django__django-15863",
+   "sim_gold": 0.5,
+   "sim_C1": 0.067,
+   "sim_C2": 0.087,
+   "sim_correct_cand": 0.087,
+   "sim_wrong_cand": 0.067,
+   "tokens": 2188
+  },
+  {
+   "instance_id": "django__django-15916",
+   "sim_gold": 0.486,
+   "sim_C1": 0.133,
+   "sim_C2": 0.064,
+   "sim_correct_cand": 0.064,
+   "sim_wrong_cand": 0.133,
+   "tokens": 3817
+  },
+  {
+   "instance_id": "django__django-16612",
+   "sim_gold": 0.333,
+   "sim_C1": 0.286,
+   "sim_C2": 0.036,
+   "sim_correct_cand": 0.036,
+   "sim_wrong_cand": 0.286,
+   "tokens": 1706
+  },
+  {
+   "instance_id": "django__django-16938",
+   "sim_gold": 0.545,
+   "sim_C1": 0.055,
+   "sim_C2": 0.067,
+   "sim_correct_cand": 0.067,
+   "sim_wrong_cand": 0.055,
+   "tokens": 3419
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-20676",
+   "sim_gold": 0.0,
+   "sim_C1": 0.0,
+   "sim_C2": 0.0,
+   "sim_correct_cand": 0.0,
+   "sim_wrong_cand": 0.0,
+   "tokens": 4855
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-25332",
+   "sim_gold": 1.0,
+   "sim_C1": 0.06,
+   "sim_C2": 0.0,
+   "sim_correct_cand": 0.06,
+   "sim_wrong_cand": 0.0,
+   "tokens": 2261
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-26342",
+   "sim_gold": 0.3,
+   "sim_C1": 0.07,
+   "sim_C2": 0.118,
+   "sim_correct_cand": 0.118,
+   "sim_wrong_cand": 0.07,
+   "tokens": 2357
+  },
+  {
+   "instance_id": "pydata__xarray-6721",
+   "sim_gold": 0.4,
+   "sim_C1": 0.148,
+   "sim_C2": 0.095,
+   "sim_correct_cand": 0.148,
+   "sim_wrong_cand": 0.095,
+   "tokens": 5557
+  },
+  {
+   "instance_id": "pydata__xarray-7393",
+   "sim_gold": 0.231,
+   "sim_C1": 0.0,
+   "sim_C2": 0.0,
+   "sim_correct_cand": 0.0,
+   "sim_wrong_cand": 0.0,
+   "tokens": 4622
+  },
+  {
+   "instance_id": "pylint-dev__pylint-7277",
+   "sim_gold": 0.615,
+   "sim_C1": 0.25,
+   "sim_C2": 0.182,
+   "sim_correct_cand": 0.182,
+   "sim_wrong_cand": 0.25,
+   "tokens": 2614
+  },
+  {
+   "instance_id": "pytest-dev__pytest-5262",
+   "sim_gold": 0.375,
+   "sim_C1": 0.211,
+   "sim_C2": 0.129,
+   "sim_correct_cand": 0.211,
+   "sim_wrong_cand": 0.129,
+   "tokens": 3912
+  },
+  {
+   "instance_id": "pytest-dev__pytest-7236",
+   "sim_gold": 0.667,
+   "sim_C1": 0.2,
+   "sim_C2": 0.0,
+   "sim_correct_cand": 0.2,
+   "sim_wrong_cand": 0.0,
+   "tokens": 2882
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-14629",
+   "sim_gold": 0.95,
+   "sim_C1": 0.0,
+   "sim_C2": 0.2,
+   "sim_correct_cand": 0.2,
+   "sim_wrong_cand": 0.0,
+   "tokens": 3212
+  },
+  {
+   "instance_id": "sphinx-doc__sphinx-10323",
+   "sim_gold": 0.8,
+   "sim_C1": 0.25,
+   "sim_C2": 0.8,
+   "sim_correct_cand": 0.8,
+   "sim_wrong_cand": 0.25,
+   "tokens": 2692
+  },
+  {
+   "instance_id": "sphinx-doc__sphinx-10673",
+   "sim_gold": 0.2,
+   "sim_C1": 0.103,
+   "sim_C2": 0.32,
+   "sim_correct_cand": 0.103,
+   "sim_wrong_cand": 0.32,
+   "tokens": 3060
+  },
+  {
+   "instance_id": "sphinx-doc__sphinx-7440",
+   "sim_gold": 0.242,
+   "sim_C1": 0.129,
+   "sim_C2": 0.055,
+   "sim_correct_cand": 0.129,
+   "sim_wrong_cand": 0.055,
+   "tokens": 3186
+  },
+  {
+   "instance_id": "sphinx-doc__sphinx-8475",
+   "sim_gold": 1.0,
+   "sim_C1": 0.143,
+   "sim_C2": 0.5,
+   "sim_correct_cand": 0.143,
+   "sim_wrong_cand": 0.5,
+   "tokens": 1315
+  },
+  {
+   "instance_id": "sympy__sympy-13878",
+   "sim_gold": 0.552,
+   "sim_C1": 0.025,
+   "sim_C2": 0.458,
+   "sim_correct_cand": 0.025,
+   "sim_wrong_cand": 0.458,
+   "tokens": 5662
+  },
+  {
+   "instance_id": "sympy__sympy-14976",
+   "sim_gold": 0.421,
+   "sim_C1": 0.211,
+   "sim_C2": 0.0,
+   "sim_correct_cand": 0.211,
+   "sim_wrong_cand": 0.0,
+   "tokens": 2204
+  },
+  {
+   "instance_id": "sympy__sympy-16792",
+   "sim_gold": 0.0,
+   "sim_C1": 0.0,
+   "sim_C2": 0.0,
+   "sim_correct_cand": 0.0,
+   "sim_wrong_cand": 0.0,
+   "tokens": 2955
+  },
+  {
+   "instance_id": "sympy__sympy-19783",
+   "sim_gold": 0.381,
+   "sim_C1": 0.211,
+   "sim_C2": 0.421,
+   "sim_correct_cand": 0.211,
+   "sim_wrong_cand": 0.421,
+   "tokens": 2160
+  },
+  {
+   "instance_id": "sympy__sympy-24066",
+   "sim_gold": 0.8,
+   "sim_C1": 0.099,
+   "sim_C2": 0.0,
+   "sim_correct_cand": 0.099,
+   "sim_wrong_cand": 0.0,
+   "tokens": 2172
+  }
+ ]
+}

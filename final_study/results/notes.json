@@ -1,0 +1,183 @@
+{
+ "items": [
+  "03:00 Downloaded official results for 135 SWE-bench Verified systems and 5 systems' patches (public data, no cost).",
+  "03:05 Exactly one candidate correct on 21% of issues across 10 real system pairs (median 27% over 9,045 pairs).",
+  "03:09 Built 458 eligible Agentless vs OpenHands pairs (106 one-correct); 24-issue pilot + 60 held-out, stratified.",
+  "03:10 No-LLM baselines on all 106 one-correct issues: fixed order 48.1%, patch-consensus vote 60.4%.",
+  "03:13 Smoke test started (sympy-23824): 9 model calls OK, executing in the official SWE-bench container.",
+  "03:15 Smoke test passed end to end (134 s; 17\u201324k tokens per arm, cap 60k). Tests reproduced the bug but did not separate the two candidates.",
+  "03:17 Pilot launched: 24 issues, 4 in parallel. Code pushed to branch final-study.",
+  "03:24 First 8 pilot issues clean: all patches apply, ~2 min per issue, 11\u201341k tokens per arm (cap 60k). ETAs moved up.",
+  "03:25 Added core metrics from the midterm plan: harmful rejection (a correct patch fails an admitted test) and bug reproduction (an admitted test fails on the original code).",
+  "03:26 Slides drafted with placeholders: https://claude.ai/artifact/2nX7UMM9TBTtvV7e26KjpU",
+  "03:32 Pilot: 20/24 done; 4 matplotlib issues hit a container UID bug (fixed) and are retrying.",
+  "03:32 Pilot one-correct (n=10): B0 7, SIM 6, B1 9, B2 10, P 10, VOTE-B2 10. B2 is near ceiling, so P vs B2 may be underpowered.",
+  "03:33 Pre-registration committed and pushed (b620b3a). Held-out run started (60 issues, Sonnet 5.5, 4 parallel).",
+  "03:34 Second generator in setup: Qwen3-Coder-30B FP8 downloaded; vLLM job goes to cml-wriva-high (1x H100).",
+  "03:58 Docker Hub anonymous pull limit hit; switched to Epoch AI's GHCR rebuild of the same images (verified same commit and env). Image recorded per issue.",
+  "04:00 Shared scratch quota full: new model servers now download weights to the GPU node's local disk.",
+  "04:02 Added: gpt-oss-120b and Devstral generators, two more system pairs (SWE-agent vs Agentless, OpenHands vs Moatless), Qwen repeats and 20k/35k budget sweep, developer-patch validity check.",
+  "04:44 HELD-OUT DONE (pre-registered). Decisive n=36: B0 18, SIM 17, B1 30, B2 28, P 29, VOTE-B2 31, B2-norev 33, P-norev 32. P vs B2: 2\u20131, p=1.0.",
+  "04:45 Reviewer ablation: B2-norev vs B2 5\u20130 (p=0.06). The blind reviewer withholds discriminating tests more often than it blocks wrong ones.",
+  "04:50 Devstral held-out done: B0 18, B1 17, B2 18, P 18 of 36 (near chance). Most open-model tests crash before testing.",
+  "04:58 Qwen across 4 pairs (399 decisive): B0 187, SIM 239, B1 233, B2 225, P 228; P vs B2 16\u201313 (p=0.71).",
+  "05:00 Failure analysis: with Sonnet, 5 of 7 P errors and 5 of 8 B2 errors are separating tests withheld by the reviewer.",
+  "05:05 Report (Overleaf repo) now 10 pages with 5 figures, worked example, cross-model and cross-pair tables. Slides: added example and cross-model slides.",
+  "05:06 Final sweep queued: retries for failed issues, then developer-patch validity backfill over all runs.",
+  "05:10 gpt-oss-120b held-out: B0 17, B1 18, B2 17, P 21 of 35 (P vs B2 4\u20130, p=0.13) on very few usable tests.",
+  "05:15 Review rounds 1\u20133 applied to the report (CIs, RQ1, reviewer trade-off, validity threats, conclusion, AI-use statement).",
+  "05:18 Hybrid selector (tests, then vote on ties), post hoc: Sonnet B2 28\u219232, P 29\u219232 of 36 while keeping the reviewer.",
+  "05:22 Qwen 3 repeats: arms move 1\u20133 issues run to run; P\u2212B2 = \u22121, \u22122, \u22121. Token caps 20k/35k/60k: flat.",
+  "05:25 Submitted: Sonnet on pairs 3\u20134 (220 decisive) + held-out repeat; contamination probe; image-equivalence check.",
+  "05:37 Retries done: Qwen held-out 60/60, pilot 24/24, extension 58/58. Sonnet extension 58/58: B2 52, P 51, B1 50, SIM 40, B0 25.",
+  "05:40 Sonnet pooled over 94 decisive issues: P 80 = B2 80. Qwen pooled over 408: P vs B2 16\u201313 (+0.7, CI \u22121.8 to +3.3).",
+  "05:40 Contamination probe: Sonnet partly recalls developer fixes (mean similarity 0.51) but selection accuracy is the same with or without recall. Image check: 267/267 identical.",
+  "05:41 vLLM servers released. Validity backfill running (706 issues); Sonnet on pairs 3\u20134 + held-out repeat running.",
+  "07:28 All runs finished (sweep done).",
+  "12:55 Sonnet repeats: P one issue ahead of B2 in all three held-out runs (29/28, 30/29, 29/28).",
+  "12:55 Sonnet on two new pairs (222 issues): B2 189, P 177. P won 3 and lost 15 disagreements (p = 0.008). P's tests tell the patches apart less often.",
+  "12:55 Tie-break rule on the new pairs: no gain for B2 (189), P 177 to 185, B1 171 to 176.",
+  "12:55 All 796 issue-runs pooled: P \u2212 B2 = \u22120.6 points (CI \u22122.6 to 1.4).",
+  "12:55 Existing-test baselines (no model): 57 and 53 of 106, against 51 for the first patch. Existing tests tell the patches apart on only 25 issues.",
+  "12:55 Validity: 97.2% of P's admitted Sonnet tests pass on the developer's fix, 96.2% for B2, 94.8% for B1. Withheld tests pass less often.",
+  "12:55 Report and slides updated. No pending results remain.",
+  "Dec 2, 7pm: added the brief's measures; launched the coverage-driven arm and the seeded-fault runs.",
+  "Dec 2, 7:15pm: report moved to the course ICML template. Curated cases and the SymPy explanation added.",
+  "Dec 2, 7:50pm: coverage-driven arm finished on all 282 issues. It picks worse than B2.",
+  "Dec 2, 8:15pm: seeded-fault runs finished. All experiments are done."
+ ],
+ "eta": {
+  "pilot": "done",
+  "heldout": "done"
+ },
+ "checklist": [
+  {
+   "item": "(1) Get past n = 1: run B1, B2, P cheaply on 20\u201330 issues and see where they disagree",
+   "detail": "24-issue pilot: 20 done (4 matplotlib retrying). Arms disagree on 6/20; one-correct: B1 9/10, B2 10/10, P 10/10, B0 7/10",
+   "status": "done"
+  },
+  {
+   "item": "(1) Lower the 250k-token cap",
+   "detail": "60k tokens per arm per issue, hard cap, identical across arms (smoke run used 17\u201324k)",
+   "status": "done"
+  },
+  {
+   "item": "(1) Scale the held-out set to at least 50 issues",
+   "detail": "60 held-out issues done (36 decisive). Qwen + 3 more pairs running for breadth",
+   "status": "done"
+  },
+  {
+   "item": "(1) Pre-register one metric: selection accuracy vs hidden tests where candidates differ",
+   "detail": "Committed b620b3a at 03:33, before the first held-out issue. Primary: P vs B2 accuracy on 36 held-out one-correct issues",
+   "status": "done"
+  },
+  {
+   "item": "(2) Use real candidate pools, not the developer reference patch",
+   "detail": "Agentless-1.5 vs OpenHands-2.1 submissions; voters SWE-agent, AutoCodeRover, Moatless. CodeMonkeys Verified patches are not public",
+   "status": "done"
+  },
+  {
+   "item": "(2) Stratify by how many candidates pass hidden tests (0/1/2)",
+   "detail": "458 eligible pairs: 175 / 106 / 177; official SWE-bench reports as labels",
+   "status": "done"
+  },
+  {
+   "item": "(3) Beat B2 at a matched budget",
+   "detail": "No: P 29/36 vs B2 28/36, wins\u2013losses 2\u20131, sign test p = 1.0. Both beat fixed order (18/36)",
+   "status": "done"
+  },
+  {
+   "item": "(3) Cheap non-LLM baseline that finds divergent inputs and votes",
+   "detail": "SIM (no LLM): 60.4% on all 106. VOTE (behavior vote over 3 other systems, no expected values): 10/10 on pilot with B2 inputs",
+   "status": "done"
+  },
+  {
+   "item": "(3) Show what justified expectations add",
+   "detail": "P vs VOTE-P (same inputs, no expectations): 29 vs 29 (4\u20134). Blind review costs B2 5 correct picks (33 \u2192 28)",
+   "status": "done"
+  },
+  {
+   "item": "First: how often is exactly one candidate correct in real pairs?",
+   "detail": "21% across 10 real system pairs (17\u201326%); median 27% over 9,045 pairs",
+   "status": "done"
+  },
+  {
+   "item": "Extra: more model families and system pairs",
+   "detail": "Qwen: 399 decisive issues across 4 pairs, P vs B2 16\u201313 (p=0.71); SIM 239 > B1 233 > P 228 > B2 225. Devstral held-out: P 18 = B2 18 of 36. gpt-oss running",
+   "status": "done"
+  },
+  {
+   "item": "Test validity vs developer fix (proposal metric)",
+   "detail": "Admitted tests run on the official fix after selection, evaluation only",
+   "status": "done"
+  },
+  {
+   "item": "Failure analysis + figures",
+   "detail": "Sonnet errors are mostly reviewer-withheld separating tests; open-model errors are tests that don't run. 5 figures in the report",
+   "status": "done"
+  },
+  {
+   "item": "Worked example (django-11333)",
+   "detail": "P's justified expectation gets the decisive test past the reviewer; B2's equivalent test was withheld",
+   "status": "done"
+  },
+  {
+   "item": "Reviewer rounds 1\u20133 on the report",
+   "detail": "Added CIs on P\u2212B2, RQ1 analysis, reviewer trade-off (harmful rejections), image provenance, threats to validity, conclusion, AI-use statement per course policy",
+   "status": "done"
+  },
+  {
+   "item": "Review-driven experiments",
+   "detail": "Done: hybrid selector, Qwen repeats, budget sweep, gpt-oss, contamination probe, image check. Running: Sonnet on pairs 3\u20134 + held-out repeat, validity audit",
+   "status": "done"
+  },
+  {
+   "item": "Brief: coverage-driven baseline (COV arm)",
+   "detail": "On 258 decisive Sonnet issues: COV 196, B2 217, P 206, B1 201, first patch 116. B2 beats COV 24 to 3 (p < 0.001).",
+   "status": "done",
+   "eta": ""
+  },
+  {
+   "item": "Brief: seeded faults",
+   "detail": "773 mutants on 304 issues. On the 236 issues with COV: B1 57%, B2 60%, P 59%, COV 57% caught. Boundary changes almost never caught.",
+   "status": "done",
+   "eta": ""
+  },
+  {
+   "item": "Brief: wrong and correct patches rejected, bugs per test",
+   "detail": "Wrong rejected B1 63.5%, B2 73.2%, P 68.2%. Correct rejected about 7% for all. Per test B2 0.30, P 0.29, B1 0.26.",
+   "status": "done",
+   "eta": ""
+  },
+  {
+   "item": "Brief: held-out repositories",
+   "detail": "21 issues from repos not in the pilot: B0 13, B1 17, B2 19, P 18. Post hoc check.",
+   "status": "done",
+   "eta": ""
+  },
+  {
+   "item": "Brief: curated success and failure cases",
+   "detail": "73 issues where arms disagree or all pick wrong. 20 shown in an appendix table with the reason for each pick.",
+   "status": "done",
+   "eta": ""
+  },
+  {
+   "item": "Proposal: both candidates pass the existing tests",
+   "detail": "Not enforced as a filter. On the 47 eligible issues: B0 20, B1 39, B2 39, P 41.",
+   "status": "done",
+   "eta": ""
+  },
+  {
+   "item": "Midterm plan: stability, errors, fallbacks",
+   "detail": "Repeat runs never disagreed. 9 to 11% of runs ended in errors. Fallback on 37 to 49 of 118 issues.",
+   "status": "done",
+   "eta": ""
+  },
+  {
+   "item": "Midterm report: SymPy custom-mapping assertion",
+   "detail": "The assertion was right. Candidate 1 ignores the user mapping for sinc. Candidate 2 respects it but prints invalid C by default.",
+   "status": "done",
+   "eta": ""
+  }
+ ]
+}

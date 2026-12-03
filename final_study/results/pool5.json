@@ -1,0 +1,130 @@
+{
+ "Sonnet 5.5": {
+  "issues": 97,
+  "correct_patches_in_pools": 287,
+  "by_n_correct": {
+   "1": 13,
+   "2": 13,
+   "3": 36,
+   "4": 35
+  },
+  "correct_picks": {
+   "first (C1)": 42,
+   "SIM5": 64,
+   "oracle": 97,
+   "B1 tests+order": 80,
+   "B1 tests+vote": 81,
+   "B1 norev+vote": 80,
+   "B2 tests+order": 80,
+   "B2 tests+vote": 83,
+   "B2 norev+vote": 85,
+   "P tests+order": 79,
+   "P tests+vote": 82,
+   "P norev+vote": 82
+  },
+  "correct_patches_failing_a_test": {
+   "B1 tests+vote": 17,
+   "B1 norev+vote": 44,
+   "B2 tests+vote": 20,
+   "B2 norev+vote": 32,
+   "P tests+vote": 21,
+   "P norev+vote": 33
+  }
+ },
+ "Qwen3-Coder-30B": {
+  "issues": 388,
+  "correct_patches_in_pools": 982,
+  "by_n_correct": {
+   "1": 95,
+   "2": 86,
+   "3": 113,
+   "4": 94
+  },
+  "correct_picks": {
+   "first (C1)": 177,
+   "SIM5": 220,
+   "oracle": 388,
+   "B1 tests+order": 220,
+   "B1 tests+vote": 221,
+   "B1 norev+vote": 220,
+   "B2 tests+order": 213,
+   "B2 tests+vote": 216,
+   "B2 norev+vote": 213,
+   "P tests+order": 217,
+   "P tests+vote": 221,
+   "P norev+vote": 216
+  },
+  "correct_patches_failing_a_test": {
+   "B1 tests+vote": 242,
+   "B1 norev+vote": 261,
+   "B2 tests+vote": 265,
+   "B2 norev+vote": 292,
+   "P tests+vote": 216,
+   "P norev+vote": 261
+  }
+ },
+ "Devstral-Small": {
+  "issues": 40,
+  "correct_patches_in_pools": 116,
+  "by_n_correct": {
+   "1": 9,
+   "2": 2,
+   "3": 13,
+   "4": 16
+  },
+  "correct_picks": {
+   "first (C1)": 18,
+   "SIM5": 24,
+   "oracle": 40,
+   "B1 tests+order": 18,
+   "B1 tests+vote": 19,
+   "B1 norev+vote": 19,
+   "B2 tests+order": 19,
+   "B2 tests+vote": 21,
+   "B2 norev+vote": 20,
+   "P tests+order": 19,
+   "P tests+vote": 22,
+   "P norev+vote": 22
+  },
+  "correct_patches_failing_a_test": {
+   "B1 tests+vote": 28,
+   "B1 norev+vote": 39,
+   "B2 tests+vote": 30,
+   "B2 norev+vote": 37,
+   "P tests+vote": 28,
+   "P norev+vote": 38
+  }
+ },
+ "gpt-oss-120b": {
+  "issues": 40,
+  "correct_patches_in_pools": 116,
+  "by_n_correct": {
+   "1": 9,
+   "2": 2,
+   "3": 13,
+   "4": 16
+  },
+  "correct_picks": {
+   "first (C1)": 18,
+   "SIM5": 24,
+   "oracle": 40,
+   "B1 tests+order": 21,
+   "B1 tests+vote": 22,
+   "B1 norev+vote": 21,
+   "B2 tests+order": 18,
+   "B2 tests+vote": 24,
+   "B2 norev+vote": 23,
+   "P tests+order": 22,
+   "P tests+vote": 26,
+   "P norev+vote": 25
+  },
+  "correct_patches_failing_a_test": {
+   "B1 tests+vote": 7,
+   "B1 norev+vote": 19,
+   "B2 tests+vote": 2,
+   "B2 norev+vote": 37,
+   "P tests+vote": 3,
+   "P norev+vote": 45
+  }
+ }
+}

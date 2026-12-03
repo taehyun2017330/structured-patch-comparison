@@ -13,3 +13,7 @@ dist/
 auth.json
 private_evaluator/
 *.log
+# final study: large regenerable data
+final_study/data/*.jsonl
+final_study/__pycache__/
+final_study/scripts/__pycache__/
