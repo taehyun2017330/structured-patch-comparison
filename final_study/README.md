@@ -21,6 +21,22 @@ Model: Claude Sonnet 5.5 via the `claude` CLI (no tools, custom system prompt). 
 are the official per-patch SWE-bench reports and are never shown to generators or the reviewer.
 Environment: conda env `patchsel` (Python 3.11).
 
+## Run settings
+
+These are the settings for every run in the report. Each can be changed with the environment variable shown.
+
+| Setting | Value | Where |
+|---|---|---|
+| Main model | Claude Sonnet 5.5 (`claude-sonnet-5-5`) through the `claude` CLI on a subscription login, no tools | `SEL_MODEL`, `run_issue.py` |
+| Open-weights models | Qwen3-Coder-30B-A3B-Instruct-FP8, Devstral-Small-2507, gpt-oss-120b, served with vLLM on H100s, temperature 0.2, 64k context | `slurm/model_server.sbatch` |
+| Token cap per method per issue | 60,000 (20k and 35k in the budget sweep) | `SEL_TOKEN_CAP` |
+| Tests per method | at most 3, one repair round after running them | `MAX_TESTS`, `run_issue.py` |
+| Test runs | each kept test runs twice on each candidate in a fresh process, 60 s timeout | `REPEATS`, `FN_TIMEOUT` |
+| Code context | up to 48,000 characters of the original code around every changed hunk | `CTX_CHARS` |
+| Methods | `B1`, `B2`, `P`, and the extra methods `COV`, `BND`, `PALL` | `SEL_ARMS`, `prompts.py` |
+| Execution | official `swebench/sweb.eval.x86_64.*` images in rootless podman | `container_runner.py` |
+| Splits | pilot 24, held-out 60 (`data/heldout_ids.txt`), extension and two more pairs | `data/`, `PREREGISTRATION.md` |
+
 ## Reproduce every number in the report
 
 ### From a fresh clone (no cluster access needed)
@@ -28,8 +44,9 @@ Environment: conda env `patchsel` (Python 3.11).
 ```bash
 git clone -b final-study https://github.com/taehyun2017330/structured-patch-comparison.git
 cd structured-patch-comparison/final_study
-tar -I zstd -xf records.tar.zst      # about 20 MB: unpacks records/ (every per-issue record) and data/*.jsonl
-python -m venv .venv && . .venv/bin/activate && pip install matplotlib   # the analysis uses only the standard library and matplotlib
+curl -LO https://github.com/taehyun2017330/structured-patch-comparison/releases/download/final-study-records-final/records.tar.zst
+tar -I zstd -xf records.tar.zst      # 27 MB: unpacks records/ (every per-issue record) and data/*.jsonl
+python3.11 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt   # Python 3.11, matplotlib only
 python analyze.py                    # then any script in the table below
 ```
 
@@ -44,7 +61,7 @@ It prints the two candidates and their hidden-test labels, then for the issue-on
 it (with the reason when it was dropped), its result on both candidates, the pick, and whether the pick was right. It
 reads only the records, so it needs no model, container or network.
 
-`records.tar.zst` holds every per-issue record (`result.json`, `llm_calls.jsonl` with each prompt, response and token
+`records.tar.zst` (a release asset, not in the git tree) holds every per-issue record, including the COV, BND and PALL runs and the seeded-fault runs (`result.json`, `llm_calls.jsonl` with each prompt, response and token
 count, `seeded.json`, `exvote.json`), the case files and the SWE-bench results the headroom analysis reads.
 `paths.py` finds them in `records/` automatically. To use another location, set `SEL_RUNS` and `SEL_EXPERIMENTS`.
 We checked this on a fresh clone: every analysis script runs, and the regenerated results match the committed ones.
@@ -69,12 +86,36 @@ scripts read only the recorded runs.
 | Main result on all 316 decisive Sonnet test issues (Table 3 last column, Fig. 3) | `python scripts/pooled_sonnet.py` | `results/pooled_sonnet.json` |
 | Coverage-driven arm (COV) and seeded faults | `python scripts/cov_seeded.py` | `results/cov_seeded.json` |
 | Boundary-value arm (BND) | `ARM=BND python scripts/cov_seeded.py` | `results/bnd_seeded.json` |
-| P without its skip rule (PALL), plan in `data/pall_plan.md` | `ARM=PALL python scripts/cov_seeded.py` | `results/pall_seeded.json` |
+| P without its skip rule (PALL), plan in `data/pall_plan.md` | `python scripts/pall_extra.py` | `results/pall.json` |
 | Replay one issue (demo) | `python scripts/demo_issue.py` | printed |
 | Contamination probe (model calls) | `python scripts/contamination_probe.py` | `results/contamination_probe.json` |
 | Image equivalence (containers) | `python scripts/image_equivalence.py` | `results/image_equivalence.json` |
 | All figures | `python scripts/figures.py <out_dir>` | `fig_*.pdf` |
 
-Runs: `run_batch.py <split> <workers> [ids]` (this node) or `slurm/issue_worker2.sbatch` with a task list
-(`outdir|cases|instance_id` per line; claim-based, so any number of workers can share a list). Model servers:
-`slurm/model_server.sbatch`. Pre-registration: `PREREGISTRATION.md` (commit `b620b3a`).
+## Run new experiments (model calls and containers)
+
+Reproducing the report needs only the records. New runs need more:
+
+1. **Linux with rootless podman**, about 10 GB of free disk per parallel issue for the SWE-bench images, which are
+   pulled on first use (`swebench/sweb.eval.x86_64.<instance>`). Set `SEL_PODROOT` to a writable folder for podman's storage.
+2. **Python 3.11** with `pip install -r requirements.txt`. The pipeline itself uses only the standard library.
+3. **A model.** For Claude, install the `claude` CLI and run `claude auth login` with a claude.ai subscription.
+   `run_issue.py` refuses to start if the login is an API key, so it never spends money by accident. For an open model,
+   start an OpenAI-compatible server (for example `vllm serve Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8 --max-model-len 65536`),
+   write its base URL to a file, and set `SEL_BACKEND=openai SEL_MODEL=<served name> SEL_OPENAI_BASE_FILE=<that file>`.
+4. **The candidate pairs.** `data/cases.jsonl` comes in the records archive. `python scripts/build_cases.py` rebuilds it from
+   the SWE-bench Verified dataset and the public submissions' patches, which are also in the archive.
+
+Then run one issue, or a whole split:
+
+```bash
+python run_issue.py django__django-11333 runs/try/django__django-11333   # one issue, writes result.json and llm_calls.jsonl
+python run_batch.py heldout 4                                          # the 60 held-out issues, 4 at a time
+SEL_ARMS=BND python run_issue.py <instance_id> runs/try_bnd/<instance_id>  # only one extra method
+python analyze.py                                                      # then the scripts above
+```
+
+A Sonnet issue takes about two minutes for the three methods. On a Slurm cluster, `slurm/issue_worker2.sbatch` runs a task
+list (`outdir|cases|instance_id` per line, set `TASKS`, `K`, `N`, `PAR`) and `slurm/model_server.sbatch` starts a vLLM
+server. Both contain our cluster's paths, which you need to change. The pre-registration is `PREREGISTRATION.md`,
+committed in `b620b3a` before the held-out runs.

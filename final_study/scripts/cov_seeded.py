@@ -66,7 +66,10 @@ out["cov"]["all"] = {"decisive": tot["decisive"], "correct": {a: tot[a] for a in
 # seeded: merge the base arms with COV for the same issue
 seed = collections.defaultdict(dict)
 for f in glob.glob(f"{R}/seeded/*/*/seeded.json"):
-    d = json.load(open(f)); sp = pathlib.Path(f).parent.parent.name
+    sp = pathlib.Path(f).parent.parent.name
+    if sp not in PAIRS and sp.rsplit("_", 1)[-1] in ("cov", "bnd", "pall"):
+        continue  # another extra method's seeded runs; counting them would double the base mutants
+    d = json.load(open(f))
     seed[(PAIRS.get(sp, sp), d["instance_id"])][sp] = d
 caught = collections.Counter(); total = 0; issues = 0; by_op = collections.defaultdict(collections.Counter)
 for (sp, iid), ds in seed.items():

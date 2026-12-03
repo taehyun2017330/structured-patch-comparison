@@ -1,0 +1,207 @@
+{
+ "cov": {
+  "heldout": {
+   "decisive": 32,
+   "correct": {
+    "PALL": 27,
+    "B0": 15,
+    "B1": 27,
+    "B2": 25,
+    "P": 26
+   },
+   "disagreements": {
+    "PALL_vs_B2_win": 4,
+    "PALL_vs_B1_loss": 2,
+    "PALL_vs_B2_loss": 2,
+    "PALL_vs_P_loss": 1,
+    "PALL_vs_P_win": 2,
+    "PALL_vs_B1_win": 2
+   }
+  },
+  "ext": {
+   "decisive": 45,
+   "correct": {
+    "PALL": 39,
+    "B0": 20,
+    "B1": 39,
+    "B2": 42,
+    "P": 41
+   },
+   "disagreements": {
+    "PALL_vs_B1_loss": 4,
+    "PALL_vs_B2_loss": 4,
+    "PALL_vs_P_loss": 5,
+    "PALL_vs_B1_win": 4,
+    "PALL_vs_B2_win": 1,
+    "PALL_vs_P_win": 3
+   }
+  },
+  "pair3_sonnet": {
+   "decisive": 84,
+   "correct": {
+    "PALL": 71,
+    "B0": 41,
+    "B1": 66,
+    "B2": 74,
+    "P": 70
+   },
+   "disagreements": {
+    "PALL_vs_B1_win": 6,
+    "PALL_vs_P_win": 3,
+    "PALL_vs_B1_loss": 1,
+    "PALL_vs_B2_loss": 3,
+    "PALL_vs_P_loss": 2
+   }
+  },
+  "pair4_sonnet": {
+   "decisive": 94,
+   "correct": {
+    "PALL": 68,
+    "B0": 36,
+    "B1": 66,
+    "B2": 75,
+    "P": 69
+   },
+   "disagreements": {
+    "PALL_vs_P_win": 5,
+    "PALL_vs_B1_loss": 6,
+    "PALL_vs_B2_loss": 9,
+    "PALL_vs_P_loss": 6,
+    "PALL_vs_B1_win": 8,
+    "PALL_vs_B2_win": 2
+   }
+  },
+  "all": {
+   "decisive": 255,
+   "correct": {
+    "B0": 112,
+    "B1": 198,
+    "B2": 216,
+    "P": 206,
+    "PALL": 205
+   },
+   "disagreements": {
+    "PALL_vs_B2_win": 7,
+    "PALL_vs_B1_loss": 13,
+    "PALL_vs_B2_loss": 18,
+    "PALL_vs_P_loss": 14,
+    "PALL_vs_P_win": 13,
+    "PALL_vs_B1_win": 20
+   },
+   "sign_p": {
+    "B1": 0.296206368599087,
+    "B2": 0.043285250663757324,
+    "P": 1.0
+   },
+   "wrong_rejected_pct": 72.9,
+   "correct_rejected_pct": 10.2,
+   "median_tokens": 25521,
+   "issues": 255
+  }
+ },
+ "seeded": {
+  "issues": 776,
+  "mutants": 1967,
+  "caught_pct": {
+   "B1": 22.5,
+   "B2": 23.7,
+   "P": 23.2,
+   "PALL": 0.0,
+   "any": 61.5
+  },
+  "by_op": {
+   "(?<![<>=!])<(?![<=])": {
+    "n": 11,
+    "B1": 0,
+    "B2": 0,
+    "P": 0,
+    "PALL": 0
+   },
+   "(?<![\\w.])(\\d+)(?![\\w.])": {
+    "n": 173,
+    "B1": 44,
+    "B2": 46,
+    "P": 44,
+    "PALL": 0
+   },
+   "!=": {
+    "n": 54,
+    "B1": 12,
+    "B2": 14,
+    "P": 14,
+    "PALL": 0
+   },
+   "\\bTrue\\b": {
+    "n": 142,
+    "B1": 14,
+    "B2": 17,
+    "P": 16,
+    "PALL": 0
+   },
+   "delete-statement": {
+    "n": 770,
+    "B1": 218,
+    "B2": 222,
+    "P": 220,
+    "PALL": 0
+   },
+   "\\bnot\\s+": {
+    "n": 131,
+    "B1": 36,
+    "B2": 37,
+    "P": 38,
+    "PALL": 0
+   },
+   "\\band\\b": {
+    "n": 221,
+    "B1": 42,
+    "B2": 42,
+    "P": 44,
+    "PALL": 0
+   },
+   "\\bor\\b": {
+    "n": 108,
+    "B1": 20,
+    "B2": 21,
+    "P": 19,
+    "PALL": 0
+   },
+   "==": {
+    "n": 201,
+    "B1": 48,
+    "B2": 55,
+    "P": 50,
+    "PALL": 0
+   },
+   "\\bFalse\\b": {
+    "n": 71,
+    "B1": 8,
+    "B2": 10,
+    "P": 10,
+    "PALL": 0
+   },
+   "(?<![<>=!-])>(?![>=])": {
+    "n": 50,
+    "B1": 1,
+    "B2": 2,
+    "P": 2,
+    "PALL": 0
+   },
+   "<=": {
+    "n": 35,
+    "B1": 0,
+    "B2": 0,
+    "P": 0,
+    "PALL": 0
+   }
+  },
+  "cov_issues_with_seeded": 0
+ },
+ "seeded_common": {
+  "issues": 0,
+  "mutants": 0,
+  "caught": {},
+  "caught_pct": {},
+  "by_op": {}
+ }
+}

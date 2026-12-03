@@ -38,10 +38,10 @@ on SWE-bench Verified. Only about one issue in five has exactly one correct patc
 or both are wrong, so picking can't change anything. That one-in-five slice is where a selector can actually help.
 
 **Slide 4, goal (0:30).**
-Our goal was to test one specific idea. When a model writes a test, does it help to make it justify every expected
-value from the issue or the original code? We compared that with a simpler approach, where the model just sees both
-patches and writes tests. Before running the held-out set, we committed to one metric, which is how often each method
-picks the correct patch on the 36 held-out issues where exactly one patch is correct.
+We had two questions. First, can tests aimed at where the two patches disagree pick the right one? Second, does it help
+to make the model justify every expected value from the issue or the original code? That second part is our own idea.
+Before running the held-out set, we committed to one metric, which is how often each method picks the correct patch on
+the 36 held-out issues where exactly one patch is correct.
 
 **Slide 5, related work (0:30).**
 The closest work is CodeMonkeys, where a model writes tests that tell candidate patches apart. That's basically our
@@ -75,12 +75,11 @@ barely helps, because both patches already pass them. The best simple trick is p
 other agents' patches, and that's right about 60% of the time. That's the bar a model has to beat.
 
 **Slide 10, main result (0:50).**
-Here's our main result. We pre-registered the comparison on 36 held-out issues, and there our justified tests picked
-correctly 29 times and both-patch tests 28 times, which is within noise. Every issue we ran after freezing the method is
-clean test data, so we also pooled all 316 of them. On that larger set, both-patch tests were right 85% of the time and
-justified tests 81%, and both-patch tests won 18 of the 24 issues where they disagreed. So our main finding is that
-making the model justify its expected values didn't help, and it actually cost some correct picks. A model that simply
-sees both patches does better.
+Here's our main result. Tests aimed at where the two patches disagree work well. Over the 316 issues we ran after
+freezing the method, both-patch tests picked the right patch 85% of the time. Always taking the first patch gets 45%,
+the best trick without a model gets 61%, and tests that never see the patches get 79%. Our hypothesis was that making
+the model justify every expected value would push this higher, and it didn't. Justified tests got 81%, and on the 36
+issues we pre-registered, the two were within noise, 29 against 28.
 
 **Slide 11, an example (0:25).**
 Here's one case where justifying did help. The Agentless patch breaks a function called clear_url_caches. The
@@ -112,15 +111,16 @@ We also ran three open-weights models. With Sonnet, the tests take you from 50% 
 stay near chance, mostly because their tests don't run.
 
 **Slide 16, other checks (0:15).**
-We checked the main result with more issues, other pairs of agents, repeated runs and, for Qwen, smaller budgets. None
-of them put justified tests ahead of both-patch tests.
+We checked the main result with more issues, other pairs of agents, repeated runs and, for Qwen, smaller budgets. We
+also made our method test the cases it couldn't justify, and it scored the same. None of these put justified tests
+ahead of both-patch tests.
 
 **Slide 17, what the brief asked for (0:35).**
 The project brief also asked for a few specific measures. Both-patch tests rejected the most wrong patches, about 73%,
 and every method rejected around 7% of the correct ones. A coverage-driven baseline did worse than both-patch tests. And
 when we planted small bugs in the real fixes, every method caught about 60% of them, but almost none of the ones that
 move a boundary. So we added a version of the both-patch method that is told to test boundary values. It picked about as
-well, and whether it catches more boundary bugs is still running.
+well, and it caught a few more boundary bugs, 4 of 31 against 1, so most still slip through.
 
 **Slide 18, limitations (0:45).**
 Our conclusions have some limits. The pre-registered set is small, and we chose to pool all 316 issues after seeing the
@@ -134,10 +134,10 @@ Tanushree will wrap up.
 ## Tanushree
 
 **Slide 19, conclusion (0:35).**
-To wrap up, the choice between two patches only matters on about one issue in five. When it does, tests from a
-strong model help a lot, with around 80% correct picks against 50% for guessing. But our method, where the model
-justifies every expected value, picked worse than a model that simply sees both patches, 81% against 85%. And the reviewer costs some correct
-picks, but it keeps good patches from being rejected.
+To wrap up, the choice between two patches only matters on about one issue in five. When it does, tests aimed at where
+the patches disagree pick the right one 85% of the time, against 45% for guessing. Making the model justify every
+expected value didn't add to that, which tells us the gain comes from finding the disagreement. And the reviewer costs
+some correct picks, but it keeps good patches from being rejected.
 
 **Slide 20, thank you and who did what (0:20).**
 Here's who did what. Taehyun came up with the project and built the original pipeline. I ran the final study,
@@ -151,8 +151,9 @@ final-study code and drafting, and the report has the details. Thank you, and we
 These are on backup slides 21 to 24 after the thank-you slide. Slide 25 is the tie-breaking result. Show one only if
 someone asks.
 
-- **Why didn't justifying help?** Our method skips differences it can't justify, so it wrote a few fewer tests that tell the patches
-  apart. Its justifications changed the reviewer's decision on only a handful of issues, in both directions.
+- **Why didn't justifying help?** Our method skips differences it can't justify, so it writes fewer tests that tell
+  the patches apart. When we made it test those too, it found more, but its guesses on the unclear cases were often
+  wrong, and it still got 258 of 316 against 257 before.
 - **Isn't 36 issues too few?** Yes, the pre-registered interval is wide. That's why we pooled all 316 issues that ran
   after we froze the method. There both-patch tests beat justified tests, 85% against 81%, and won 18 of the 24 disagreements.
 - **Does Sonnet just remember the fixes?** It partly does, but accuracy is about the same on the issues it remembers and the
@@ -164,7 +165,7 @@ someone asks.
 - **Does this work with more than two patches?** On 97 issues with five candidates, issue-only, both-patch and justified tests were right 80, 80 and
   79 times, against 42 for picking the first patch.
 - **What would you try next?** We already tried tests aimed at boundary values. They picked about as well as both-patch tests,
-  211 against 217 of 258 issues. Whether they catch more planted boundary bugs is still running.
+  211 against 217 of 258 issues, and caught 4 of 31 planted boundary bugs against 1 for the others.
 - **What does it cost?** With Sonnet, about two minutes per issue for all three methods, and roughly 22k to 27k tokens
   per method per issue.
 - **Is there a better tie-breaker?** If the tests tie, picking the patch most like other agents' patches gets both-patch tests from 28
