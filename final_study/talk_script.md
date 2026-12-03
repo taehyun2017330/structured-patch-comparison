@@ -119,7 +119,7 @@ The project brief also asked for a few specific measures. Both-patch tests rejec
 and every method rejected around 7% of the correct ones. A coverage-driven baseline did worse than both-patch tests. And
 when we planted small bugs in the real fixes, every method caught about 60% of them, but almost none of the ones that
 move a boundary. So we added a version of the both-patch method that is told to test boundary values. It picked about as
-well, and whether it catches more boundary bugs is still running.
+well, and it caught a few more boundary bugs, 4 of 31 against 1, so most still slip through.
 
 **Slide 18, limitations (0:45).**
 Our conclusions have some limits. The pre-registered set is small, and we chose to pool all 316 issues after seeing the
@@ -163,7 +163,7 @@ someone asks.
 - **Does this work with more than two patches?** On 97 issues with five candidates, issue-only, both-patch and justified tests were right 80, 80 and
   79 times, against 42 for picking the first patch.
 - **What would you try next?** We already tried tests aimed at boundary values. They picked about as well as both-patch tests,
-  211 against 217 of 258 issues. Whether they catch more planted boundary bugs is still running.
+  211 against 217 of 258 issues, and caught 4 of 31 planted boundary bugs against 1 for the others.
 - **What does it cost?** With Sonnet, about two minutes per issue for all three methods, and roughly 22k to 27k tokens
   per method per issue.
 - **Is there a better tie-breaker?** If the tests tie, picking the patch most like other agents' patches gets both-patch tests from 28
