@@ -402,7 +402,7 @@ def _main(iid, outdir):
             rec = {"arm": arm}
             base = issue_block + ("" if arm == "B1" else cand_block) + rules
             task = {"B1": PR.TASK_B1, "B2": PR.TASK_B2_N if POOL5 else PR.TASK_B2,
-                    "P": PR.TASK_P_N if POOL5 else PR.TASK_P, "COV": PR.TASK_COV}[arm]
+                    "P": PR.TASK_P_N if POOL5 else PR.TASK_P, "COV": PR.TASK_COV, "BND": PR.TASK_BND}[arm]
             r1 = llm(base + task, acct, f"{arm}.gen1", outdir)
             mod = extract(r1, "python")
             if arm == "P":

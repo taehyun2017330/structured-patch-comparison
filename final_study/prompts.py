@@ -131,6 +131,15 @@ REVISE_CAND_N = REVISE_CAND.replace("on the original code and on both candidates
 
 
 # ---- Coverage-driven arm (COV): same inputs as B2, goal = execute every changed line of both candidates ----
+TASK_BND = """\
+## Task (boundary values)
+Write tests that check whether a fix correctly resolves the issue, focusing on inputs where the two
+candidates may behave differently so the tests can tell a correct candidate from an incorrect one.
+For every comparison, threshold, index, length check or numeric constant that either candidate adds or
+changes, also test the values just below, exactly at, and just above the boundary, and empty, zero or
+None inputs where they apply. Return one ```python block containing the complete test module and nothing else.
+"""
+
 TASK_COV = """\
 ## Task (coverage-driven)
 Write tests that check whether a fix correctly resolves the issue. Aim to execute every line that either
