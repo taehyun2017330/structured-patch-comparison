@@ -68,7 +68,7 @@ LLM-based repair systems can produce several patches for the same bug. The exist
 often several patches pass them and still fail in cases the tests do not cover \citep{wang2025solved}. Earlier work
 checks a patch by comparing it with the fix the developers wrote. That fix does not exist yet while developers are
 still deciding which patch to accept. We instead write tests from the differences between the candidate patches, base
-each expected value on the issue, and pick the candidate that passes. After the midterm feedback, we ran this on real
+each expected value on the issue, and pick the candidate that passes. We ran this on real
 patches from several repair systems, with enough issues for a pre-registered comparison. Our main finding is that justifying expected values does not help: tests from a model that sees both patches (B2) pick the correct patch as often as our method (P) on the pre-registered set and more often on two other pairs of systems. We asked three questions.
 
 \begin{description}[leftmargin=2.6em,labelwidth=2.2em,itemsep=1pt]
@@ -163,44 +163,13 @@ usage reported for each call.
 Each issue runs in its SWE-bench evaluation image with networking turned off. Partway through the runs, Docker Hub started refusing our pulls because of its limit on anonymous downloads. From then on we used Epoch AI's rebuild of the same images, hosted on GitHub's container registry. The rebuild has the same base commit and the same Python environment, and we checked that our tests give identical results on both (Section~\ref{sec:limits}). Each result records which image it used. The rebuild was used for 12 of the 60 Sonnet held-out issues and for most of the later open-model runs.
 
 
-\para{Changes since the midterm.}
-At the midterm we had run the pipeline on one hand-picked SymPy issue, and one of the two candidates was the developer
-patch. Every condition picked the same candidate there, so we could not show any benefit of the structured analysis.
-Table~\ref{tab:changes} lists what we changed in response to the feedback.
-
-\para{Deviations from the midterm plan.}
-The midterm report also set out a plan for the final study, and we changed five parts of it. First, the plan capped
-each condition at 24,000 tokens. We used 60,000, which is still far below the 250k of the midterm runs. The code
-excerpts and the two diffs are long, and 43\% of the Sonnet held-out arm runs used more than 24k tokens, so the lower
-cap would have cut the revision or the review on many issues. For Qwen, caps of 20k and 35k gave the same accuracy as
-60k (Appendix~\ref{app:models}). Second, the plan had a separate probe stage with limits on probes and processes. In
-the final pipeline the same role is played by the revision round, where B2 and P see how their first tests behave on
-both candidates. Third, the plan had ten held-out bugs. We used 60 held-out issues, because ten would leave too few
-decisive issues to compare P with B2. Fourth, the plan required both candidates to pass the existing tests. We did not
-enforce this, and Appendix~\ref{app:brief} reports the subset where both pass. Fifth, the midterm used the Codex CLI,
-and the final study uses Claude Sonnet 5.5, because a Claude subscription was the only model access we could use without
-new spending. The planned CodeMonkeys-style comparison is our B2 arm, and the planned ablation without the review filter
-is the no-review condition.
-
-\begin{table*}[t]
-\centering\small
-\begin{tabularx}{\linewidth}{@{}p{0.31\linewidth}X@{}}
-\toprule
-Midterm & Final study \\
-\midrule
-One hand-picked issue ($n=1$) & A 24-issue pilot, 60 held-out issues and a 58-issue extension set \\
-One candidate was the developer fix & Both candidates are real submissions from Agentless-1.5 and OpenHands-CodeAct-2.1 \\
-Pools not stratified & Issues grouped by how many candidates pass the hidden tests (0, 1 or 2) \\
-250k tokens per arm, not enforced & A hard cap of 60k tokens per arm per issue, the same for B1, B2 and P \\
-LLM baselines only & Added a patch-similarity vote (no model) and a behavior vote (no expected values) \\
-Many outcome measures & One pre-registered metric, committed before any held-out run \\
-Native macOS execution & SWE-bench Docker images under rootless podman, with networking turned off \\
-Codex CLI, one model & Claude Sonnet 5.5 as the main model, three open-weights models, and four pairs of systems \\
-\bottomrule
-\end{tabularx}
-\caption{What we changed after the midterm feedback.}
-\label{tab:changes}
-\end{table*}
+\para{Design choices.}
+We cap each arm at 60,000 tokens per issue. The code excerpts and the two diffs are long, and 43\% of the Sonnet
+held-out arm runs used more than 24k tokens, so a much lower cap would have cut the revision or the review on many
+issues. For Qwen, caps of 20k and 35k gave the same accuracy as 60k (Appendix~\ref{app:models}). We
+do not require both candidates to pass the existing tests, and Appendix~\ref{app:brief} reports the subset where they
+do. The main model is Claude Sonnet 5.5, because a Claude subscription was the only model access we could use without
+new spending.
 
 
 \section{Evaluation Setup}
@@ -213,8 +182,8 @@ issues where a patch was missing and 31 where the two patches were identical. Th
 correct candidate, 177 with both correct and 175 with neither. The candidate order is fixed and does not depend on the
 labels, because C1 is always the patch with the lower SHA-256 hash. Patches from three other systems, SWE-agent with
 Claude 3.7 Sonnet \citep{yang2024sweagent}, AutoCodeRover v2.1 and Moatless with Claude 4 Sonnet, are used only as
-voters in the voting baselines. The midterm feedback also suggested CodeMonkeys, but its patches for SWE-bench Verified
-are not among the public submissions we used, and we could not find another public copy, so it is not in our pools.
+voters in the voting baselines. We could not include CodeMonkeys' own patches, because they are not among the public submissions for SWE-bench
+Verified and we could not find another public copy.
 With a fixed random seed we drew a 24-issue pilot and a separate 60-issue held-out set.
 The pilot has 12, 6 and 6 issues with one, two and zero correct candidates, and the held-out set has 36, 12 and 12.
 
@@ -613,8 +582,8 @@ four H100s). \pending{total model calls, Sonnet calls and tokens, recounted afte
 median of 126 seconds for all three arms. \texttt{python scripts/demo\_issue.py} replays one recorded issue (by default
 the example in Figure~\ref{fig:example}): each arm's tests, the reviewer's decisions, the results on both candidates
 and the pick, with no model calls. We reuse the SWE-bench evaluation harness and images (and Epoch AI's rebuild of
-the images), the public submissions in the SWE-bench experiments repository, and the original pipeline from our
-midterm. All are cited above or released with this report. Open-model issues took longer because many issues shared each model server.
+the images), the public submissions in the SWE-bench experiments repository, and the patch-comparison pipeline
+Taehyun Yang built earlier in the project. All are cited above or released with this report. Open-model issues took longer because many issues shared each model server.
 
 \bibliographystyle{icml2027}
 \bibliography{references}
@@ -813,20 +782,13 @@ correct picks against B2}
 Every final test ran twice on each candidate. Over about 700 repeated runs per arm on the Sonnet held-out and extension
 issues, the two runs never disagreed. Between 9\% and 11\% of the runs ended in an execution error instead of a pass or a fail. Arms fell back to C1 on 37 to 49 of the 118 issues, and 5 or 6 issues per arm had no usable test at all.
 
-\para{The SymPy assertion from the midterm.}
-At the midterm, one generated test for the SymPy \texttt{sinc} issue asked \texttt{ccode} to print \texttt{sinc} with a
-user-supplied C function, and it failed on one candidate for a reason we could not explain. We re-ran both midterm
-candidates in the SWE-bench environment for this issue. The first candidate adds a \texttt{\_print\_sinc} method,
-which always prints the piecewise expression and so ignores the user's mapping. The second candidate adds
-\texttt{sinc} to the table of known functions. It respects the user's mapping, but without one it prints the raw
-format string followed by \texttt{(x)}, which is not valid C. So the failing assertion was correct, and each candidate is
-wrong in a different case.
+
 
 
 
 \section{Team Contributions}
 % Draft. Each member should edit their own entry.
-\textbf{Tanushree Banerjee} led the final study in response to the midterm feedback. She moved the study from one
+\textbf{Tanushree Banerjee} led the final study. She moved the study from one
 hand-picked issue to real patches from several repair systems, grouped by how many patches pass the hidden tests, and
 set up the pilot, the held-out set and the pre-registered metric. She built the larger execution pipeline (SWE-bench
 environments, equal token budgets, blind review and the two voting baselines) and ran the experiments on the university
