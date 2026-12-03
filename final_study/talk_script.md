@@ -111,8 +111,9 @@ We also ran three open-weights models. With Sonnet, the tests take you from 50% 
 stay near chance, mostly because their tests don't run.
 
 **Slide 16, other checks (0:15).**
-We checked the main result with more issues, other pairs of agents, repeated runs and, for Qwen, smaller budgets. None
-of them put justified tests ahead of both-patch tests.
+We checked the main result with more issues, other pairs of agents, repeated runs and, for Qwen, smaller budgets. We
+also made our method test the cases it couldn't justify, and it scored the same. None of these put justified tests
+ahead of both-patch tests.
 
 **Slide 17, what the brief asked for (0:35).**
 The project brief also asked for a few specific measures. Both-patch tests rejected the most wrong patches, about 73%,
@@ -150,8 +151,9 @@ final-study code and drafting, and the report has the details. Thank you, and we
 These are on backup slides 21 to 24 after the thank-you slide. Slide 25 is the tie-breaking result. Show one only if
 someone asks.
 
-- **Why didn't justifying help?** Our method skips differences it can't justify, so it wrote a few fewer tests that tell the patches
-  apart. Its justifications changed the reviewer's decision on only a handful of issues, in both directions.
+- **Why didn't justifying help?** Our method skips differences it can't justify, so it writes fewer tests that tell
+  the patches apart. When we made it test those too, it found more, but its guesses on the unclear cases were often
+  wrong, and it still got 258 of 316 against 257 before.
 - **Isn't 36 issues too few?** Yes, the pre-registered interval is wide. That's why we pooled all 316 issues that ran
   after we froze the method. There both-patch tests beat justified tests, 85% against 81%, and won 18 of the 24 disagreements.
 - **Does Sonnet just remember the fixes?** It partly does, but accuracy is about the same on the issues it remembers and the
