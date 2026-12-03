@@ -65,6 +65,11 @@ save(fig, "fig_headroom")
 order = [("B0", "Fixed order (B0)"), ("SIM", "Patch consensus (SIM)"), ("B1", "Issue-only tests (B1)"),
          ("B2", "Candidate-aware tests (B2)"), ("P", "Justified expectations (P)"),
          ("VOTE-B2", "Behavior vote, B2 inputs"), ("B2-norev", "B2 without reviewer"), ("P-norev", "P without reviewer")]
+if SLIDE:  # plainer labels for the talk
+    order = [("B0", "Always pick the first patch"), ("SIM", "Most like other agents' patches"),
+             ("B1", "B1: tests from the issue only"), ("B2", "B2: tests that see both patches"),
+             ("P", "P: justified tests (ours)"), ("VOTE-B2", "Vote on B2's test inputs"),
+             ("B2-norev", "B2 without the reviewer"), ("P-norev", "P without the reviewer")]
 by = sel["by"]["heldout/1"]
 fig, ax = plt.subplots(figsize=(6.2, 2.9))
 for i, (m, lab) in enumerate(order[::-1]):
@@ -75,7 +80,7 @@ for i, (m, lab) in enumerate(order[::-1]):
     ax.text(101, i, f"{k}/{n}", va="center", fontsize=8, color=INK2)
 ax.axvline(50, color=LGREY, lw=1, ls=(0, (3, 3))); ax.text(50.5, len(order) - 0.45, "chance", fontsize=7, color=INK2)
 ax.set_yticks(range(len(order)), [l for _, l in order[::-1]], fontsize=8); ax.tick_params(axis="y", length=0)
-ax.set_xlim(25, 108); ax.set_xlabel("Correct picks on 36 held-out decisive issues (%, 95% Wilson CI)")
+ax.set_xlim(25, 108); ax.set_xlabel("% correct picks, with 95% interval" if SLIDE else "Correct picks on 36 held-out decisive issues (%, 95% Wilson CI)")
 ax.grid(axis="x", color=GRID, lw=0.6); ax.set_axisbelow(True)
 save(fig, "fig_heldout")
 
