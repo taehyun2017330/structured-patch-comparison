@@ -59,6 +59,7 @@ for c in picked:
     why = "; ".join(f"{a}: {esc(c['why'][a])}" for a in ARMS)
     cells = " & ".join(CHECK if c["correct"][a] else CROSS for a in ARMS)
     why = why.replace("its test ", "its test \\texttt{").replace(" failed on", "} failed on")
+    why = why.replace("\\_", "\\_\\allowbreak{}")  # let long test names wrap
     rows.append("\\texttt{" + esc(c["instance_id"]) + "} & " + cells + " & " + why + " \\\\")
 tex = (r"""\begin{table*}[t]
 \centering\scriptsize

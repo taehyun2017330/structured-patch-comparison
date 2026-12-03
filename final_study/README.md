@@ -23,6 +23,23 @@ Environment: conda env `patchsel` (Python 3.11).
 
 ## Reproduce every number in the report
 
+### From a fresh clone (no cluster access needed)
+
+```bash
+git clone -b final-study https://github.com/taehyun2017330/structured-patch-comparison.git
+cd structured-patch-comparison/final_study
+tar -I zstd -xf records.tar.zst      # about 20 MB: unpacks records/ (every per-issue record) and data/*.jsonl
+python -m venv .venv && . .venv/bin/activate && pip install matplotlib   # the analysis uses only the standard library and matplotlib
+python analyze.py                    # then any script in the table below
+```
+
+`records.tar.zst` holds every per-issue record (`result.json`, `llm_calls.jsonl` with each prompt, response and token
+count, `seeded.json`, `exvote.json`), the case files and the SWE-bench results the headroom analysis reads.
+`paths.py` finds them in `records/` automatically. To use another location, set `SEL_RUNS` and `SEL_EXPERIMENTS`.
+We checked this on a fresh clone: every analysis script runs, and the regenerated results match the committed ones.
+Two parts need more than the records: new runs need the SWE-bench images and a model, and
+`scripts/contamination_probe.py` and `scripts/image_equivalence.py` make model calls or run containers.
+
 All commands from `final_study/`, in conda env `patchsel`. Runs (model calls) are separate from analysis; the analysis
 scripts read only the recorded runs.
 

@@ -161,6 +161,20 @@ At the midterm we had run the pipeline on one hand-picked SymPy issue, and one o
 patch. Every condition picked the same candidate there, so we could not show any benefit of the structured analysis.
 Table~\ref{tab:changes} lists what we changed in response to the feedback.
 
+\para{Deviations from the midterm plan.}
+The midterm report also set out a plan for the final study, and we changed five parts of it. First, the plan capped
+each condition at 24,000 tokens. We used 60,000, which is still far below the 250k of the midterm runs. The code
+excerpts and the two diffs are long, and 43\% of the Sonnet held-out arm runs used more than 24k tokens, so the lower
+cap would have cut the revision or the review on many issues. For Qwen, caps of 20k and 35k gave the same accuracy as
+60k (Appendix~\ref{app:models}). Second, the plan had a separate probe stage with limits on probes and processes. In
+the final pipeline the same role is played by the revision round, where B2 and P see how their first tests behave on
+both candidates. Third, the plan had ten held-out bugs. We used 60 held-out issues, because ten would leave too few
+decisive issues to compare P with B2. Fourth, the plan required both candidates to pass the existing tests. We did not
+enforce this, and Appendix~\ref{app:brief} reports the subset where both pass. Fifth, the midterm used the Codex CLI,
+and the final study uses Claude Sonnet 5.5, because a Claude subscription was the only model access we could use without
+new spending. The planned CodeMonkeys-style comparison is our B2 arm, and the planned ablation without the review filter
+is the no-review condition.
+
 \begin{table*}[t]
 \centering\small
 \begin{tabularx}{\linewidth}{@{}p{0.31\linewidth}X@{}}
@@ -241,6 +255,7 @@ Existing-test baselines (EXTEST, EXVOTE) & 106 issues & exploratory, after seein
 Devstral, gpt-oss, pairs 2--4, repeats, budget & open models & exploratory, planned before running \\
 Reviewer trade-off, failure causes, RQ1 & recorded runs & exploratory, after seeing results \\
 Hybrid selector, five-candidate pools, pooled estimate & recorded runs & exploratory, after seeing results \\
+Boundary-value arm (BND) & 282 Sonnet issues and their seeded faults & exploratory, planned before running \\
 Contamination probe, image check, validity audit & recorded runs and extra checks & checks on the setup \\
 \bottomrule
 \end{tabularx}
@@ -426,6 +441,18 @@ tokens per issue.}
 \label{tab:util}
 \end{table*}
 
+\begin{figure*}[t]
+\centering
+\rule{\linewidth}{0.4pt}\par\smallskip
+\input{figs/example.tex}\par\smallskip
+\rule{\linewidth}{0.4pt}
+\caption{Worked example from the held-out issue \texttt{django-11333} with Sonnet 5.5. C1 is the Agentless patch, which
+is wrong, and C2 is the OpenHands patch, which is correct. P and B2 both test the behavior that tells the patches apart.
+Only P's test gets past the blind reviewer, because P explains the expected value with what the original code was meant
+to do.}
+\label{fig:example}
+\end{figure*}
+
 \para{The reviewer costs correct picks but protects correct patches.}
 We added the blind reviewer to admit only tests whose expected values are justified. On the held-out set it cost correct
 picks. Without the reviewer, B2 was right on 33 of 36 issues instead of 28 (5 to 0, $p=0.06$), and P on 32 instead of
@@ -467,7 +494,7 @@ Devstral uses the held-out set.}
 \label{fig:failures}
 \end{figure*}
 
-\para{Example: when the justification matters.}
+\para{A worked example.}
 In \texttt{django-11333}, the issue asks that \texttt{get\_resolver(None)} and
 \texttt{get\_resolver(settings.ROOT\_URLCONF)} return the same cached resolver. The Agentless patch (C1, wrong according
 to the hidden tests) removes \texttt{@lru\_cache} from \texttt{get\_resolver}. But \texttt{clear\_url\_caches()} still
@@ -479,17 +506,7 @@ whose contract is to clear the URL caches \ldots\ The issue does not ask to brea
 The test crashed on C1 and passed on C2, and P picked correctly. This is the case P was designed for
 (Figure~\ref{fig:example}). On the held-out set it decided two issues in P's favor and one against.
 
-\begin{figure*}[t]
-\centering
-\rule{\linewidth}{0.4pt}\par\smallskip
-\input{figs/example.tex}\par\smallskip
-\rule{\linewidth}{0.4pt}
-\caption{Worked example from the held-out issue \texttt{django-11333} with Sonnet 5.5. C1 is the Agentless patch, which
-is wrong, and C2 is the OpenHands patch, which is correct. P and B2 both test the behavior that tells the patches apart.
-Only P's test gets past the blind reviewer, because P explains the expected value with what the original code was meant
-to do.}
-\label{fig:example}
-\end{figure*}
+
 
 
 \subsection{Other models, pairs and pools}
@@ -569,20 +586,20 @@ boundary. We release the pipeline, the pre-registration and every per-issue reco
 
 
 \section*{Code and Artifacts}
-The code, prompts, pre-registration and all per-issue records (prompts, responses, token usage, reviews and test
-results) are on the \texttt{final-study} branch of
-\url{https://github.com/taehyun2017330/structured-patch-comparison}. The file \texttt{final\_study/README.md} gives the
-command that produces each table and figure, and \texttt{analyze.py} recomputes every number in
-Tables~\ref{tab:main} and~\ref{tab:util} from the records. All data sources are public: SWE-bench Verified, the
-SWE-bench experiments repository with its public submission logs, and the evaluation images. The Sonnet calls ran on a
-Claude Pro subscription, and the open models ran on university GPUs (vLLM on up to four H100s). In total the study made
-7,632 model calls, 1,077 of them to Sonnet, and used 48.6 million tokens. A Sonnet issue took a median of 126 seconds
-for all three arms. Open-model issues took longer because many issues shared each model server.
+The code, prompts and pre-registration are on the \texttt{final-study} branch of
+\url{https://github.com/taehyun2017330/structured-patch-comparison}. Every per-issue record (prompts, responses, token
+usage, reviews and test results) is in \texttt{final\_study/records.tar.zst} on the same branch, about 20~MB. The file
+\texttt{final\_study/README.md} explains how to unpack it and gives the command that produces each table and figure.
+We checked this on a fresh clone: every analysis script runs and reproduces the committed results. All data sources are
+public: SWE-bench Verified, the SWE-bench experiments repository with its public submission logs, and the evaluation
+images. The Sonnet calls ran on a Claude Pro subscription, and the open models ran on university GPUs (vLLM on up to
+four H100s). \pending{total model calls, Sonnet calls and tokens, recounted after the BND runs} A Sonnet issue took a
+median of 126 seconds for all three arms. Open-model issues took longer because many issues shared each model server.
 
 \bibliographystyle{icml2027}
 \bibliography{references}
 
-\clearpage
+\onecolumn
 \appendix
 \section{Curated Cases}
 The project brief asked for a set of cases that explains where the tests succeed and fail. Among the 258 decisive
@@ -598,7 +615,7 @@ apart. An admitted test that favors the wrong patch is rare.
 \clearpage
 \section{Additional Results}\label{app:models}
 \subsection{How often the choice matters, by pair}
-\begin{table*}[t]
+\begin{table}[!htbp]
 \centering\small
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
@@ -619,7 +636,7 @@ SWE-agent vs Moatless      & 62.4 / 70.8\% & 125 &  \textbf{84} & 291 \\
 \caption{The number of SWE-bench Verified issues (out of 500) with zero, one or two correct patches, for ten pairs of
 real repair systems, using the official hidden-test results.}
 \label{tab:headroom}
-\end{table*}
+\end{table}
 
 \subsection{Pilot}
 We used the pilot to check the pipeline before freezing it. After the pilot we did not change any prompt, rule or
@@ -647,13 +664,13 @@ but this rests on very few tests. Since each open model was also its own reviewe
 explains the gap. For Qwen and Devstral, removing the reviewer changes accuracy by at most one issue, so the problem is
 writing the tests, not filtering them.
 
-\begin{figure*}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.82\linewidth]{figs/fig_models.pdf}
 \caption{Correct picks on held-out decisive issues for each model, with 95\% Wilson intervals. The dashed line is
 chance. $n$ is the number of decisive issues with finished runs for that model.}
 \label{fig:models}
-\end{figure*}
+\end{figure}
 
 \para{Other pairs of systems.}
 To check whether the result depends on the Agentless and OpenHands pair, we ran Qwen on every decisive issue of three
@@ -663,7 +680,7 @@ $-1.8$ to $+3.3$. Which arm is ahead changes from pair to pair. P led 10 to 3 on
 to 4 on OpenHands and Moatless. With this weaker model, SIM was right 244 times out of 408, more than any LLM arm (B1
 240, P 234, B2 231). Always picking C1 was right 192 times.
 
-\begin{table*}[t]
+\begin{table}[!htbp]
 \centering\small
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
@@ -681,7 +698,7 @@ All (with pilot)        & 408 & 192 & 244 & 240 & 231 & 234 & 16--13 \\
 \caption{Correct picks with Qwen3-Coder-30B for each pair of systems. These runs are exploratory and were declared
 before we ran them.}
 \label{tab:pairs}
-\end{table*}
+\end{table}
 
 \para{All models pooled.}
 We pooled every decisive issue run by any model, which gives 796 issue-runs over 408 different issues and four pairs of
@@ -697,12 +714,12 @@ to 1 split like the Sonnet primary result is well within this range. Lowering th
 arm barely changed accuracy (B2 18 to 20, P 17 to 19, Figure~\ref{fig:budget}). P's extra analysis does not help at
 smaller budgets either.
 
-\begin{figure*}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.42\linewidth]{figs/fig_budget.pdf}
 \caption{Correct picks by token cap per arm, for Qwen3-Coder-30B on the held-out decisive issues.}
 \label{fig:budget}
-\end{figure*}
+\end{figure}
 
 \para{Choosing among five candidates (exploratory).}
 Systems such as Agentless and CodeMonkeys choose among more than two patches, and there it matters more when a test
@@ -735,7 +752,6 @@ afterwards. There it did not help B2 (189 before and after), but it helped P (17
 vote is a useful tie-breaker when the tests often tie, but it is not a general improvement.
 
 
-\clearpage
 \section{Further Measures from the Project Brief}\label{app:brief}
 \para{What the brief asked us to measure.}
 The project brief asked how many wrong patches the tests reject, how many correct patches they reject, and how many
@@ -765,6 +781,14 @@ such as changing \texttt{<=} to \texttt{<} or \texttt{>} to \texttt{>=}, was alm
 no arm caught more than 2. On seeded faults the
 arms are close, and the tests rarely check the edge values where a boundary mistake would show.
 
+\para{Boundary-value tests.}
+Because the tests almost never caught a fault that moves a boundary, we added one more arm after seeing the seeded-fault
+results. BND is B2 with one extra instruction: for every comparison, threshold, index, length check or numeric constant
+that either candidate adds or changes, test the values just below, at and just above the boundary, and empty, zero or
+None inputs. Everything else matches B2. We wrote down the plan before running it (\texttt{data/bnd\_plan.md}) and ran
+it on the same 282 Sonnet issues as COV. \pending{BND results: boundary faults caught, all seeded faults caught, and
+correct picks against B2}
+
 \para{Stability.}
 Every final test ran twice on each candidate. Over about 700 repeated runs per arm on the Sonnet held-out and extension
 issues, the two runs never disagreed. Between 9\% and 11\% of the runs ended in an execution error instead of a pass or a fail. Arms fell back to C1 on 37 to 49 of the 118 issues, and 5 or 6 issues per arm had no usable test at all.
@@ -780,7 +804,6 @@ wrong in a different case.
 
 
 
-\clearpage
 \section{Team Contributions}
 % Draft. Each member should edit their own entry.
 \textbf{Tanushree Banerjee} led the final study in response to the midterm feedback. She moved the study from one
@@ -810,7 +833,7 @@ interpretation. The original pipeline, the proposal and the midterm report were 
 \emph{Models we studied.} Claude Sonnet 5.5 (\texttt{claude-sonnet-5-5}), Qwen3-Coder-30B-A3B-Instruct-FP8,
 Devstral-Small-2507 and gpt-oss-120b were the subjects of the experiments, not writing aids.
 \emph{Prompts and traces.} Every prompt, response, token count, review decision and test result from the experiments is
-saved per issue on the \texttt{final-study} branch and in the run archive. The full transcript of the assistant session,
+saved per issue in \texttt{final\_study/records.tar.zst} on the \texttt{final-study} branch. The full transcript of the assistant session,
 including every instruction we gave it, is archived on the university cluster in the project's
 \texttt{final-study/transcripts} folder. It is not public because it contains personal account details, and we can
 share it with the course staff on request.
