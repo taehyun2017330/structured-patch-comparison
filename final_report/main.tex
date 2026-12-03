@@ -502,7 +502,8 @@ candidates, at least one admitted test failed 73.2\% of the wrong patches for B2
 about 7\% of the correct patches for every arm. On repositories that never appear in the pilot, and on issues where both
 candidates pass the existing tests, the arms rank the same way as on all issues. On 597 seeded faults, B2's tests caught
 60.3\%, P's 58.8\%, B1's 57.1\% and COV's 57.0\%. Almost none of the faults that move a boundary, such as \texttt{<=}
-changed to \texttt{<}, were caught. The two runs of each test never disagreed.
+changed to \texttt{<}, were caught. An extra arm that asks B2 for boundary tests (BND) picked about as well as B2,
+208 against 213 of 253 decisive issues. The two runs of each test never disagreed.
 
 \subsection{Discussion and limitations}
 \para{What the results show.}
@@ -775,8 +776,13 @@ Because the tests almost never caught a fault that moves a boundary, we added on
 results. BND is B2 with one extra instruction: for every comparison, threshold, index, length check or numeric constant
 that either candidate adds or changes, test the values just below, at and just above the boundary, and empty, zero or
 None inputs. Everything else matches B2. We wrote down the plan before running it (\texttt{data/bnd\_plan.md}) and ran
-it on the same 282 Sonnet issues as COV. \pending{BND results: boundary faults caught, all seeded faults caught, and
-correct picks against B2}
+it on the same 282 Sonnet issues as COV. \pending{these counts cover the 277 issues that have finished. The other 5
+are being rerun after a container failure.} On the 253 decisive issues among them, BND picked correctly 208 times,
+against 213 for B2, 202 for P, 197 for B1 and 114 for always picking C1. BND and B2 split their disagreements 8 to 13
+(sign test $p=0.38$), and BND and P split theirs 13 to 7 ($p=0.26$). On the 36 pre-registered held-out issues, BND got 29,
+the same as P and one more than B2. On these issues BND's tests failed 70.8\% of the wrong patches and 9.7\% of the
+correct ones, and the median BND run used 24.3k tokens. So asking for boundary tests did not change how well the tests
+pick. \pending{boundary faults caught and all seeded faults caught, once the seeded-fault runs finish}
 
 \para{Stability.}
 Every final test ran twice on each candidate. Over about 700 repeated runs per arm on the Sonnet held-out and extension

@@ -52,10 +52,9 @@ we did it.
 
 ## Taehyun
 
-**Slide 6, what changed since the midterm (0:15).**
-At the midterm we only had one SymPy issue that we picked by hand. Based on the feedback, we moved to real
-patches from real agents, gave every method the same budget, added baselines without a model, and fixed one metric in
-advance.
+**Slide 6, study design (0:15).**
+Here's how we set up the study. Both patches come from real agents, Agentless and OpenHands. Every method gets the same
+budget, we compare against baselines that don't use a model, and we fixed one metric before running the held-out set.
 
 **Slide 7, method (0:45).**
 We compare three ways of writing tests. B1 sees only the issue and the code. B2 also sees both patches. P, which is our
