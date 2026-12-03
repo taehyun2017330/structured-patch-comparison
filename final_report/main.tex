@@ -109,7 +109,7 @@ prior work, this holds the rest of the pipeline fixed and changes only how expec
 step on its own. We also report versions without the reviewer and without P's rule to skip unclear cases, and a budget
 sweep.
 \item We show that disagreement-guided tests from a strong model choose the correct patch 85\% of the time on 316 test
-issues, 40 points above the default and 6 points above tests that do not see the patches. Justified expected values did
+issues, 40 points above always choosing the first patch and 6 points above tests that do not see the patches. Justified expected values did
 not add to this. Across four models and four pairs of systems, the result depends mostly on whether the tests run and
 how strictly a reviewer filters them.
 \end{enumerate}
@@ -279,15 +279,14 @@ same commit declared the Qwen replication and the extension set as supporting an
 
 
 \section{Results}
-We report RQ2 before RQ1, since it holds the main result. The text gives the findings, the figures and tables give the
-counts, and Appendix~\ref{app:details} gives every interval and test behind them.
+We report RQ2 before RQ1, since it holds the main result. Appendix~\ref{app:details} gives the intervals and test statistics behind each finding.
 
 \subsection{How often the choice matters (RQ0)}
 Most of the time the choice between two plausible patches does not matter. Across ten pairs of real systems, exactly
 one patch is correct on only about one issue in five (Figure~\ref{fig:headroom}), and the same holds over all 9,045
 pairs of systems submitted to Verified (median 26.8\%). On the other issues both patches are right or both are wrong, so
 no test can help. Even a perfect selector would add only 12 points over always taking the first patch on our main pair.
-Any gain from a selector has to come from this small set of issues, which is why we measure accuracy on them.
+We therefore measure accuracy only on issues with one correct patch.
 
 \begin{figure*}[t]
 \centering
@@ -350,7 +349,7 @@ one pair P more often had no test that told the patches apart, since it skips th
 other, the reviewer withheld more of its deciding tests.
 
 \para{Methods without a model.}
-A model is needed. The best method without one, choosing the patch most similar to other systems' patches, reached
+Without a model, the choices were much worse. The best such method, choosing the patch most similar to other systems' patches, reached
 60\% on the main pair and varied a lot between samples. The existing tests rarely separate the candidates, since both
 already pass them, and choosing with them stayed near chance (50\% to 54\%).
 
@@ -371,17 +370,14 @@ on the original code, but only about half got one that told the candidates apart
 back to C1, so the share of issues with a deciding test limits accuracy.
 
 \para{The reviewer.}
-The reviewer trades correct choices for safety. It withholds tests that tell the candidates apart more often than other
-tests, and without it B2 gained 5 held-out issues (28 to 33). It also stops tests from failing correct patches, which
-happened on two to four times as many held-out issues without it. With two candidates the cost outweighs the benefit.
+The reviewer cost correct choices but protected correct patches. It withheld tests that tell the candidates apart more often than other
+tests, and without it B2 was right on 5 more held-out issues (33 instead of 28). Without it, tests also failed a correct patch on more held-out issues, 6 instead of 3 for B2 and 8 instead of 4 for P. With two candidates the cost outweighs the benefit.
 With more candidates, or when a single patch must be accepted or rejected, the protection matters more
 (Appendix~\ref{app:models}).
 
 \para{Expected values.}
 The expected values were mostly right, so they are not the bottleneck. On the developer's fix, which no method saw, 95\%
-to 97\% of each method's admitted tests passed, and P's were only slightly more accurate than B2's. The reviewer does
-remove wrong tests, but a wrong expected value is rare while a missing deciding test is common, and neither changes
-many choices.
+to 97\% of each method's admitted tests passed, and P's were only slightly more accurate than B2's. The reviewer does remove wrong tests, but a wrong expected value is rare and a missing deciding test is common, so removing wrong tests changes few choices.
 
 \subsection{Why choices go wrong (RQ3)}\label{sec:rq3}
 \para{Failure causes.}
@@ -434,7 +430,7 @@ Justifying expected values costs tokens without benefit. P used about 4\% more t
 cheapest per correct choice.
 
 \subsection{Why P did not help}
-We checked five explanations for P's result. None of them accounts for it.
+We checked five explanations for P's result. None of them accounts for the whole result.
 
 \para{Budget.}
 P's prompt asks for more work, so the 60k cap might have held it back. With Qwen, caps of 20k and 35k gave the same
@@ -472,14 +468,11 @@ changed to \texttt{<}. Asking for boundary tests (BND) caught only 4 of 31 such 
 
 \section{Discussion}
 \para{Summary.}
-In real pools of candidates, the choice matters on only about one issue in five, so any selector has limited room to
-help. When it does matter, aiming the tests at the inputs where the patches differ gives most of the gain, and justified
-expected values do not add to it. Whether the tests run and how strictly they are filtered matter more than how the
-expected values are chosen. Weaker models lose most of the gain when their tests crash. The blind reviewer withholds the
-tests that tell the candidates apart more often than other tests, which costs correct choices, but it also stops correct
-patches from being rejected. Justified expected values help when they get a deciding test past this filter
-(Figure~\ref{fig:example}), but these cases are rare, and P's rule to skip ambiguous differences also leaves out other
-deciding tests.
+A selector can help on only about one issue in five, and on those issues the strongest signal came from tests aimed at
+the inputs where the patches differ. Our addition targeted the expected values, but those were already mostly right. The
+weak points were elsewhere: tests that did not run, and a reviewer that withheld deciding tests. Justified expected
+values got a deciding test past the reviewer in a few cases (Figure~\ref{fig:example}), but the rule to skip ambiguous
+differences left it without a deciding test on more issues.
 
 \para{Recommendations.}
 To choose between two candidate patches, we would generate tests with a strong model that sees both patches, make sure
@@ -507,8 +500,7 @@ from two diffs, so it likely understates what tests written for five candidates 
 
 
 \section{Conclusion}
-When two real repair agents disagree, tests from a model that sees both patches chose correctly on 85\% of 316 decisive
-issues, against 45\% for always taking the first patch and 79\% for tests that do not see the patches. Our hypothesis,
+When two real repair agents disagree, tests from a model that sees both patches chose correctly on 85\% of 316 issues with one correct patch, against 45\% for always taking the first patch and 79\% for tests that do not see the patches. Our hypothesis,
 that justifying each expected value would help further, was not supported. Justified tests chose correctly 81\% of the
 time, the pre-registered comparison on 36 issues agreed within noise, and with three open-weights models there was no
 difference. The results depend more on whether the tests run and how strictly they are filtered. Our pre-registered set
