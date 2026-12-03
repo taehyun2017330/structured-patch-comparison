@@ -40,7 +40,7 @@ python scripts/demo_issue.py                         # heldout django__django-11
 python scripts/demo_issue.py heldout <instance_id>   # any other recorded issue
 ```
 
-It prints the two candidates and their hidden-test labels, then for B1, B2 and P each test, whether the reviewer kept
+It prints the two candidates and their hidden-test labels, then for the issue-only (B1), both-patch (B2) and justified (P) tests each test, whether the reviewer kept
 it (with the reason when it was dropped), its result on both candidates, the pick, and whether the pick was right. It
 reads only the records, so it needs no model, container or network.
 

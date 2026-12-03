@@ -44,11 +44,11 @@ patches and writes tests. Before running the held-out set, we committed to one m
 picks the correct patch on the 36 held-out issues where exactly one patch is correct.
 
 **Slide 5, related work (0:30).**
-The closest work is CodeMonkeys, where a model writes tests that tell candidate patches apart. That's basically our B2
-baseline. PatchDiff does something similar, but it needs the developer's fix, which doesn't exist yet in our setting.
-Agentless votes over many patches, and our baselines without a model come from that idea. None of these papers vary how
-the expected values in the tests are chosen, and that's the one thing we change. Taehyun will now walk you through how
-we did it.
+The closest work is CodeMonkeys, where a model writes tests that tell candidate patches apart. That's basically our
+both-patch baseline. PatchDiff does something similar, but it needs the developer's fix, which doesn't exist yet in our
+setting. Agentless votes over many patches, and our baselines without a model come from that idea. None of these papers
+vary how the expected values in the tests are chosen, and that's the one thing we change. Taehyun will now walk you
+through how we did it.
 
 ## Taehyun
 
@@ -57,11 +57,12 @@ Here's how we set up the study. Both patches come from real agents, Agentless an
 budget, we compare against baselines that don't use a model, and we fixed one metric before running the held-out set.
 
 **Slide 7, method (0:45).**
-We compare three ways of writing tests. B1 sees only the issue and the code. B2 also sees both patches. P, which is our
-method, sees the same thing as B2, but it has to quote what decides each expected value and only test what it can
-justify. Everything else is the same for all three. Each one gets a round to fix its tests, and then a separate
-reviewer, which never sees the patches, decides which tests to keep. We run the kept tests on both patches and pick the
-one with fewer failures. If it's a tie, we take the first patch.
+We compare three ways of writing tests. Issue-only tests come from a model that sees just the issue and the code.
+Both-patch tests come from a model that also sees both patches. Our method, justified tests, sees the same thing, but it
+has to quote what decides each expected value and only test what it can justify. Everything else is the same for all
+three. Each one gets a round to fix its tests, and then a separate reviewer, which never sees the patches, decides which
+tests to keep. We run the kept tests on both patches and pick the one with fewer failures. If it's a tie, we take the
+first patch.
 
 **Slide 8, data and metric (0:20).**
 Our data is 458 issues where Agentless and OpenHands both submitted a patch to SWE-bench Verified. The official hidden
@@ -74,28 +75,32 @@ barely helps, because both patches already pass them. The best simple trick is p
 other agents' patches, and that's right about 60% of the time. That's the bar a model has to beat.
 
 **Slide 10, main result (0:50).**
-Here's our main result. We pre-registered the comparison on 36 held-out issues, and there P picked correctly 29 times
-and B2 28 times, which is within noise. Every issue we ran after freezing the method is clean test data, so we also
-pooled all 316 of them. On that larger set, B2 was right 85% of the time and P 81%, and B2 won 18 of the 24 issues where
-they disagreed. So our main finding is that making the model justify its expected values didn't help, and it actually
-cost some correct picks. A model that simply sees both patches does better.
+Here's our main result. We pre-registered the comparison on 36 held-out issues, and there our justified tests picked
+correctly 29 times and both-patch tests 28 times, which is within noise. Every issue we ran after freezing the method is
+clean test data, so we also pooled all 316 of them. On that larger set, both-patch tests were right 85% of the time and
+justified tests 81%, and both-patch tests won 18 of the 24 issues where they disagreed. So our main finding is that
+making the model justify its expected values didn't help, and it actually cost some correct picks. A model that simply
+sees both patches does better.
 
 **Slide 11, an example (0:25).**
-Here's one case where P did help. The Agentless patch breaks a function called clear_url_caches. B2 wrote the right
-test, but the reviewer dropped it because the issue doesn't mention that function. P explained why the function has to
-keep working, so the reviewer kept P's test, and P picked correctly. This happened on only two held-out issues, and once
-it went the other way.
+Here's one case where justifying did help. The Agentless patch breaks a function called clear_url_caches. The
+both-patch method wrote the right test, but the reviewer dropped it because the issue doesn't mention that function. Our
+method explained why the function has to keep working, so the reviewer kept its test, and it picked correctly. This
+happened on only two held-out issues, and once it went the other way.
 
 **Slide 12, demo (0:20).**
 Every pick in the study can be replayed like this from our saved records, without calling a model. This is the same
-issue. You can see B2's deciding test being dropped, which makes it a tie, so B2 falls back to the wrong patch. P keeps
-two tests that fail on the wrong patch and picks the right one. Archit will take it from here.
+issue. You can see the both-patch method's deciding test being dropped, which makes it a tie, so it falls back to the
+wrong patch. Our method keeps two tests that fail on the wrong patch and picks the right one. Archit will take it from
+here.
 
 ## Archit
 
 **Slide 13, what the tests did (0:30).**
-Now let's look at the tests themselves. Almost every method wrote a test that reproduces the bug, but only
-about half of the issues got a test that tells the two patches apart. The reviewer costs us some correct picks. If we remove it, B2 goes from 85 to 89 percent over all 316 issues, but correct patches get rejected two to four times as often.
+Now let's look at the tests themselves. Almost every method wrote a test that reproduces the bug, but only about half
+of the issues got a test that tells the two patches apart. The reviewer costs us some correct picks. If we remove it,
+both-patch tests go from 85 to 89 percent over all 316 issues, but correct patches get rejected two to four times as
+often.
 
 **Slide 14, why picks go wrong (0:25).**
 We went through every wrong pick and sorted it by cause. With Sonnet, the right test usually existed, and the reviewer
@@ -107,22 +112,24 @@ We also ran three open-weights models. With Sonnet, the tests take you from 50% 
 stay near chance, mostly because their tests don't run.
 
 **Slide 16, other checks (0:15).**
-We checked the main result with more issues, other pairs of agents, repeated runs and, for Qwen, smaller budgets. None of them put
-P ahead of B2.
+We checked the main result with more issues, other pairs of agents, repeated runs and, for Qwen, smaller budgets. None
+of them put justified tests ahead of both-patch tests.
 
 **Slide 17, what the brief asked for (0:35).**
-The project brief also asked for a few specific measures. B2's tests rejected the most wrong patches, about 73%, and
-every method rejected around 7% of the correct ones. A coverage-driven baseline did worse than B2. And when we planted
-small bugs in the real fixes, every method caught about 60% of them, but almost none of the ones that move a boundary. So we added a version of B2 that is told to test boundary
-values. It picked about as well as B2, and whether it catches more boundary bugs is still running.
+The project brief also asked for a few specific measures. Both-patch tests rejected the most wrong patches, about 73%,
+and every method rejected around 7% of the correct ones. A coverage-driven baseline did worse than both-patch tests. And
+when we planted small bugs in the real fixes, every method caught about 60% of them, but almost none of the ones that
+move a boundary. So we added a version of the both-patch method that is told to test boundary values. It picked about as
+well, and whether it catches more boundary bugs is still running.
 
 **Slide 18, limitations (0:45).**
-Our conclusions have some limits. The held-out set is small, so one issue moves accuracy by almost 3 points.
-Sonnet can partly write the developer's fix from memory, but its picks were about as accurate on those issues as on the
-rest. The hidden tests also miss some wrong patches, so a few labels may be off. We also checked other explanations for
-why P didn't help. With Qwen, a smaller token cap gave the same result, so the cap wasn't holding P back. The open
-models didn't show a reliable gain either, so this isn't specific to Sonnet. And over all 316 issues, P lost 18 of the 24
-issues where the two disagreed, which is too many to be noise. Tanushree will wrap up.
+Our conclusions have some limits. The pre-registered set is small, and we chose to pool all 316 issues after seeing the
+results. Sonnet can partly write the developer's fix from memory, but its picks were about as accurate on those issues
+as on the rest. The hidden tests also miss some wrong patches, so a few labels may be off. We also checked other
+explanations for why justifying didn't help. With Qwen, a smaller token cap gave the same result, so the cap wasn't
+holding our method back. The open models didn't show a reliable gain either, so this isn't specific to Sonnet. And over
+all 316 issues, justified tests lost 18 of the 24 issues where the two methods disagreed, which is too many to be noise.
+Tanushree will wrap up.
 
 ## Tanushree
 
@@ -144,21 +151,21 @@ final-study code and drafting, and the report has the details. Thank you, and we
 These are on backup slides 21 to 24 after the thank-you slide. Slide 25 is the tie-breaking result. Show one only if
 someone asks.
 
-- **Why didn't P help?** P skips differences it can't justify, so it wrote a few fewer tests that tell the patches
+- **Why didn't justifying help?** Our method skips differences it can't justify, so it wrote a few fewer tests that tell the patches
   apart. Its justifications changed the reviewer's decision on only a handful of issues, in both directions.
 - **Isn't 36 issues too few?** Yes, the pre-registered interval is wide. That's why we pooled all 316 issues that ran
-  after we froze the method. There B2 beat P, 85% against 81%, and P lost 18 of the 24 disagreements.
+  after we froze the method. There both-patch tests beat justified tests, 85% against 81%, and won 18 of the 24 disagreements.
 - **Does Sonnet just remember the fixes?** It partly does, but accuracy is about the same on the issues it remembers and the
   ones it doesn't.
 - **Why keep the reviewer if it costs correct picks?** Without it, twice as many correct patches fail a test. Rejecting
   a good fix is costly, and breaking ties with the vote gets most of the lost picks back.
-- **Are the tests' expected values right?** After the study, we ran every kept test on the developer's fix. 97% of P's
-  tests passed, 96% of B2's and 95% of B1's.
-- **Does this work with more than two patches?** On 97 issues with five candidates, B1, B2 and P were right 80, 80 and
+- **Are the tests' expected values right?** After the study, we ran every kept test on the developer's fix. 97% of justified
+  tests passed, 96% of both-patch tests and 95% of issue-only tests.
+- **Does this work with more than two patches?** On 97 issues with five candidates, issue-only, both-patch and justified tests were right 80, 80 and
   79 times, against 42 for picking the first patch.
-- **What would you try next?** We already tried tests aimed at boundary values (BND). They picked about as well as B2,
+- **What would you try next?** We already tried tests aimed at boundary values. They picked about as well as both-patch tests,
   211 against 217 of 258 issues. Whether they catch more planted boundary bugs is still running.
 - **What does it cost?** With Sonnet, about two minutes per issue for all three methods, and roughly 22k to 27k tokens
   per method per issue.
-- **Is there a better tie-breaker?** If the tests tie, picking the patch most like other agents' patches gets B2 from 28
-  to 32 of 36. On new pairs it helped P but not B2 (backup slide 25).
+- **Is there a better tie-breaker?** If the tests tie, picking the patch most like other agents' patches gets both-patch tests from 28
+  to 32 of 36. On new pairs it helped justified tests but not both-patch tests (backup slide 25).

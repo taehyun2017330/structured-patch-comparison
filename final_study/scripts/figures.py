@@ -67,9 +67,9 @@ order = [("B0", "Fixed order (B0)"), ("SIM", "Patch consensus (SIM)"), ("B1", "I
          ("VOTE-B2", "Behavior vote, B2 inputs"), ("B2-norev", "B2 without reviewer"), ("P-norev", "P without reviewer")]
 if SLIDE:  # plainer labels for the talk
     order = [("B0", "Always pick the first patch"), ("SIM", "Most like other agents' patches"),
-             ("B1", "B1: tests from the issue only"), ("B2", "B2: tests that see both patches"),
-             ("P", "P: justified tests (ours)"), ("VOTE-B2", "Vote on B2's test inputs"),
-             ("B2-norev", "B2 without the reviewer"), ("P-norev", "P without the reviewer")]
+             ("B1", "Issue-only tests"), ("B2", "Both-patch tests"),
+             ("P", "Justified tests (ours)"), ("VOTE-B2", "Vote on both-patch test inputs"),
+             ("B2-norev", "Both-patch, no reviewer"), ("P-norev", "Justified, no reviewer")]
 by = sel["by"]["heldout/1"]
 pool = json.load(open(R / "pooled_sonnet.json"))["arms"]
 fig, ax = plt.subplots(figsize=(6.2, 3.3))
@@ -94,6 +94,7 @@ ax.legend([Line2D([], [], marker="o", color=INK, lw=2, ms=6), Line2D([], [], mar
 ax.grid(axis="x", color=GRID, lw=0.6); ax.set_axisbelow(True)
 save(fig, "fig_heldout")
 
+PLAIN = {"B0": "First patch", "B1": "Issue-only", "B2": "Both-patch", "P": "Justified (ours)"}
 # 3. why picks go wrong: stacked bars per arm, Sonnet held-out vs Qwen (pooled over all its decisive sets)
 cats = [("withheld", "Separating test withheld by reviewer"), ("misled", "Admitted test favored wrong patch"),
         ("no_separation", "No test separates patches"), ("broken", "Tests do not run"), ("no_tests", "No tests generated")]
@@ -114,7 +115,7 @@ if fa:
                 ax.barh(y, v, left=x, color=CAT[j], height=0.7, edgecolor="white", linewidth=1.2)
                 x += v
             ax.text(x + 0.8, y, f"{x:.0f}%", va="center", fontsize=7.5, color=INK2)
-            ylabels.append((y, f"{gname} · {a}")); y += 1
+            ylabels.append((y, f"{gname} · {PLAIN[a] if SLIDE else a}")); y += 1
         y += 0.6
     ax.set_yticks([t for t, _ in ylabels], [l for _, l in ylabels], fontsize=7.5); ax.tick_params(axis="y", length=0)
     ax.invert_yaxis(); ax.set_xlabel("Wrong picks as % of decisive issues, by cause"); ax.set_xlim(0, 60)
@@ -128,7 +129,7 @@ models = [("Sonnet 5.5", "heldout"), ("Qwen3-Coder-30B", "heldout_qwen"), ("Devs
           ("gpt-oss-120b", "heldout_gpt-oss-120b")]
 models = [(m, s) for m, s in models if sel["by"].get(s + "/1", {}).get("B0", {}).get("n")]
 fig, ax = plt.subplots(figsize=(6.2, 2.4))
-arms = [("B0", LGREY, "B0"), ("B1", GREY, "B1"), ("B2", INK, "B2"), ("P", BLUE, "P")]
+arms = [(a, c, PLAIN[a] if SLIDE else a) for a, c in (("B0", LGREY), ("B1", GREY), ("B2", INK), ("P", BLUE))]
 w = 0.18
 for i, (m, s) in enumerate(models):
     b = sel["by"][s + "/1"]
