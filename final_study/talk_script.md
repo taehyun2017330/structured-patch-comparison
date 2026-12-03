@@ -38,7 +38,7 @@ on SWE-bench Verified. Only about one issue in five has exactly one correct patc
 or both are wrong, so picking can't change anything. That one-in-five slice is where a selector can actually help.
 
 **Slide 4, goal (0:30).**
-So our goal was to test one specific idea. When a model writes a test, does it help to make it justify every expected
+Our goal was to test one specific idea. When a model writes a test, does it help to make it justify every expected
 value from the issue or the original code? We compared that with a simpler approach, where the model just sees both
 patches and writes tests. Before running the held-out set, we committed to one metric, which is how often each method
 picks the correct patch on the 36 held-out issues where exactly one patch is correct.
@@ -53,7 +53,7 @@ we did it.
 ## Taehyun
 
 **Slide 6, what changed since the midterm (0:15).**
-Thanks. At the midterm we only had one SymPy issue that we picked by hand. Based on the feedback, we moved to real
+At the midterm we only had one SymPy issue that we picked by hand. Based on the feedback, we moved to real
 patches from real agents, gave every method the same budget, added baselines without a model, and fixed one metric in
 advance.
 
@@ -70,7 +70,7 @@ tests tell us which patch is right, but no model ever sees them. We used 24 issu
 held-out set.
 
 **Slide 9, baselines without a model (0:25).**
-First, how well can you do without a model at all? Picking the first patch is a coin flip. Running the existing tests
+We start with the baselines that don't use a model. Picking the first patch is a coin flip. Running the existing tests
 barely helps, because both patches already pass them. The best simple trick is picking the patch that looks most like
 other agents' patches, and that's right about 60% of the time. That's the bar a model has to beat.
 
@@ -95,9 +95,8 @@ two tests that fail on the wrong patch and picks the right one. Archit will take
 ## Archit
 
 **Slide 13, what the tests did (0:30).**
-Thanks, Taehyun. So what did the tests actually do? Almost every method wrote a test that reproduces the bug, but only
-about half of the issues got a test that tells the two patches apart. The reviewer turned out to be a real trade-off.
-If we remove it, B2 goes from 28 to 33 out of 36, but correct patches get rejected twice as often.
+Now let's look at the tests themselves. Almost every method wrote a test that reproduces the bug, but only
+about half of the issues got a test that tells the two patches apart. The reviewer costs us some correct picks. If we remove it, B2 goes from 28 to 33 out of 36, but correct patches get rejected twice as often.
 
 **Slide 14, why picks go wrong (0:25).**
 We went through every wrong pick and sorted it by cause. With Sonnet, the right test usually existed, and the reviewer
@@ -118,23 +117,23 @@ every method rejected around 7% of the correct ones. A coverage-driven baseline 
 small bugs in the real fixes, every method caught about 60% of them, but almost none of the ones that move a boundary.
 
 **Slide 18, limitations (0:45).**
-There are some limits to what we can claim. The held-out set is small, so one issue moves accuracy by almost 3 points.
+Our conclusions have some limits. The held-out set is small, so one issue moves accuracy by almost 3 points.
 Sonnet can partly write the developer's fix from memory, but its picks were about as accurate on those issues as on the
 rest. The hidden tests also miss some wrong patches, so a few labels may be off. We also checked other explanations for
-why P didn't help. It isn't the token cap, because with Qwen a smaller cap gave the same result. It isn't just Sonnet, because
-the open models didn't show a reliable gain either. And on the other pairs it isn't noise, because P lost 15 of the 18
-issues where the two disagreed. Tanushree will wrap up.
+why P didn't help. With Qwen, a smaller token cap gave the same result, so the cap wasn't holding P back. The open
+models didn't show a reliable gain either, so this isn't specific to Sonnet. And on the other pairs, P lost 15 of the 18
+issues where the two disagreed, which is too many to be noise. Tanushree will wrap up.
 
 ## Tanushree
 
 **Slide 19, conclusion (0:35).**
-So, to wrap up. The choice between two patches only matters on about one issue in five. When it does, tests from a
+To wrap up, the choice between two patches only matters on about one issue in five. When it does, tests from a
 strong model help a lot, with around 80% correct picks against 50% for guessing. But our method, where the model
-justifies every expected value, didn't beat a model that simply sees both patches. And the reviewer trades some correct
-picks for not rejecting good patches.
+justifies every expected value, didn't beat a model that simply sees both patches. And the reviewer costs some correct
+picks, but it keeps good patches from being rejected.
 
 **Slide 20, thank you and who did what (0:20).**
-Quickly, on who did what. Taehyun came up with the project and built the original pipeline. I ran the final study,
+Here's who did what. Taehyun came up with the project and built the original pipeline. I ran the final study,
 the experiments and the analysis. Archit helped with the code and ideation. We also used Claude Code for much of the
 final-study code and drafting, and the report has the details. Thank you, and we're happy to take questions.
 
@@ -149,7 +148,7 @@ someone asks.
   apart. Its justifications changed the reviewer's decision on only a handful of issues, in both directions.
 - **Isn't 36 issues too few?** Yes, the interval is wide. That's why we also ran 58 more issues, two other pairs of
   systems with 222 issues, three repeat runs and three open models. P never came out clearly ahead.
-- **Does Sonnet just remember the fixes?** Partly, but accuracy is about the same on the issues it remembers and the
+- **Does Sonnet just remember the fixes?** It partly does, but accuracy is about the same on the issues it remembers and the
   ones it doesn't.
 - **Why keep the reviewer if it costs correct picks?** Without it, twice as many correct patches fail a test. Rejecting
   a good fix is costly, and breaking ties with the vote gets most of the lost picks back.

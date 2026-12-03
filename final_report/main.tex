@@ -394,8 +394,8 @@ Running the existing tests and voting helps very little. We found related existi
 they gave different results on the two candidates for only 25. This is expected, since both candidates already pass the
 existing tests. EXTEST picked correctly 57 times (54\%) and EXVOTE 53 times (50\%), against 51 for B0. On the held-out
 issues they were right 20 and 19 times out of 36. One caveat: SWE-bench's hidden \texttt{PASS\_TO\_PASS} tests are also
-existing tests, so these baselines can see part of what the labels check, and they still barely beat chance. The
-gains we report for LLM methods come from the new test inputs the models write, not from running more existing tests.
+existing tests, so these baselines can see part of what the labels check, and they still barely beat chance. So the
+gains of the LLM methods come from the new test inputs the models write.
 
 \para{Coverage-driven tests.}
 The brief also asked for a coverage-driven baseline. In the COV arm, the model sees the same issue, code and two patches
@@ -478,8 +478,8 @@ real fix does not meet. Across all Sonnet runs, 94.8\% of B1's admitted tests pa
 1,167), 96.2\% of B2's (1,098 of 1,141) and 97.2\% of P's (1,093 of 1,124). P's tests are the most often right, but the
 difference from B2 is small and the 95\% intervals overlap (96.1\% to 98.1\% against 95.0\% to 97.2\%). The reviewer does
 remove wrong tests. Of the tests it withheld, only 79.6\% of B1's, 89.7\% of B2's and 91.3\% of P's passed on the
-developer's fix. The reviewer therefore works as intended on validity, and P's justified expected values are slightly more
-accurate. Neither of these turns into better picks, because a wrong expected value on one candidate is rare and a
+developer's fix. So the reviewer removes some wrong tests, and P's expected values are slightly more often right. Neither
+turns into better picks, because a wrong expected value on one candidate is rare and a
 missing deciding test is common. The open models' tests passed on the developer's fix much less often (for example
 59\% to 63\% of Qwen's admitted tests), mostly because many of them crash.
 
@@ -522,7 +522,7 @@ Appendix~\ref{app:models} gives the details of these exploratory checks. With th
 Sonnet's admitted tests ran cleanly on both candidates for 55 or 56 of the 60 held-out issues, Qwen's for 40 to 45,
 Devstral's for 34 to 39 and gpt-oss's for only 7 to 11. Over 408 decisive Qwen issues from four pairs of systems, P and
 B2 split their disagreements 16 to 13 ($p=0.71$). Pooled over all 796 issue-runs, P was 0.6 points behind B2 (95\% CI
-$-2.6$ to $+1.4$). Lower token caps, repeated runs and choosing among five candidates did not change this picture.
+$-2.6$ to $+1.4$). Lower token caps, repeated runs and choosing among five candidates gave the same result.
 One change helped. If we keep the reviewer but use the behavior vote when the tests tie, B2 rises from 28 to 32 and P
 from 29 to 32 of the 36 Sonnet held-out issues. We designed this rule after seeing those results, so we tested it on the
 two new Sonnet pairs, which ran afterwards. There it left B2 unchanged (189) and raised P from 177 to 185.
@@ -542,13 +542,13 @@ or both are wrong, and no test can change the outcome. When the choice does matt
 a lot, about 30 points over picking C1. Writing out justified expected values did not help. On the held-out set, issue-only, candidate-aware
 and structured tests ended up within two issues of each other, and a vote over other systems' behavior on the same
 inputs did as well. On two other pairs, the structured analysis did about 5 points worse than candidate-aware tests,
-because it wrote fewer tests that told the patches apart. Two other things matter more. The first is whether the tests run, since the weaker models
-lose most of the gain because their tests crash. The second is how strictly the tests are filtered. The blind reviewer
+because it wrote fewer tests that told the patches apart. Two other things mattered more. One is whether the tests run, since the weaker models lose
+most of the gain because their tests crash. The other is how strictly the tests are filtered. The blind reviewer
 withholds the tests that tell the candidates apart more often than other tests, which costs correct picks, but it also
 stops correct patches from being rejected. Justified expected values help in the cases where they get a deciding test past
 this filter (Figure~\ref{fig:example}), but these cases are rare, and the same caution makes P skip other deciding tests.
 
-\para{What this means in practice.}
+\para{What we would recommend.}
 To choose between two candidate patches, we would generate tests with a strong model that sees both patches, make sure
 the tests run, and keep a conservative assertion filter. When the tests tie, a vote over other systems' patches is a
 reasonable tie-breaker if such patches exist, but on new data it helped only the arms that tie often. We would not ask
@@ -724,7 +724,7 @@ before we ran them.}
 We pooled every decisive issue run by any model, which gives 796 issue-runs over 408 different issues and four pairs of
 systems. P was right on 28 issue-runs where B2 was wrong, and B2 was right on 33 where P was wrong (sign test
 $p=0.61$). The pooled difference is $-0.6$ points. Its 95\% interval, from a bootstrap that resamples whole issues
-because several models ran the same issue, is $-2.6$ to $+1.4$. Overall, P does not pick better than B2.
+because several models ran the same issue, is $-2.6$ to $+1.4$. P does not pick better than B2 in this pooled data either.
 
 \para{Run-to-run variation and budget.}
 To see how much of a one- or two-issue gap is noise, we ran Qwen on the held-out set three separate times at
