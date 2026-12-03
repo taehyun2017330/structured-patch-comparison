@@ -70,7 +70,7 @@ Issue & B1 & B2 & P & Why each method chose as it did \\
 """ + "\n".join(rows) + r"""
 \bottomrule
 \end{tabularx}
-\caption{The table lists curated cases, which are decisive Sonnet issues from the held-out set and the two new pairs where the methods disagree or all choose wrong. It shows up to three per pattern, chosen in order of issue id. The reasons come from the recorded test results.}
+\caption{\textbf{Curated cases.} Each row is a decisive Sonnet issue from the held-out set or the two other pairs on which the methods disagree or all choose wrong. A check mark means the method chose the correct candidate and a cross means it did not. The table shows up to three issues per pattern of right and wrong methods, taken in order of issue id. The reasons come from the recorded test results.}
 \label{tab:curated}
 \end{table*}
 """)
