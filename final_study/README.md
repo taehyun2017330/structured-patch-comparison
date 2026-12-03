@@ -28,7 +28,8 @@ Environment: conda env `patchsel` (Python 3.11).
 ```bash
 git clone -b final-study https://github.com/taehyun2017330/structured-patch-comparison.git
 cd structured-patch-comparison/final_study
-tar -I zstd -xf records.tar.zst      # about 20 MB: unpacks records/ (every per-issue record) and data/*.jsonl
+curl -LO https://github.com/taehyun2017330/structured-patch-comparison/releases/download/final-study-records-final/records.tar.zst
+tar -I zstd -xf records.tar.zst      # 27 MB: unpacks records/ (every per-issue record) and data/*.jsonl
 python -m venv .venv && . .venv/bin/activate && pip install matplotlib   # the analysis uses only the standard library and matplotlib
 python analyze.py                    # then any script in the table below
 ```
@@ -44,7 +45,7 @@ It prints the two candidates and their hidden-test labels, then for the issue-on
 it (with the reason when it was dropped), its result on both candidates, the pick, and whether the pick was right. It
 reads only the records, so it needs no model, container or network.
 
-`records.tar.zst` holds every per-issue record (`result.json`, `llm_calls.jsonl` with each prompt, response and token
+`records.tar.zst` (a release asset, not in the git tree) holds every per-issue record, including the COV, BND and PALL runs and the seeded-fault runs (`result.json`, `llm_calls.jsonl` with each prompt, response and token
 count, `seeded.json`, `exvote.json`), the case files and the SWE-bench results the headroom analysis reads.
 `paths.py` finds them in `records/` automatically. To use another location, set `SEL_RUNS` and `SEL_EXPERIMENTS`.
 We checked this on a fresh clone: every analysis script runs, and the regenerated results match the committed ones.
