@@ -88,8 +88,8 @@ tr.hl td{font-weight:600}
 </div></section>
 
 <section class="band hr"><div class="wrap">
-  <h2>Midterm feedback checklist</h2>
-  <p class="sub">Each point from Furong's midterm feedback, with status and when we expect it.</p>
+  <h2>Checklist: brief, proposal, midterm plan and feedback</h2>
+  <p class="sub">Each item from the project brief, our proposal, the midterm plan and Furong's feedback, with status and when we expect it.</p>
   <div class="scroll"><table id="fb"></table></div>
 </div></section>
 

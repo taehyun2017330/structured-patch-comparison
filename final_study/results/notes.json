@@ -40,7 +40,8 @@
   "12:55 All 796 issue-runs pooled: P \u2212 B2 = \u22120.6 points (CI \u22122.6 to 1.4).",
   "12:55 Existing-test baselines (no model): 57 and 53 of 106, against 51 for the first patch. Existing tests tell the patches apart on only 25 issues.",
   "12:55 Validity: 97.2% of P's admitted Sonnet tests pass on the developer's fix, 96.2% for B2, 94.8% for B1. Withheld tests pass less often.",
-  "12:55 Report and slides updated. No pending results remain."
+  "12:55 Report and slides updated. No pending results remain.",
+  "Dec 2, 7pm: added the brief's measures; launched the coverage-driven arm and the seeded-fault runs."
  ],
  "eta": {
   "pilot": "done",
@@ -126,6 +127,54 @@
    "item": "Review-driven experiments",
    "detail": "Done: hybrid selector, Qwen repeats, budget sweep, gpt-oss, contamination probe, image check. Running: Sonnet on pairs 3\u20134 + held-out repeat, validity audit",
    "status": "done"
+  },
+  {
+   "item": "Brief: coverage-driven baseline (COV arm)",
+   "detail": "Same inputs and budget as B2, aims to run every changed line, gets a coverage report after round 1. 282 Sonnet issues.",
+   "status": "run",
+   "eta": "Wed Dec 2, 8:30pm"
+  },
+  {
+   "item": "Brief: seeded faults",
+   "detail": "Up to 4 mutants of each developer fix. Which arms' tests catch them. 364 issues.",
+   "status": "run",
+   "eta": "Wed Dec 2, 9:30pm"
+  },
+  {
+   "item": "Brief: wrong and correct patches rejected, bugs per test",
+   "detail": "Wrong rejected B1 63.5%, B2 73.2%, P 68.2%. Correct rejected about 7% for all. Per test B2 0.30, P 0.29, B1 0.26.",
+   "status": "done",
+   "eta": ""
+  },
+  {
+   "item": "Brief: held-out repositories",
+   "detail": "21 issues from repos not in the pilot: B0 13, B1 17, B2 19, P 18. Post hoc check.",
+   "status": "done",
+   "eta": ""
+  },
+  {
+   "item": "Brief: curated success and failure cases",
+   "detail": "About 12 issues with tests and a short explanation each.",
+   "status": "todo",
+   "eta": "Wed Dec 2, 10pm"
+  },
+  {
+   "item": "Proposal: both candidates pass the existing tests",
+   "detail": "Not enforced as a filter. On the 47 eligible issues: B0 20, B1 39, B2 39, P 41.",
+   "status": "done",
+   "eta": ""
+  },
+  {
+   "item": "Midterm plan: stability, errors, fallbacks",
+   "detail": "Repeat runs never disagreed. 18 to 23% of runs ended in errors. Fallback on 37 to 49 of 118 issues.",
+   "status": "done",
+   "eta": ""
+  },
+  {
+   "item": "Midterm report: SymPy custom-mapping assertion",
+   "detail": "Re-run the old pilot test to explain the assertion.",
+   "status": "todo",
+   "eta": "Wed Dec 2, 10pm"
   }
  ]
 }

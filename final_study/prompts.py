@@ -128,3 +128,25 @@ Return one ```python block containing the complete test module and nothing else.
 TASK_P_N = TASK_P.replace("between Candidate 1 and Candidate 2", "among the candidates")
 
 REVISE_CAND_N = REVISE_CAND.replace("on the original code and on both candidates", "on the original code and on every candidate")
+
+
+# ---- Coverage-driven arm (COV): same inputs as B2, goal = execute every changed line of both candidates ----
+TASK_COV = """\
+## Task (coverage-driven)
+Write tests that check whether a fix correctly resolves the issue. Aim to execute every line that either
+candidate adds or changes, so that the tests exercise all of the new code. Return one ```python block
+containing the complete test module and nothing else.
+"""
+
+REVISE_COV = """\
+## Execution feedback (round 1)
+Your module was executed on the original code and on both candidates:
+{feedback}
+
+## Coverage of the changed lines
+{coverage}
+
+Revise the module so that it executes more of the changed lines that are listed as not executed, and fix any
+broken tests. Do not change an expected value just to make a candidate pass. Return the complete revised module
+in one ```python block, or reply exactly KEEP if no change is needed.
+"""

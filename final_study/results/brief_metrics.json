@@ -1,0 +1,96 @@
+{
+ "rejection_sonnet": {
+  "B1": {
+   "admitted_tests": 817,
+   "correct_total": 340,
+   "correct_rejected": 23,
+   "wrong_total": 340,
+   "wrong_rejected": 216,
+   "wrong_rejected_pct": 63.5,
+   "correct_rejected_pct": 6.8,
+   "wrong_caught_per_test": 0.264
+  },
+  "B2": {
+   "admitted_tests": 828,
+   "correct_total": 340,
+   "correct_rejected": 24,
+   "wrong_total": 340,
+   "wrong_rejected": 249,
+   "wrong_rejected_pct": 73.2,
+   "correct_rejected_pct": 7.1,
+   "wrong_caught_per_test": 0.301
+  },
+  "P": {
+   "admitted_tests": 803,
+   "correct_total": 340,
+   "correct_rejected": 24,
+   "wrong_total": 340,
+   "wrong_rejected": 232,
+   "wrong_rejected_pct": 68.2,
+   "correct_rejected_pct": 7.1,
+   "wrong_caught_per_test": 0.289
+  }
+ },
+ "unseen_repos": {
+  "pilot_repos": [
+   "astropy/astropy",
+   "django/django",
+   "matplotlib/matplotlib",
+   "psf/requests",
+   "pylint-dev/pylint",
+   "pytest-dev/pytest",
+   "sympy/sympy"
+  ],
+  "repos": [
+   "pydata/xarray",
+   "scikit-learn/scikit-learn",
+   "sphinx-doc/sphinx"
+  ],
+  "issues": 21,
+  "correct": {
+   "B0": 13,
+   "B1": 17,
+   "B2": 19,
+   "P": 18
+  }
+ },
+ "eligible_both_pass_existing": {
+  "issues_checked": 94,
+  "eligible": 47,
+  "correct": {
+   "B0": 20,
+   "B1": 39,
+   "B2": 39,
+   "P": 41
+  }
+ },
+ "stability_sonnet": {
+  "B1": {
+   "test_runs_repeated": 700,
+   "repeat_disagree": 0,
+   "execution_errors": 160,
+   "issues": 118,
+   "fallbacks": 49,
+   "no_usable_tests": 5,
+   "withheld": 59
+  },
+  "B2": {
+   "test_runs_repeated": 708,
+   "repeat_disagree": 0,
+   "execution_errors": 158,
+   "issues": 118,
+   "fallbacks": 37,
+   "no_usable_tests": 6,
+   "withheld": 64
+  },
+  "P": {
+   "test_runs_repeated": 690,
+   "repeat_disagree": 0,
+   "execution_errors": 128,
+   "issues": 118,
+   "fallbacks": 48,
+   "no_usable_tests": 6,
+   "withheld": 69
+  }
+ }
+}

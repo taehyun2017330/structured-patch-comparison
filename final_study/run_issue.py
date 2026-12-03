@@ -20,7 +20,32 @@ import prompts as PR  # noqa
 MODEL = os.environ.get("SEL_MODEL", "claude-sonnet-5-5")
 TOKEN_CAP = int(os.environ.get("SEL_TOKEN_CAP", "60000"))
 MAX_TESTS = 3
-POOL5 = os.environ.get("SEL_POOL5") == "1"  # exploratory: generators see and tests run on all five candidates
+POOL5 = os.environ.get("SEL_POOL5") == "1"
+ARMS_ENV = [a for a in os.environ.get("SEL_ARMS", "").split(",") if a]  # e.g. "COV" to run only the coverage arm
+
+
+def changed_new_lines(patch):
+    """{file: [line numbers in the patched file that the patch adds or changes]} for non-test .py files."""
+    out, cur, ln = {}, None, 0
+    for line in patch.splitlines():
+        m = re.match(r"^\+\+\+ b/(\S+)", line)
+        if m:
+            f = m.group(1)
+            # library code only: skip tests and throwaway top-level scripts such as reproduce.py
+            cur = f if f.endswith(".py") and "/" in f and not re.search(r"(^|/)tests?/|test_[^/]*\.py$", f) else None
+            continue
+        m = re.match(r"^@@ -\d+(?:,\d+)? \+(\d+)", line)
+        if m:
+            ln = int(m.group(1)); continue
+        if cur is None or line.startswith(("---", "diff ", "index ")):
+            continue
+        if line.startswith("+"):
+            if line[1:].strip() and not line[1:].strip().startswith("#"):
+                out.setdefault(cur, []).append(ln)
+            ln += 1
+        elif line.startswith(" "):
+            ln += 1
+    return out  # exploratory: generators see and tests run on all five candidates
 REPEATS = 2
 FN_TIMEOUT = 60
 PODMAN = ["podman", "--root", os.environ.get("SEL_PODROOT", "/tmp/tbanerje/podroot"),
@@ -198,8 +223,9 @@ class Box:
         self.cur = version
         return True
 
-    def run_fn(self, module_path, fn):
-        rc, o, e = self.sh(f"timeout {FN_TIMEOUT} python /selwork/runner.py {module_path} {fn}",
+    def run_fn(self, module_path, fn, cov_path=None):
+        env = f"SELCOV={cov_path} " if cov_path else ""
+        rc, o, e = self.sh(f"{env}timeout {FN_TIMEOUT} python /selwork/runner.py {module_path} {fn}",
                            timeout=FN_TIMEOUT + 60)
         m = re.search(r"^SELRESULT=(.*)$", o, re.M)
         if m:
@@ -340,18 +366,57 @@ def _main(iid, outdir):
         def first(res):
             return {fn: {v: rs[0] for v, rs in per.items()} for fn, per in res.items()}
 
+        def cov_feedback(arm, module):
+            """Run round-1 tests on orig and both candidates; trace changed lines of each candidate."""
+            path = f"/selwork/{arm}_r1.py"; res = {}; lines_txt = []
+            with lock:
+                box.put_text(module, path, tmp)
+                for v in ["orig"] + pool:
+                    patch = versions.get(v)
+                    ok = box.checkout(v, patch, tmp)
+                    targets = changed_new_lines(patch) if patch else {}
+                    cpath = None
+                    if targets:
+                        cpath = f"/selwork/cov_{v}.json"; box.put_text(json.dumps(targets), cpath, tmp)
+                    covered = {}
+                    for fn in test_names(module):
+                        out = box.run_fn(path, fn, cpath) if ok else {"status": "apply_error"}
+                        res.setdefault(fn, {})[v] = out
+                        for f, ls in (out.get("covered") or {}).items():
+                            covered.setdefault(f, set()).update(ls)
+                    if targets:
+                        missing = {f: [l for l in ls if l not in covered.get(f, set())] for f, ls in targets.items()}
+                        n_all = sum(len(ls) for ls in targets.values()); n_miss = sum(len(ls) for ls in missing.values())
+                        txt = [f"Candidate {v[1:]}: your tests executed {n_all - n_miss} of {n_all} changed lines."]
+                        for f, ls in missing.items():
+                            if ls:
+                                rc, src, _ = box.sh(f"cat -n {f} 2>/dev/null")
+                                srcl = src.splitlines()
+                                for l in ls[:12]:
+                                    txt.append(f"  not executed: {f}:{l}: {srcl[l-1].split(chr(9),1)[-1].strip() if l-1 < len(srcl) else ''}")
+                        lines_txt.append("\n".join(txt))
+            return res, "\n".join(lines_txt) or "(no changed Python lines)"
+
         def arm_run(arm):
             acct = {"tokens": 0, "calls": 0, "list_usd": 0.0, "skipped": []}
             rec = {"arm": arm}
             base = issue_block + ("" if arm == "B1" else cand_block) + rules
             task = {"B1": PR.TASK_B1, "B2": PR.TASK_B2_N if POOL5 else PR.TASK_B2,
-                    "P": PR.TASK_P_N if POOL5 else PR.TASK_P}[arm]
+                    "P": PR.TASK_P_N if POOL5 else PR.TASK_P, "COV": PR.TASK_COV}[arm]
             r1 = llm(base + task, acct, f"{arm}.gen1", outdir)
             mod = extract(r1, "python")
             if arm == "P":
                 rec["analysis"] = extract(r1, "json")
             rec["module_r1"] = mod
-            if mod and test_names(mod):
+            if mod and test_names(mod) and arm == "COV":
+                fb, cov_txt = cov_feedback(arm, mod)
+                rec["feedback_r1"] = fb
+                rev = PR.REVISE_COV.format(feedback=fmt_feedback(fb, ["orig"] + pool), coverage=cov_txt)
+                r2 = llm(base + task + "\n## Your round-1 module\n```python\n" + mod + "\n```\n" + rev,
+                         acct, f"{arm}.gen2", outdir)
+                if r2 and r2.strip() != "KEEP":
+                    mod = extract(r2, "python") or mod
+            elif mod and test_names(mod):
                 fb_vers = ["orig"] if arm == "B1" else ["orig"] + pool
                 fb = first(execute(arm, "r1", mod, fb_vers))
                 rec["feedback_r1"] = fb
@@ -379,7 +444,7 @@ def _main(iid, outdir):
             rec["acct"] = acct
             return rec
 
-        arm_names = ["B2", "P"] if POOL5 else ["B1", "B2", "P"]  # B1 never sees candidates: reuse pair-mode B1
+        arm_names = ARMS_ENV or (["B2", "P"] if POOL5 else ["B1", "B2", "P"])  # B1 never sees candidates: reuse pair-mode B1
         with cf.ThreadPoolExecutor(3) as ex:
             arms = dict(zip(arm_names, ex.map(arm_run, arm_names)))
         # Evaluation only (after every arm has finished and its selection inputs are fixed): run each arm's
