@@ -2,7 +2,7 @@
 catch each mutant. A mutant is caught when a test passes on the developer fix and fails or errors on the mutant.
 
 Mutants change one added line of the developer patch (non-test .py files) with one operator: flip a comparison,
-swap and/or, drop a `not`, flip True/False, or add 1 to an integer constant. Up to MAX_MUTANTS per issue, chosen in
+swap and/or, drop a `not`, flip True/False, add 1 to an integer constant, or replace a simple statement with `pass`. Up to MAX_MUTANTS per issue, chosen in
 a fixed order. Mutants that do not compile are dropped.
 
 Task line: <runs>/seeded/<split>|<cases file>|<instance_id>   (the arms' tests are read from <runs>/<split>/<id>)
