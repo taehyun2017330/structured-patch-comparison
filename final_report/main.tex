@@ -690,6 +690,17 @@ for all three arms. Open-model issues took longer because many issues shared eac
 
 \clearpage
 \appendix
+\section{Curated Cases}
+The project brief asked for a set of cases that explains where the tests succeed and fail. Among the 258 decisive
+Sonnet issues in the held-out set and the two new pairs, the three arms disagree or all pick wrong on 73. All three
+pick wrong on 29. B2 and P are right while B1 is wrong on 16. Only B2 is right on 9, only B1 on 7, and B1 and B2 but
+not P on 7. P alone is right on 3, and B1 and P on 2. Table~\ref{tab:curated} shows up to three issues of each kind.
+The reasons repeat. When an arm is right, one of its admitted tests failed on the wrong patch. When it is wrong, the
+reviewer usually withheld the test that would have told the patches apart, or none of the admitted tests told them
+apart. An admitted test that favors the wrong patch is rare.
+
+\input{figs/curated_cases.tex}
+
 \section{Team Contributions}
 % Draft. Each member should edit their own entry.
 \textbf{Tanushree Banerjee} led the final study in response to the midterm feedback. She moved the study from one

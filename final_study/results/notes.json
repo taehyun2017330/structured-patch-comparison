@@ -41,7 +41,8 @@
   "12:55 Existing-test baselines (no model): 57 and 53 of 106, against 51 for the first patch. Existing tests tell the patches apart on only 25 issues.",
   "12:55 Validity: 97.2% of P's admitted Sonnet tests pass on the developer's fix, 96.2% for B2, 94.8% for B1. Withheld tests pass less often.",
   "12:55 Report and slides updated. No pending results remain.",
-  "Dec 2, 7pm: added the brief's measures; launched the coverage-driven arm and the seeded-fault runs."
+  "Dec 2, 7pm: added the brief's measures; launched the coverage-driven arm and the seeded-fault runs.",
+  "Dec 2, 7:15pm: report moved to the course ICML template. Curated cases and the SymPy explanation added."
  ],
  "eta": {
   "pilot": "done",
@@ -154,9 +155,9 @@
   },
   {
    "item": "Brief: curated success and failure cases",
-   "detail": "About 12 issues with tests and a short explanation each.",
-   "status": "todo",
-   "eta": "Wed Dec 2, 10pm"
+   "detail": "73 issues where arms disagree or all pick wrong. 20 shown in an appendix table with the reason for each pick.",
+   "status": "done",
+   "eta": ""
   },
   {
    "item": "Proposal: both candidates pass the existing tests",
@@ -172,9 +173,9 @@
   },
   {
    "item": "Midterm report: SymPy custom-mapping assertion",
-   "detail": "Re-run the old pilot test to explain the assertion.",
-   "status": "todo",
-   "eta": "Wed Dec 2, 10pm"
+   "detail": "The assertion was right. Candidate 1 ignores the user mapping for sinc. Candidate 2 respects it but prints invalid C by default.",
+   "status": "done",
+   "eta": ""
   }
  ]
 }
