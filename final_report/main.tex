@@ -105,7 +105,7 @@ SWE-bench Verified, exactly one patch is correct on about 21\% of issues.
 \item We compare P with candidate-aware (B2) and issue-only (B1) test generation in a pre-registered study with the same
 budget for every method, plus voting baselines that use no model or no expected values. Relative to CodeMonkeys, the closest prior work, this
 holds the rest of the pipeline fixed and changes only how expected values are chosen, so it tests that step on its
-own. We also report an ablation without the reviewer and a budget sweep.
+own. We also report ablations without the reviewer and without P's rule to skip unclear cases, and a budget sweep.
 \item We show that disagreement-guided tests from a strong model pick the correct patch 85\% of the time on 316 test
 issues, 40 points above the default and 6 points above tests that do not see the patches. Justified expected values
 did not add to this. Across four models and four pairs of systems, what decides the result is whether the tests run and
@@ -611,7 +611,8 @@ the pipeline, the pre-registration and every per-issue record.
 \section*{Code and Artifacts}
 The code, prompts and pre-registration are on the \texttt{final-study} branch of
 \url{https://github.com/taehyun2017330/structured-patch-comparison}. Every per-issue record (prompts, responses, token
-usage, reviews and test results) is in \texttt{final\_study/records.tar.zst} on the same branch, about 20~MB. The file
+usage, reviews and test results) is in \texttt{records.tar.zst}, a 27~MB asset of the repository's
+\texttt{final-study-records-final} release. The file
 \texttt{final\_study/README.md} explains how to unpack it and gives the command that produces each table and figure.
 We checked this on a fresh clone: every analysis script runs and reproduces the committed results. All data sources are
 public: SWE-bench Verified, the SWE-bench experiments repository with its public submission logs, and the evaluation
@@ -776,7 +777,7 @@ reviewer's protection for correct patches. On the Sonnet held-out issues it rais
 out of 36, close to the 33 that B2 reached without a reviewer. It also helped every open model. Pooled over 408 Qwen
 issues, B2 went from 231 to 236 and P from 234 to 238. With gpt-oss, P went from 22 to 24 of 36. Because we designed this
 rule after seeing the held-out results, we tested it on the Sonnet runs for the two new pairs, which finished
-afterwards. There it did not help B2 (189 before and after), but it helped P (177 to 185) and B1 (171 to 176). So the
+afterwards. There it did not help B2 (189 before and after), but it helped P (177 to 185) and B1 (171 to 176). The
 vote is a useful tie-breaker when the tests often tie, but it is not a general improvement.
 
 
@@ -819,7 +820,7 @@ reran them unchanged on another. On the 258 decisive issues, BND picked correctl
 for P, 201 for B1 and 116 for always picking C1. BND and B2 split their disagreements 8 to 14 (sign test $p=0.29$), and
 BND and P split theirs 13 to 8 ($p=0.38$). On the 36 pre-registered held-out issues, BND got 29,
 the same as P and one more than B2. On these issues BND's tests failed 70.9\% of the wrong patches and 9.9\% of the
-correct ones, and the median BND run used 24.2k tokens. So asking for boundary tests did not change how well the tests
+correct ones, and the median BND run used 24.2k tokens. Asking for boundary tests did not change how well the tests
 pick. On the same 597 seeded faults on 236 issues used above, BND's tests caught 62.0\%, against 60.3\% for B2, 58.8\%
 for P and 57.1\% for B1. With BND included, at least one method caught 68.2\%. Of the 31 faults in this set that move a
 boundary, BND caught 4 and B1, B2 and P caught 1 each. The instruction helped a little on the faults it targets, but
@@ -862,7 +863,7 @@ interpretation. The original pipeline, the proposal and the midterm report were 
 \emph{Models we studied.} Claude Sonnet 5.5 (\texttt{claude-sonnet-5-5}), Qwen3-Coder-30B-A3B-Instruct-FP8,
 Devstral-Small-2507 and gpt-oss-120b were the subjects of the experiments, not writing aids.
 \emph{Prompts and traces.} Every prompt, response, token count, review decision and test result from the experiments is
-saved per issue in \texttt{final\_study/records.tar.zst} on the \texttt{final-study} branch. The full transcript of the assistant session,
+saved per issue in \texttt{records.tar.zst}, attached to the \texttt{final-study-records-final} release. The full transcript of the assistant session,
 including every instruction we gave it, is archived on the university cluster in the project's
 \texttt{final-study/transcripts} folder. It is not public because it contains personal account details, and we can
 share it with the course staff on request.
