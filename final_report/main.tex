@@ -137,44 +137,48 @@ problem, which is deciding what output a test should expect \citep{barr2015oracl
 \section{Method}\label{sec:method}
 \para{Pipeline.}
 The three LLM methods go through the same five stages and differ only in what the model is shown
-(Figure~\ref{fig:method}). Appendix~\ref{app:overview} gives a more detailed drawing of the pipeline and of the data
-split.
+(Figure~\ref{fig:method}). Figure~\ref{fig:workflow} shows how P turns each difference between the patches into a test.
 
 \begin{figure*}[t]
 \centering
 \resizebox{\linewidth}{!}{\input{figs/method.tex}}
-\caption{\textbf{Study design.} Every method receives the issue and excerpts of the original code (left). B1 sees only
-these. B2 also sees the two candidate diffs, C1 and C2, without the names of the systems that wrote them. P sees the
-same as B2, but must first list the differences in behavior, quote what decides the correct behavior for each, and test
-only the differences it can justify. All three methods run their first tests, revise them once, and pass them to a blind
-reviewer that sees neither the candidates nor any results. The admitted tests run twice ($\times 2$) on each candidate
-inside the SWE-bench container image for the issue, and the candidate that fails fewer tests is selected. A tie goes to
-C1. The dashed box marks what the three methods share: the same model, at most three model calls and at most 60,000
-tokens per issue. The bottom row shows the baselines. VOTE runs a method's test inputs on three other systems' patches
-and chooses the candidate whose behavior matches the majority. B0 always chooses C1, and SIM chooses the candidate most
-similar to the other systems' patches. The official hidden tests score the final choice and are never shown to any
-method.}
+\caption{\textbf{Study design.} The three LLM methods differ only in what the model sees (left). B1 sees the
+issue and excerpts of the original code, B2 also sees the two unnamed candidate diffs, and P (blue) must also list the
+differences and justify each expected value. Every later step is shared (right), as is the budget in the dashed box. The
+official hidden tests only score the final choice. Section~\ref{sec:method} describes each step, and
+Table~\ref{tab:methods} lists the baselines.}
 \label{fig:method}
 \end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{figs/fig_workflow.png}
+\caption{\textbf{How P builds its tests.} This drawing shows the full design of P. The experiments in this
+report use a simpler version without the kinds of difference, the quote check and the reach check. The patches are drawn
+as Patch A and Patch B (C1 and C2 in the text). (a) A model call compares the patches and writes a difference record for
+each place where they behave differently. A record holds the behavior of each patch, evidence quoted exactly from the
+issue or the original code, and the part of each patch involved. Differences without evidence are left untested.
+(b) The model writes one test per record, and each numbered record field fills the matching test field: the input that
+triggers the difference, the expected output taken from the evidence, and a check that the test runs the changed code.
+The reviewer then admits or rejects each test. (c) Each admitted test runs twice ($\times 2$) with each patch applied,
+and the patch with fewer failures is selected. Purple boxes are model calls, gray boxes are code that uses no model, and
+dashed lines show where each patch is applied.}
+\label{fig:workflow}
+\end{figure*}
 \begin{description}[leftmargin=4.6em,style=sameline,itemsep=2pt]
-\item[Stage 1.] \textbf{Context.} We take excerpts of the original code around every part that either candidate
-changes. Each excerpt has the module header and 50 lines on each side of the change, up to 48k characters in total.
-Every method gets the same excerpts.
-\item[Stage 2.] \textbf{Generate.} The model writes up to three test functions. B1 sees the issue and the code
-excerpts. B2 also sees both candidate diffs, without names and with any test-file changes removed, and is asked to
-target inputs where the candidates may behave differently. P sees the same as B2. It must first list each behavioral
-difference and quote the issue text, documentation or code contract that decides the correct behavior. If nothing
-decides it, P marks the difference as ambiguous. P then writes tests only for the differences it could justify.
-\item[Stage 3.] \textbf{Revise once.} We run the first-round tests. B1 sees the results on the original code only.
-B2 and P see the results on the original code and on both candidates. The model may fix broken tests, but it is told
-not to change a justified expected value just to make a candidate pass.
-\item[Stage 4.] \textbf{Blind review.} A separate model call sees the issue, the code excerpts and the test module. It
-does not see the candidates or any results. It admits or withholds each test. If the review cannot be parsed, no test
-is admitted.
-\item[Stage 5.] \textbf{Run and select.} Every test runs twice in a fresh process on the original code and on both
-candidates. We drop a test if its two runs disagree, or if it raises the same non-assertion error on both candidates.
-We choose the candidate that fails fewer admitted tests. If there is a tie, including when no test is usable, we choose
-C1.
+\item[Stage 1.] \textbf{Context.} Every method gets the same excerpts of the original code: the module header and 50
+lines on each side of every part that either candidate changes, up to 48k characters in total.
+\item[Stage 2.] \textbf{Generate.} The model writes up to three test functions. B1 sees the issue and the excerpts. B2
+also sees both candidate diffs, without names or test-file changes, and targets inputs where they may differ. P sees the
+same as B2. It first lists each difference with the quote from the issue, documentation or code that decides the correct
+behavior, marks a difference as ambiguous if nothing decides it, and tests only the justified ones.
+\item[Stage 3.] \textbf{Revise once.} The model sees the first-round results, on the original code for B1 and also on
+both candidates for B2 and P. It may fix broken tests, but not change a justified expected value to make a candidate pass.
+\item[Stage 4.] \textbf{Blind review.} A separate call sees the issue, the excerpts and the tests, but no candidates or
+results, and admits or withholds each test. A review that cannot be parsed admits nothing.
+\item[Stage 5.] \textbf{Run and select.} Each test runs twice in a fresh process on the original code and both
+candidates. We drop tests whose runs disagree or that raise the same non-assertion error on both candidates. The
+candidate that fails fewer admitted tests is chosen, and a tie, including when no test is usable, goes to C1.
 \end{description}
 
 \para{Model and budget.}
@@ -610,26 +614,8 @@ Epoch AI's rebuild of the images and the public submissions in the SWE-bench exp
 
 \onecolumn
 \appendix
-\section{Pipeline and Evaluation Overview}\label{app:overview}
-Figures~\ref{fig:workflow} and~\ref{fig:evaluation} give a more detailed view of the pipeline and of the evaluation.
-
-\begin{figure*}[!htbp]
-\centering
-\includegraphics[width=0.9\linewidth]{figs/fig_workflow.png}
-\caption{\textbf{Full pipeline.} The inputs (left) are the issue, the original code and the two candidate patches, drawn
-as Patch A and Patch B (C1 and C2 in the text). (a) A model call compares the patches and writes a difference record for
-each place where they behave differently. A record has three fields: the behavior of each patch and the kind of
-difference, evidence quoted exactly from the issue or the original code, and the part of each patch involved. A check
-without a model confirms that each quote appears in the source. Differences without evidence are left untested.
-(b) The model writes one test per record, and each numbered record field fills the matching test field: the input that
-triggers the difference, the expected output taken from the evidence, and a reach check that the test runs the changed
-code. The tests run once and are revised once. A model reviewer that sees neither patch nor any results then admits or
-rejects each test. (c) Each admitted test runs twice ($\times 2$) on the repository with each patch applied (dashed
-lines), and the patch with fewer failing tests is selected. Purple boxes are model calls, and gray boxes are code that
-uses no model. The experiments in this report use a simpler version of P without the kinds of difference, the quote check
-and the reach check.}
-\label{fig:workflow}
-\end{figure*}
+\section{Evaluation Overview}\label{app:overview}
+Figure~\ref{fig:evaluation} gives an overview of the evaluation of the main pair.
 
 \begin{figure*}[!htbp]
 \centering

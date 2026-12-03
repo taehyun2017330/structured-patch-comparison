@@ -24,11 +24,8 @@
   \node[stage, right=of exec, draw=pblue, fill=pblue!8] (sel) {\textbf{Select}\\fewer failures,\\tie $\rightarrow$ C1};
   \draw (b1.east) -- (rev.west); \draw (b2.east) -- (rev.west); \draw (p.east) -- (rev.west);
   \draw (rev) -- (review); \draw (review) -- (exec); \draw (exec) -- (sel);
-  % bottom row (below the budget frame): baselines and evaluation
-  \node[data, anchor=north, minimum width=24mm] (vote) at ([yshift=-7mm]p.south -| rev) {\textbf{VOTE}: same inputs on\\3 other systems' patches,\\majority behavior};
-  \node[data, anchor=north, minimum width=24mm] (sim) at ([yshift=-7mm]p.south -| exec) {\textbf{B0} fixed order\\\textbf{SIM} patch similarity};
+  % bottom row (below the budget frame): evaluation
   \node[data, anchor=north, minimum width=24mm] (eval) at ([yshift=-7mm]p.south -| sel) {Official hidden tests\\{\scriptsize labels never shown}};
-  \draw[dashed] (rev.south) -- (vote.north);
   \draw[dashed] (sel.south) -- node[lab, right] {score} (eval.north);
   % budget bracket
   \begin{scope}[on background layer]
