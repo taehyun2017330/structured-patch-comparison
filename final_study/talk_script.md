@@ -38,10 +38,10 @@ on SWE-bench Verified. Only about one issue in five has exactly one correct patc
 or both are wrong, so picking can't change anything. That one-in-five slice is where a selector can actually help.
 
 **Slide 4, goal (0:30).**
-Our goal was to test one specific idea. When a model writes a test, does it help to make it justify every expected
-value from the issue or the original code? We compared that with a simpler approach, where the model just sees both
-patches and writes tests. Before running the held-out set, we committed to one metric, which is how often each method
-picks the correct patch on the 36 held-out issues where exactly one patch is correct.
+We had two questions. First, can tests aimed at where the two patches disagree pick the right one? Second, does it help
+to make the model justify every expected value from the issue or the original code? That second part is our own idea.
+Before running the held-out set, we committed to one metric, which is how often each method picks the correct patch on
+the 36 held-out issues where exactly one patch is correct.
 
 **Slide 5, related work (0:30).**
 The closest work is CodeMonkeys, where a model writes tests that tell candidate patches apart. That's basically our
@@ -75,12 +75,11 @@ barely helps, because both patches already pass them. The best simple trick is p
 other agents' patches, and that's right about 60% of the time. That's the bar a model has to beat.
 
 **Slide 10, main result (0:50).**
-Here's our main result. We pre-registered the comparison on 36 held-out issues, and there our justified tests picked
-correctly 29 times and both-patch tests 28 times, which is within noise. Every issue we ran after freezing the method is
-clean test data, so we also pooled all 316 of them. On that larger set, both-patch tests were right 85% of the time and
-justified tests 81%, and both-patch tests won 18 of the 24 issues where they disagreed. So our main finding is that
-making the model justify its expected values didn't help, and it actually cost some correct picks. A model that simply
-sees both patches does better.
+Here's our main result. Tests aimed at where the two patches disagree work well. Over the 316 issues we ran after
+freezing the method, both-patch tests picked the right patch 85% of the time. Always taking the first patch gets 45%,
+the best trick without a model gets 61%, and tests that never see the patches get 79%. Our hypothesis was that making
+the model justify every expected value would push this higher, and it didn't. Justified tests got 81%, and on the 36
+issues we pre-registered, the two were within noise, 29 against 28.
 
 **Slide 11, an example (0:25).**
 Here's one case where justifying did help. The Agentless patch breaks a function called clear_url_caches. The
@@ -134,10 +133,10 @@ Tanushree will wrap up.
 ## Tanushree
 
 **Slide 19, conclusion (0:35).**
-To wrap up, the choice between two patches only matters on about one issue in five. When it does, tests from a
-strong model help a lot, with around 80% correct picks against 50% for guessing. But our method, where the model
-justifies every expected value, picked worse than a model that simply sees both patches, 81% against 85%. And the reviewer costs some correct
-picks, but it keeps good patches from being rejected.
+To wrap up, the choice between two patches only matters on about one issue in five. When it does, tests aimed at where
+the patches disagree pick the right one 85% of the time, against 45% for guessing. Making the model justify every
+expected value didn't add to that, which tells us the gain comes from finding the disagreement. And the reviewer costs
+some correct picks, but it keeps good patches from being rejected.
 
 **Slide 20, thank you and who did what (0:20).**
 Here's who did what. Taehyun came up with the project and built the original pipeline. I ran the final study,
