@@ -70,8 +70,7 @@ Issue & B1 & B2 & P & Why each method picked as it did \\
 """ + "\n".join(rows) + r"""
 \bottomrule
 \end{tabularx}
-\caption{Curated cases: decisive Sonnet issues (held-out set and the two new pairs) where the methods disagree or all pick
-wrong, up to three per pattern, chosen in order of issue id. The reasons come from the recorded test results.}
+\caption{The table lists curated cases, which are decisive Sonnet issues from the held-out set and the two new pairs where the methods disagree or all pick wrong. It shows up to three per pattern, chosen in order of issue id. The reasons come from the recorded test results.}
 \label{tab:curated}
 \end{table*}
 """)

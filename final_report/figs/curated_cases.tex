@@ -2,7 +2,7 @@
 \centering\scriptsize
 \begin{tabularx}{\linewidth}{@{}lccc X@{}}
 \toprule
-Issue & B1 & B2 & P & Why each arm picked as it did \\
+Issue & B1 & B2 & P & Why each method picked as it did \\
 \midrule
 \texttt{django\_\_django-11333} & \checkmark & $\times$ & \checkmark & B1: its test \texttt{test\_\allowbreak{}get\_\allowbreak{}resolver\_\allowbreak{}same\_\allowbreak{}before\_\allowbreak{}and\_\allowbreak{}after\_\allowbreak{}set\_\allowbreak{}urlconf} failed on the wrong patch; B2: the reviewer withheld the test that told them apart; P: its test \texttt{test\_\allowbreak{}get\_\allowbreak{}resolver\_\allowbreak{}none\_\allowbreak{}and\_\allowbreak{}root\_\allowbreak{}urlconf\_\allowbreak{}same\_\allowbreak{}object} failed on the wrong patch \\
 \texttt{django\_\_django-13033} & \checkmark & $\times$ & $\times$ & B1: its test \texttt{test\_\allowbreak{}order\_\allowbreak{}by\_\allowbreak{}root\_\allowbreak{}id\_\allowbreak{}no\_\allowbreak{}extra\_\allowbreak{}join\_\allowbreak{}and\_\allowbreak{}asc} failed on the wrong patch; B2: the reviewer withheld the test that told them apart; P: the reviewer withheld the test that told them apart \\
@@ -26,7 +26,6 @@ Issue & B1 & B2 & P & Why each arm picked as it did \\
 \texttt{scikit-learn\_\_scikit-learn-12682} & $\times$ & $\times$ & \checkmark & B1: the reviewer withheld the test that told them apart; B2: no admitted test told the patches apart, so C1 was picked; P: its test \texttt{test\_\allowbreak{}dictionary\_\allowbreak{}learning\_\allowbreak{}transform\_\allowbreak{}unchanged} failed on the wrong patch \\
 \bottomrule
 \end{tabularx}
-\caption{Curated cases: decisive Sonnet issues (held-out set and the two new pairs) where the arms disagree or all pick
-wrong, up to three per pattern, chosen in order of issue id. The reasons come from the recorded test results.}
+\caption{The table lists curated cases, which are decisive Sonnet issues from the held-out set and the two new pairs where the methods disagree or all pick wrong. It shows up to three per pattern, chosen in order of issue id. The reasons come from the recorded test results.}
 \label{tab:curated}
 \end{table}
