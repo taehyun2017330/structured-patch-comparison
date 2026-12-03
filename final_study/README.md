@@ -42,7 +42,7 @@ These are the settings for every run in the report. Each can be changed with the
 ### From a fresh clone (no cluster access needed)
 
 ```bash
-git clone -b final-study https://github.com/taehyun2017330/structured-patch-comparison.git
+git clone https://github.com/taehyun2017330/structured-patch-comparison.git
 cd structured-patch-comparison/final_study
 curl -LO https://github.com/taehyun2017330/structured-patch-comparison/releases/download/final-study-records-final/records.tar.zst
 tar -I zstd -xf records.tar.zst      # 27 MB: unpacks records/ (every per-issue record) and data/*.jsonl

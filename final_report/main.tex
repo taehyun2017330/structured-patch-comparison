@@ -117,9 +117,9 @@ and the code.
 
 \para{Choosing among candidates.}
 Agentless combines regression tests, tests that reproduce the issue, and majority voting over normalized patches
-\citep{xia2024agentless}. In CodeMonkeys, a model writes tests that tell candidate edits apart and chooses one from the
+\citep{xia2024agentless}. In CodeMonkeys, a model writes tests that tell the candidate edits apart and chooses one from the
 results, including when the candidates come from different systems \citep{ehrlich2025codemonkeys}. For code generation,
-CodeT ranks programs by how well they agree with generated tests \citep{chen2022codet}, and S* generates inputs on which
+CodeT ranks programs by how well they agree with the generated tests \citep{chen2022codet}, and S* generates inputs on which
 programs differ and lets the execution results decide \citep{li2025sstar}. Our B2 method is closest to CodeMonkeys. These
 papers report gains for the whole pipeline of generating tests and selecting with them. They do not test how the
 expected values in the tests are chosen, which is the only part we change between B2 and P. We also compare against
@@ -479,7 +479,7 @@ is small, and we chose to pool the larger set after seeing the results. We relea
 every per-issue record.
 
 \section*{Code and Artifacts}
-The code, prompts and pre-registration are on the \texttt{final-study} branch of
+The code, prompts and pre-registration are in the \texttt{final\_study} folder of
 \url{https://github.com/taehyun2017330/structured-patch-comparison}. Every per-issue record (prompts, responses, token
 usage, reviews and test results) is in \texttt{records.tar.zst}, a 27~MB asset of the repository's
 \texttt{final-study-records-final} release. The file \texttt{final\_study/README.md} explains how to unpack it and gives the command that produces each table and figure. It also lists every run setting (model, token cap, number of tests, repeats and timeouts) and the dependencies (Python 3.11 and matplotlib). We checked this on a fresh clone: every analysis
