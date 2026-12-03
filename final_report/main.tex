@@ -53,13 +53,13 @@ When two LLM repair agents write different patches for the same GitHub issue and
 developer has to choose one without a reference fix. We study disagreement-guided selection, where a model sees both
 patches, writes tests for inputs on which they behave differently, and the patch with fewer failures is chosen. We used
 real submissions to SWE-bench Verified from four repair systems and scored every choice with the official hidden tests, which the developers wrote and no agent or model saw.
-The choice matters on about one issue in five, because on the rest both patches are right or both are wrong. On the
+The choice matters on about one issue in five, since on the rest both patches are right or both are wrong. On the
 316 issues that ran after we froze the protocol and have exactly one correct patch, disagreement-guided tests (B2)
 chose the correct patch 85.1\% of the time (95\% CI 80.8 to 88.6), against 44.6\% for always choosing the first patch,
 60.8\% for the best method without a model and 79.4\% for tests written from the issue alone ($p=0.008$ against the
 last). We also tested one addition, requiring each expected value to be justified from the issue or the original code
 (P). It did not help. P chose correctly 81.3\% of the time, 3.8 points below B2 (CI 0.8 to 7.0), and the comparison we registered before running it, on 36 of these issues, agreed within noise. Most remaining errors came from a reviewer that dropped the
-deciding test, and open-weights models (models anyone can download and run) stayed near chance because their tests often did not run.
+deciding test, and open-weights models (models anyone can download and run) stayed near chance since their tests often did not run.
 \end{abstract}
 
 \section{Introduction}
@@ -169,7 +169,7 @@ gets at most three calls (generate, revise and review) and at most 60,000 tokens
 usage reported for each call.
 
 \para{Environment.}
-Each issue runs in its SWE-bench evaluation image with networking turned off. Partway through the runs, Docker Hub started refusing our pulls because of its limit on anonymous downloads. From then on we used Epoch AI's rebuild of the same images, hosted on GitHub's container registry. The rebuild has the same base commit and the same Python environment, and we checked that our tests give identical results on both (Section~\ref{sec:limits}). Each result records which image it used. The rebuild was used for 12 of the 60 Sonnet held-out issues and for most of the later open-model runs.
+Each issue runs in its SWE-bench evaluation image with networking turned off. Partway through the runs, Docker Hub started refusing our pulls due to its limit on anonymous downloads. From then on we used Epoch AI's rebuild of the same images, hosted on GitHub's container registry. The rebuild has the same base commit and the same Python environment, and we checked that our tests give identical results on both (Section~\ref{sec:limits}). Each result records which image it used. The rebuild was used for 12 of the 60 Sonnet held-out issues and for most of the later open-model runs.
 
 
 \para{Design choices.}
@@ -177,7 +177,7 @@ We cap each method at 60,000 tokens per issue. The code excerpts and the two dif
 held-out method runs used more than 24k tokens, so a much lower cap would have cut the revision or the review on many
 issues. For Qwen, caps of 20k and 35k gave the same accuracy as 60k (Appendix~\ref{app:models}). We
 do not require both candidates to pass the existing tests, and Appendix~\ref{app:brief} reports the subset where they
-do. The main model is Claude Sonnet 5.5, because a Claude subscription was the only model access we could use without
+do. The main model is Claude Sonnet 5.5, since a Claude subscription was the only model access we could use without
 new spending.
 
 
@@ -188,10 +188,9 @@ patches submitted by Agentless-1.5 \citep{xia2024agentless} and OpenHands-CodeAc
 systems use Claude 3.5 Sonnet and resolve about the same share of issues (50.8\% and 53.0\%). A patch is labeled correct
 if the official SWE-bench report marks it as resolved. No generator or reviewer ever sees these labels. We dropped 11
 issues where a patch was missing and 31 where the two patches were identical. That left 458 issues: 106 with exactly one
-correct candidate, 177 with both correct and 175 with neither. The candidate order is fixed and does not depend on the
-labels, because C1 is always the patch with the lower SHA-256 hash. Patches from three other systems, SWE-agent with
+correct candidate, 177 with both correct and 175 with neither. The candidate order is fixed and does not depend on the labels, since C1 is always the patch with the lower SHA-256 hash. Patches from three other systems, SWE-agent with
 Claude 3.7 Sonnet \citep{yang2024sweagent}, AutoCodeRover v2.1 and Moatless with Claude 4 Sonnet, are used only as
-voters in the voting baselines. We could not include CodeMonkeys' own patches, because they are not among the public submissions for SWE-bench
+voters in the voting baselines. We could not include CodeMonkeys' own patches, since they are not among the public submissions for SWE-bench
 Verified and we could not find another public copy.
 With a fixed random seed we drew a 24-issue pilot and a separate 60-issue held-out set.
 The pilot has 12, 6 and 6 issues with one, two and zero correct candidates, and the held-out set has 36, 12 and 12.
@@ -368,7 +367,7 @@ We also ran Sonnet on every decisive issue of two other pairs of systems, SWE-ag
 OpenHands and Moatless (114 issues). Here B2 did better than P. On the first pair B2 was right 97 times and P 92 times,
 and on the second 92 and 85 times. Over the 222 issues, P won 3 of the issues where they disagreed and lost 15 (sign
 test $p=0.008$). B1 was right 171 times, SIM 135 times and B0 98 times. The failure analysis shows why. On the first
-pair, P's tests more often failed to tell the patches apart (13 issues against 7 for B2), because P leaves out the
+pair, P's tests more often failed to tell the patches apart (13 issues against 7 for B2), since P leaves out the
 differences it marks as ambiguous. On the second pair, the reviewer withheld more of P's deciding tests (13 against 8),
 and a few of P's tests pointed to the wrong patch (6 against 2). The 24-issue pilot, which we used to check the pipeline before freezing it, is described in
 Appendix~\ref{app:models}.
@@ -445,7 +444,7 @@ tokens per issue.}
 \rule{\linewidth}{0.4pt}
 \caption{This is a worked example from the held-out issue \texttt{django-11333} with Sonnet 5.5. C1 is the Agentless patch, which
 is wrong, and C2 is the OpenHands patch, which is correct. P and B2 both test the behavior that tells the patches apart.
-Only P's test gets past the blind reviewer, because P explains the expected value with what the original code was meant
+Only P's test gets past the blind reviewer, since P explains the expected value with what the original code was meant
 to do.}
 \label{fig:example}
 \end{figure*}
@@ -469,9 +468,9 @@ real fix does not meet. Across all Sonnet runs, 94.8\% of B1's admitted tests pa
 difference from B2 is small and the 95\% intervals overlap (96.1\% to 98.1\% against 95.0\% to 97.2\%). The reviewer does
 remove wrong tests. Of the tests it withheld, only 79.6\% of B1's, 89.7\% of B2's and 91.3\% of P's passed on the
 developer's fix. Neither the reviewer's filtering nor P's slightly more accurate expected values
-turn into better choices, because a wrong expected value on one candidate is rare and a
+turn into better choices, since a wrong expected value on one candidate is rare and a
 missing deciding test is common. The open models' tests passed on the developer's fix much less often (for example
-59\% to 63\% of Qwen's admitted tests), mostly because many of them crash.
+59\% to 63\% of Qwen's admitted tests). Most of this gap comes from tests that crash.
 
 \para{RQ3: why choices go wrong.}
 We sorted every wrong choice on a decisive issue by its cause (Figure~\ref{fig:failures}). With Sonnet, most of B2's and
@@ -496,7 +495,7 @@ In \texttt{django-11333}, the issue asks that \texttt{get\_resolver(None)} and
 \texttt{get\_resolver(settings.ROOT\_URLCONF)} return the same cached resolver. The Agentless patch (C1, wrong according
 to the hidden tests) removes \texttt{@lru\_cache} from \texttt{get\_resolver}. But \texttt{clear\_url\_caches()} still
 calls \texttt{get\_resolver.cache\_clear()}, so clearing the URL caches now raises an \texttt{AttributeError}. B2 wrote a
-test that calls \texttt{clear\_url\_caches()}, but the reviewer withheld it because ``the issue does not specify it.''
+test that calls \texttt{clear\_url\_caches()}, but the reviewer withheld it with the reason ``the issue does not specify it.''
 With no test left that told the candidates apart, B2 chose C1. P listed exactly this difference in its analysis and
 justified the expected value from the original code: ``\texttt{clear\_url\_caches()} is an existing public function
 whose contract is to clear the URL caches \ldots\ The issue does not ask to break it.'' The reviewer admitted P's test.
@@ -508,7 +507,7 @@ The test crashed on C1 and passed on C2, and P chose correctly. This is the case
 
 \subsection{Other models, pairs and pools}
 Appendix~\ref{app:models} gives the details of these extra checks. With three open-weights models
-(Qwen3-Coder-30B, Devstral-Small and gpt-oss-120b) the choices stay near chance, mostly because their tests do not run.
+(Qwen3-Coder-30B, Devstral-Small and gpt-oss-120b) the choices stay near chance. The main reason is that their tests do not run.
 Over 408 decisive Qwen issues from four pairs of systems, P and
 B2 split their disagreements 16 to 13 ($p=0.71$). Pooled over all 796 issue-runs, P was 0.6 points behind B2 (95\% CI
 $-2.6$ to $+1.4$). Lower token caps, repeated runs and choosing among five candidates gave the same result.
@@ -532,8 +531,7 @@ correctly 85\% of the time over 316 issues, 40 points above choosing C1 and 6 po
 patches. So the gain comes from aiming the tests at where the patches disagree. Writing out justified expected values
 did not add to this, and on the largest test set it cost correct choices. Justified tests were right 81\% of the time. On
 the held-out set alone the three LLM methods were within two issues of each other. Most of the gap comes from the two
-other pairs, where P wrote fewer tests that told the patches apart. Two other things mattered more. One is whether the tests run, since the weaker models lose
-most of the gain because their tests crash. The other is how strictly the tests are filtered. The blind reviewer
+other pairs, where P wrote fewer tests that told the patches apart. Two other things mattered more. One is whether the tests run, since the weaker models lose most of the gain when their tests crash. The other is how strictly the tests are filtered. The blind reviewer
 withholds the tests that tell the candidates apart more often than other tests, which costs correct choices, but it also
 stops correct patches from being rejected. Justified expected values help in the cases where they get a deciding test past
 this filter (Figure~\ref{fig:example}), but these cases are rare, and the same caution makes P skip other deciding tests.
@@ -609,7 +607,7 @@ public: SWE-bench Verified, the SWE-bench experiments repository with its public
 images. The Sonnet calls ran on a Claude Pro subscription, and the open models ran on university GPUs (vLLM on up to
 four H100s). In total the study made 14,300 model calls with 105.7 million tokens. Of these, 6,949 calls and 60.3 million tokens
 were Sonnet, and the rest were Qwen (5,965 calls), gpt-oss (882) and Devstral (504). A Sonnet issue took a
-median of 126 seconds for all three methods. Open-model issues took longer because many issues shared each model server. \texttt{python scripts/demo\_issue.py} replays one recorded issue (by default
+median of 126 seconds for all three methods. Open-model issues took longer, since many issues shared each model server. \texttt{python scripts/demo\_issue.py} replays one recorded issue (by default
 the example in Figure~\ref{fig:example}): each method's tests, the reviewer's decisions, the results on both candidates
 and the choice, with no model calls. We reuse the SWE-bench evaluation harness and images (and Epoch AI's rebuild of
 the images), the public submissions in the SWE-bench experiments repository, and the patch-comparison pipeline
@@ -746,8 +744,7 @@ All (with pilot)        & 408 & 192 & 244 & 240 & 231 & 234 & 16--13 \\
 \para{All models pooled.}
 We pooled every decisive issue run by any model, which gives 796 issue-runs over 408 different issues and four pairs of
 systems. P was right on 28 issue-runs where B2 was wrong, and B2 was right on 33 where P was wrong (sign test
-$p=0.61$). The pooled difference is $-0.6$ points. Its 95\% interval, from a bootstrap that resamples whole issues
-because several models ran the same issue, is $-2.6$ to $+1.4$. P does not choose better than B2 in this pooled data either.
+$p=0.61$). The pooled difference is $-0.6$ points. Its 95\% interval, from a bootstrap that resamples whole issues, since several models ran the same issue, is $-2.6$ to $+1.4$. P does not choose better than B2 in this pooled data either.
 
 \para{Run-to-run variation and budget.}
 To see how much of a one- or two-issue gap is noise, we ran Qwen on the held-out set three separate times at
@@ -789,8 +786,7 @@ on the recorded runs after seeing the held-out results.
 Choose with the admitted tests as before, but when they tie, use the behavior vote instead of choosing C1. This keeps the
 reviewer's protection for correct patches. On the Sonnet held-out issues it raised B2 from 28 to 32 and P from 29 to 32
 out of 36, close to the 33 that B2 reached without a reviewer. It also helped every open model. Pooled over 408 Qwen
-issues, B2 went from 231 to 236 and P from 234 to 238. With gpt-oss, P went from 22 to 24 of 36. Because we designed this
-rule after seeing the held-out results, we tested it on the Sonnet runs for the two new pairs, which finished
+issues, B2 went from 231 to 236 and P from 234 to 238. With gpt-oss, P went from 22 to 24 of 36. Since we designed this rule after seeing the held-out results, we tested it on the Sonnet runs for the two new pairs, which finished
 afterwards. There it did not help B2 (189 before and after), but it helped P (177 to 185) and B1 (171 to 176). The
 vote is a useful tie-breaker when the tests often tie, but it is not a general improvement.
 
@@ -825,7 +821,7 @@ no method caught more than 2. On seeded faults the
 methods are close, and the tests rarely check the edge values where a boundary mistake would show.
 
 \para{Boundary-value tests.}
-Because the tests almost never caught a fault that moves a boundary, we added one more method after seeing the seeded-fault
+Since the tests almost never caught a fault that moves a boundary, we added one more method after seeing the seeded-fault
 results. BND is B2 with one extra instruction: for every comparison, threshold, index, length check or numeric constant
 that either candidate adds or changes, test the values just below, at and just above the boundary, and empty, zero or
 None inputs. Everything else matches B2. We wrote down the plan before running it (\texttt{data/bnd\_plan.md}) and ran
