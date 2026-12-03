@@ -613,11 +613,11 @@ public: SWE-bench Verified, the SWE-bench experiments repository with its public
 images. The Sonnet calls ran on a Claude Pro subscription, and the open models ran on university GPUs (vLLM on up to
 four H100s). In total the study made 14,300 model calls with 105.7 million tokens. Of these, 6,949 calls and 60.3 million tokens
 were Sonnet, and the rest were Qwen (5,965 calls), gpt-oss (882) and Devstral (504). A Sonnet issue took a
-median of 126 seconds for all three methods. \texttt{python scripts/demo\_issue.py} replays one recorded issue (by default
+median of 126 seconds for all three methods. Open-model issues took longer because many issues shared each model server. \texttt{python scripts/demo\_issue.py} replays one recorded issue (by default
 the example in Figure~\ref{fig:example}): each method's tests, the reviewer's decisions, the results on both candidates
 and the pick, with no model calls. We reuse the SWE-bench evaluation harness and images (and Epoch AI's rebuild of
 the images), the public submissions in the SWE-bench experiments repository, and the patch-comparison pipeline
-Taehyun Yang built earlier in the project. All are cited above or released with this report. Open-model issues took longer because many issues shared each model server.
+Taehyun Yang built earlier in the project. All are cited above or released with this report.
 
 \bibliographystyle{icml2027}
 \bibliography{references}
