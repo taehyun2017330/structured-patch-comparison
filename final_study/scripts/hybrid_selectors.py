@@ -1,11 +1,12 @@
 """Exploratory selectors built from recorded executions (no new runs): tests first, behavioral vote when the
 tests tie; and majority over the three LLM arms' picks. Evaluated on decisive issues."""
 import json, pathlib, sys
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1])); import paths as _P
 HERE = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 from analyze import select_tests, select_vote
 
-RUNS = pathlib.Path("/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs")
+RUNS = _P.RUNS
 GROUPS = {"sonnet_heldout": ["heldout"], "qwen_all": ["heldout_qwen", "pilot_qwen", "ext_qwen", "pair2_qwen", "pair3_qwen", "pair4_qwen"],
           "devstral_heldout": ["heldout_devstral-small"], "gptoss_heldout": ["heldout_gpt-oss-120b"]}
 

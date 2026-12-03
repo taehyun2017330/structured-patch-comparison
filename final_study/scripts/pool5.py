@@ -9,12 +9,13 @@ does not raise the same non-assertion error on every patch. Selectors:
   first       : pool order (C1)
 Reported on issues where 1-4 of the 5 patches are correct (selection can matter)."""
 import collections, difflib, json, pathlib, re, sys
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1])); import paths as _P
 HERE = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 from analyze import sig
 
-RUNS = pathlib.Path("/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs")
-EXP = pathlib.Path("/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/data/experiments/evaluation/verified")
+RUNS = _P.RUNS
+EXP = _P.EXPERIMENTS
 RES = {d.name: set(json.loads((d / "results" / "results.json").read_text())["resolved"])
        for d in EXP.iterdir() if (d / "results" / "results.json").exists()}
 CASEFILES = {"": HERE / "data" / "cases.jsonl", "pair2": HERE / "data" / "cases_pair2.jsonl",

@@ -1,7 +1,8 @@
 """Run a split with N parallel issue workers; writes results/progress.json after each issue."""
 import concurrent.futures as cf, json, pathlib, subprocess, sys, time
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[0])); import paths as _P
 HERE = pathlib.Path(__file__).resolve().parent
-RUNS = pathlib.Path("/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs")
+RUNS = _P.RUNS
 split, workers = sys.argv[1], int(sys.argv[2])  # split = output dir name under runs/
 if len(sys.argv) > 3:  # explicit id list (e.g. data/ext_ids.txt)
     ids = [l.strip() for l in open(sys.argv[3]) if l.strip()]

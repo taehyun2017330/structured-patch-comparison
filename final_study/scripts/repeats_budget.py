@@ -1,9 +1,10 @@
 """Run-to-run variation (Qwen, 3 independent runs of held-out) and token-budget sweep (20k/35k/60k)."""
 import json, pathlib, sys, itertools
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1])); import paths as _P
 HERE = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 from analyze import select_tests
-RUNS = pathlib.Path("/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs")
+RUNS = _P.RUNS
 
 
 def picks(split):

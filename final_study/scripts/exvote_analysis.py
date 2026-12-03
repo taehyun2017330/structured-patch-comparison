@@ -4,8 +4,9 @@
            matches it on more tests (ties -> C1)
 Also reports how often existing tests separate the candidates at all."""
 import json, pathlib
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1])); import paths as _P
 HERE = pathlib.Path(__file__).resolve().parents[1]
-R = pathlib.Path("/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs/exvote")
+R = (_P.RUNS / "exvote")
 heldout = {l.strip() for l in open(HERE / "data" / "heldout_ids.txt") if l.strip()}
 rows = []
 for f in sorted(R.glob("*/exvote.json")):

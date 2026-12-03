@@ -1,10 +1,11 @@
 """Re-run recorded final tests of issues originally executed on the official Docker Hub image on Epoch AI's GHCR
 rebuild, and compare per-test outcomes (orig, C1, C2). No model calls."""
 import json, pathlib, sys, random
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1])); import paths as _P
 HERE = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 import run_issue as RI
-R = pathlib.Path("/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs/heldout")
+R = (_P.RUNS / "heldout")
 cases = {json.loads(l)["instance_id"]: json.loads(l) for l in open(HERE / "data" / "cases.jsonl")}
 done = [f for f in sorted(R.glob("*/result.json")) if "ghcr" not in json.loads(f.read_text()).get("image", "")]
 random.Random(7).shuffle(done)

@@ -3,11 +3,12 @@ COV: correct picks on decisive Sonnet issues, next to B1/B2/P on the same issues
 Seeded: share of compiling mutants caught by each arm's admitted tests that pass on the developer fix.
 Writes results/cov_seeded.json. With ARM=BND it does the same for the boundary-value arm (results/bnd_seeded.json)."""
 import collections, glob, json, os, pathlib, sys
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1])); import paths as _P
 HERE = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 from analyze import select_tests, usable_tests
 
-R = "/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs"
+R = str(_P.RUNS)
 X = os.environ.get("ARM", "COV"); x = X.lower()
 PAIRS = {f"heldout_{x}": "heldout", f"pair3_{x}": "pair3_sonnet", f"pair4_{x}": "pair4_sonnet"}
 BOUNDARY = {"<=", ">=", "(?<![<>=!])<(?![<=])", "(?<![<>=!-])>(?![>=])"}

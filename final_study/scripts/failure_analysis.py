@@ -9,12 +9,13 @@ Categories for a wrong pick (exactly one candidate correct):
 Also: cost (tokens) per correct pick, per arm and split.
 """
 import collections, json, pathlib, sys
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1])); import paths as _P
 
 HERE = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 from analyze import usable_tests, select_tests  # noqa
 
-RUNS = pathlib.Path("/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs")
+RUNS = _P.RUNS
 SPLITS = ["heldout", "pair3_sonnet", "pair4_sonnet", "heldout_qwen", "heldout_devstral-small", "heldout_gpt-oss-120b",
           "ext_qwen", "pair2_qwen", "pair3_qwen", "pair4_qwen"]
 ARMS = ["B1", "B2", "P"]

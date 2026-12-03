@@ -6,9 +6,10 @@ SWE-agent, AutoCodeRover, Moatless. Labels = official per-patch SWE-bench report
 (hidden FAIL_TO_PASS + PASS_TO_PASS). Labels are never shown to any generator/reviewer.
 """
 import hashlib, json, os, pathlib, random, re
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1])); import paths as _P
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-PATCHES = pathlib.Path("/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/data/patches")
+PATCHES = _P.PATCHES
 AGL, OH = "20241202_agentless-1.5_claude-3.5-sonnet-20241022", "20241029_OpenHands-CodeAct-2.1-sonnet-20241022"
 SWA, ACR, MOA = ("20250225_sweagent_claude-3-7-sonnet", "20250122_autocoderover-v2.1-claude-3-5-sonnet-20241022",
                  "20250611_moatless_claude-4-sonnet-20250514")

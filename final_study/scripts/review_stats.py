@@ -1,9 +1,10 @@
 """Numbers added in response to reviewer-style feedback: image provenance, paired-difference CIs, no-review
 ablation (incl. harmful rejection), P's analysis contents (RQ1), time and call accounting."""
 import json, glob, math, collections, re, sys, pathlib
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1])); import paths as _P
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from analyze import usable_tests
-R = '/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs'
+R = str(_P.RUNS)
 out = {}
 img = {}
 for sp in ['pilot', 'heldout', 'ext', 'heldout_qwen', 'pilot_qwen', 'ext_qwen', 'pair2_qwen', 'pair3_qwen', 'pair4_qwen',

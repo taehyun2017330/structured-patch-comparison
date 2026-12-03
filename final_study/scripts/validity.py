@@ -2,8 +2,9 @@
 fix has an expected value the fix does not satisfy. Reports, per generator and arm, the share of admitted and of
 withheld tests that pass on the developer fix, counting only tests that ran to a verdict there."""
 import json, glob, collections, math, pathlib
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1])); import paths as _P
 HERE = pathlib.Path(__file__).resolve().parents[1]
-R = "/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs"
+R = str(_P.RUNS)
 GEN = {"Sonnet": ["pilot", "heldout", "ext", "heldout_r2", "heldout_r3", "pair3_sonnet", "pair4_sonnet"],
        "Qwen": ["pilot_qwen", "heldout_qwen", "ext_qwen", "pair2_qwen", "pair3_qwen", "pair4_qwen"],
        "Devstral": ["heldout_devstral-small"], "gpt-oss": ["heldout_gpt-oss-120b"]}

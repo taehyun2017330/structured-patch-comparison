@@ -3,10 +3,11 @@ Selection: candidate with the fewest failing admitted usable tests, ties go to p
 Compared with the same model's pair-mode tests reused on five patches (scripts/pool5.py logic) on the same issues.
 Labels from the official results.json lists."""
 import json, pathlib, sys
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1])); import paths as _P
 HERE = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
-RUNS = pathlib.Path("/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs")
-EXP = pathlib.Path("/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/data/experiments/evaluation/verified")
+RUNS = _P.RUNS
+EXP = _P.EXPERIMENTS
 CASES = {json.loads(l)["instance_id"]: json.loads(l) for l in open(HERE / "data" / "cases.jsonl")}
 RES = {}
 BAD = {"error", "collect_error", "timeout", "crash", "apply_error"}

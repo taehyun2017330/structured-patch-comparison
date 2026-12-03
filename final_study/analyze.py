@@ -12,10 +12,11 @@ VOTE-A (expectation-free): run A's generated inputs on the 3 other systems' patc
 B0: C1. SIM: patch-consensus (computed in scripts/a1_static_baselines.py, re-derived here).
 """
 import json, math, pathlib, sys, collections
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[0])); import paths as _P
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "scripts"))
-RUNS = pathlib.Path("/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs")
+RUNS = _P.RUNS
 ARMS = ["B1", "B2", "P"]
 SPLITS = ["pilot", "heldout", "ext", "pilot_qwen", "heldout_qwen", "ext_qwen", "pair2_qwen", "pair3_qwen", "pair4_qwen",
           "heldout_gpt-oss-120b", "heldout_devstral-small", "heldout_qwen_r2", "heldout_qwen_r3",

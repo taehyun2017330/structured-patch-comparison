@@ -4,9 +4,9 @@ Uses official SWE-bench Verified resolved lists (SWE-bench/experiments) only.
 No model calls. Outputs final_study/results/a0_headroom.json.
 """
 import json, itertools, pathlib, statistics, sys
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1])); import paths as _P
 
-EXP = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else
-                   "/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/data/experiments/evaluation/verified")
+EXP = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else _P.EXPERIMENTS)
 OUT = pathlib.Path(__file__).resolve().parents[1] / "results" / "a0_headroom.json"
 VERIFIED = [json.loads(l)["instance_id"] for l in
             open(pathlib.Path(__file__).resolve().parents[1] / "data" / "swebench_verified.jsonl")]

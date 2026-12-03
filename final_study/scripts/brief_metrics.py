@@ -5,11 +5,12 @@
   (d) stability: run-to-run disagreement on repeated tests, execution errors, ties and fallbacks
 A patch is "rejected" by an arm when it fails at least one of the arm's admitted, usable tests."""
 import json, glob, pathlib, sys, collections
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1])); import paths as _P
 HERE = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 from analyze import usable_tests, select_tests
 
-R = "/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs"
+R = str(_P.RUNS)
 SON = ["heldout", "ext", "pair3_sonnet", "pair4_sonnet"]
 ARMS = ["B1", "B2", "P"]
 

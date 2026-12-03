@@ -2,6 +2,7 @@
 Score = similarity of changed lines to the developer (gold) patch vs to each candidate. High gold similarity with no
 code context suggests memorization. Evaluation-only; uses the same subscription-only CLI path as the main study."""
 import concurrent.futures as cf, difflib, json, pathlib, re, subprocess, sys
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1])); import paths as _P
 HERE = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 import run_issue as RI
@@ -26,7 +27,7 @@ cases = {json.loads(l)["instance_id"]: json.loads(l) for l in open(HERE / "data"
 inst = {json.loads(l)["instance_id"]: json.loads(l) for l in open(HERE / "data" / "swebench_verified.jsonl")}
 ids = [i.strip() for i in open(HERE / "data" / "heldout_ids.txt") if i.strip() and cases[i.strip()]["n_correct"] == 1]
 RI.assert_subscription()
-out_dir = pathlib.Path("/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs/contamination")
+out_dir = (_P.RUNS / "contamination")
 out_dir.mkdir(parents=True, exist_ok=True)
 
 

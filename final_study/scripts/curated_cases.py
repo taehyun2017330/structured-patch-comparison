@@ -3,12 +3,13 @@ succeeded or failed, taken mechanically from the recorded runs. Writes results/c
 (results/curated_cases.tex) for the report appendix. Selection is deterministic: issues sorted by id, then up to
 MAX per pattern of (B1, B2, P) correctness."""
 import collections, json, pathlib, sys
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1])); import paths as _P
 HERE = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE / "scripts"))
 from analyze import select_tests, usable_tests
 from failure_analysis import categorize, sep, favors
 
-R = pathlib.Path("/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs")
+R = _P.RUNS
 SPLITS = ["heldout", "pair3_sonnet", "pair4_sonnet"]
 ARMS = ["B1", "B2", "P"]
 MAX = 3
