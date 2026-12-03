@@ -92,6 +92,30 @@ scripts read only the recorded runs.
 | Image equivalence (containers) | `python scripts/image_equivalence.py` | `results/image_equivalence.json` |
 | All figures | `python scripts/figures.py <out_dir>` | `fig_*.pdf` |
 
-Runs: `run_batch.py <split> <workers> [ids]` (this node) or `slurm/issue_worker2.sbatch` with a task list
-(`outdir|cases|instance_id` per line; claim-based, so any number of workers can share a list). Model servers:
-`slurm/model_server.sbatch`. Pre-registration: `PREREGISTRATION.md` (commit `b620b3a`).
+## Run new experiments (model calls and containers)
+
+Reproducing the report needs only the records. New runs need more:
+
+1. **Linux with rootless podman**, about 10 GB of free disk per parallel issue for the SWE-bench images, which are
+   pulled on first use (`swebench/sweb.eval.x86_64.<instance>`). Set `SEL_PODROOT` to a writable folder for podman's storage.
+2. **Python 3.11** with `pip install -r requirements.txt`. The pipeline itself uses only the standard library.
+3. **A model.** For Claude, install the `claude` CLI and run `claude auth login` with a claude.ai subscription.
+   `run_issue.py` refuses to start if the login is an API key, so it never spends money by accident. For an open model,
+   start an OpenAI-compatible server (for example `vllm serve Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8 --max-model-len 65536`),
+   write its base URL to a file, and set `SEL_BACKEND=openai SEL_MODEL=<served name> SEL_OPENAI_BASE_FILE=<that file>`.
+4. **The candidate pairs.** `data/cases.jsonl` comes in the records archive. `python scripts/build_cases.py` rebuilds it from
+   the SWE-bench Verified dataset and the public submissions' patches, which are also in the archive.
+
+Then run one issue, or a whole split:
+
+```bash
+python run_issue.py django__django-11333 runs/try/django__django-11333   # one issue, writes result.json and llm_calls.jsonl
+python run_batch.py heldout 4                                          # the 60 held-out issues, 4 at a time
+SEL_ARMS=BND python run_issue.py <instance_id> runs/try_bnd/<instance_id>  # only one extra method
+python analyze.py                                                      # then the scripts above
+```
+
+A Sonnet issue takes about two minutes for the three methods. On a Slurm cluster, `slurm/issue_worker2.sbatch` runs a task
+list (`outdir|cases|instance_id` per line, set `TASKS`, `K`, `N`, `PAR`) and `slurm/model_server.sbatch` starts a vLLM
+server. Both contain our cluster's paths, which you need to change. The pre-registration is `PREREGISTRATION.md`,
+committed in `b620b3a` before the held-out runs.
