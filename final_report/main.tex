@@ -136,7 +136,7 @@ choosing the right assertion is an instance of the test oracle problem \citep{ba
 \section{Methodology}
 \para{Pipeline.}
 The three LLM methods go through the same five stages and differ only in what the model is shown
-(Figure~\ref{fig:method}). We call the two candidate patches C1 and C2. Section~\ref{sec:setup} explains how the order is
+(Figure~\ref{fig:method}). Appendix~\ref{app:overview} shows the full pipeline and the data split. We call the two candidate patches C1 and C2. Section~\ref{sec:setup} explains how the order is
 fixed.
 
 \begin{figure*}[t]
@@ -625,6 +625,32 @@ Taehyun Yang built earlier in the project. All are cited above or released with 
 
 \onecolumn
 \appendix
+\section{Pipeline and Evaluation Overview}\label{app:overview}
+Figures~\ref{fig:workflow} and~\ref{fig:evaluation} give an overview of the pipeline and of the evaluation. They were
+drawn for the final presentation.
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figs/fig_workflow.png}
+\caption{This figure shows the full design of the pipeline. In (a), the model compares the two patches and writes a
+record for each difference in behavior, with evidence quoted from the issue or the original code. Differences without
+evidence are left untested. In (b), the model writes one test per record, and a reviewer that sees neither patch admits
+or rejects each test. In (c), every admitted test runs twice on each patch, and the patch with fewer failures is
+selected. The final study used a simpler version of P without the six kinds of difference, the automatic check that
+quotes match the source, and the check that a test reaches the changed code.}
+\label{fig:workflow}
+\end{figure*}
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figs/fig_evaluation.png}
+\caption{This figure gives an overview of the evaluation for the main pair of systems. Of the 458 pairs, 106 have
+exactly one correct patch under the official hidden tests, which no method sees. We used 24 issues as a pilot and 60 as
+the pre-registered held-out set, which has 36 issues with exactly one correct patch. The baselines without a model are
+B0, EXTEST, EXVOTE and SIM. The three LLM methods share the same model, budget and reviewer.}
+\label{fig:evaluation}
+\end{figure*}
+
 \section{Curated Cases}
 The project brief asked for a set of cases that explains where the tests succeed and fail. Among the 258 decisive
 Sonnet issues in the held-out set and the two new pairs, the three methods disagree or all pick wrong on 73. All three
