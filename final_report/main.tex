@@ -613,7 +613,9 @@ The code, prompts and pre-registration are on the \texttt{final-study} branch of
 \url{https://github.com/taehyun2017330/structured-patch-comparison}. Every per-issue record (prompts, responses, token
 usage, reviews and test results) is in \texttt{records.tar.zst}, a 27~MB asset of the repository's
 \texttt{final-study-records-final} release. The file
-\texttt{final\_study/README.md} explains how to unpack it and gives the command that produces each table and figure.
+\texttt{final\_study/README.md} explains how to unpack it, lists every run setting (model, token cap, number of tests,
+repeats and timeouts) and the dependencies (Python 3.11 and matplotlib), and gives the command that produces each
+table and figure.
 We checked this on a fresh clone: every analysis script runs and reproduces the committed results. All data sources are
 public: SWE-bench Verified, the SWE-bench experiments repository with its public submission logs, and the evaluation
 images. The Sonnet calls ran on a Claude Pro subscription, and the open models ran on university GPUs (vLLM on up to
@@ -835,7 +837,6 @@ issues, the two runs never disagreed. Between 9\% and 11\% of the runs ended in 
 
 
 \section{Team Contributions}
-% Draft. Each member should edit their own entry.
 \textbf{Tanushree Banerjee} led the final study. She moved the study from one
 hand-picked issue to real patches from several repair systems, grouped by how many patches pass the hidden tests, and
 set up the pilot, the held-out set and the pre-registered metric. She built the larger execution pipeline (SWE-bench
