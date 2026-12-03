@@ -5,8 +5,8 @@ import json, glob, collections, math, pathlib
 import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1])); import paths as _P
 HERE = pathlib.Path(__file__).resolve().parents[1]
 R = str(_P.RUNS)
-GEN = {"Sonnet": ["pilot", "heldout", "ext", "heldout_r2", "heldout_r3", "pair3_sonnet", "pair4_sonnet"],
-       "Qwen": ["pilot_qwen", "heldout_qwen", "ext_qwen", "pair2_qwen", "pair3_qwen", "pair4_qwen"],
+GEN = {"Sonnet": ["heldout", "ext", "heldout_r2", "heldout_r3", "pair3_sonnet", "pair4_sonnet"],
+       "Qwen": ["heldout_qwen", "ext_qwen", "pair2_qwen", "pair3_qwen", "pair4_qwen"],
        "Devstral": ["heldout_devstral-small"], "gpt-oss": ["heldout_gpt-oss-120b"]}
 BAD = {"collect_error", "timeout", "crash", "apply_error", None}
 

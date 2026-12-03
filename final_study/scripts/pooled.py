@@ -5,7 +5,7 @@ import json, math, pathlib, random, collections
 HERE = pathlib.Path(__file__).resolve().parents[1]
 o = json.loads((HERE / "results" / "selection_results.json").read_text())
 GEN = {"heldout": "Sonnet", "ext": "Sonnet", "pair3_sonnet": "Sonnet", "pair4_sonnet": "Sonnet",
-       "heldout_qwen": "Qwen", "pilot_qwen": "Qwen", "ext_qwen": "Qwen", "pair2_qwen": "Qwen", "pair3_qwen": "Qwen", "pair4_qwen": "Qwen",
+       "heldout_qwen": "Qwen", "ext_qwen": "Qwen", "pair2_qwen": "Qwen", "pair3_qwen": "Qwen", "pair4_qwen": "Qwen",
        "heldout_devstral-small": "Devstral", "heldout_gpt-oss-120b": "gpt-oss"}
 rows = [r for r in o["rows"] if r["split"] in GEN and r["n_correct"] == 1]
 def pairkey(sp): return sp.split("_")[0] if sp.startswith("pair") else "pair1"

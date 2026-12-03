@@ -1,16 +1,16 @@
 {
- "issue_runs": 796,
- "distinct_issues": 408,
- "P_minus_B2_pts": -0.63,
+ "issue_runs": 784,
+ "distinct_issues": 396,
+ "P_minus_B2_pts": -0.77,
  "ci95_cluster_bootstrap": [
-  -2.57,
-  1.38
+  -2.72,
+  1.17
  ],
  "discordant": [
-  28,
+  27,
   33
  ],
- "p_sign": 0.609,
+ "p_sign": 0.519,
  "per_generator": {
   "Sonnet": {
    "n": 316,
@@ -18,9 +18,9 @@
    "B2": 269
   },
   "Qwen": {
-   "n": 408,
-   "P": 234,
-   "B2": 231
+   "n": 396,
+   "P": 224,
+   "B2": 222
   },
   "gpt-oss": {
    "n": 36,
