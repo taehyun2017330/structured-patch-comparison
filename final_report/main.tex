@@ -52,14 +52,14 @@
 When two LLM repair agents write different patches for the same GitHub issue and both pass the existing tests, a
 developer has to pick one without a reference fix. We asked whether tests written from the differences between the two
 patches, with each expected value justified by the issue or the original code (arm P), pick the correct patch more
-often than tests from a model that simply sees both patches (arm B2). We used real Agentless and OpenHands submissions
+often than tests from a model that sees both patches (arm B2). We used real Agentless and OpenHands submissions
 to SWE-bench Verified and scored every pick with the official hidden tests. The choice matters on only about one issue
 in five, because on the rest both patches are right or both are wrong. In a pre-registered comparison on 36 held-out
 issues where exactly one patch is correct, P picked correctly 29 times and B2 28 times (95\% CI for the difference
 $-7.6$ to $+13.5$ points), against 18 for always picking the first patch. On two other pairs of systems B2 did better
 (189 against 177 of 222), and across three open-weights models and 796 issue-runs P was 0.6 points behind B2. Generated
-tests help when they run, but justified expected values do not lead to better picks. What matters more is whether the
-tests run and how strictly a reviewer filters them.
+tests help when they run, but justified expected values do not lead to better picks. Picks depended more on whether the tests ran and on
+how strictly a reviewer filtered them.
 \end{abstract}
 
 \section{Introduction}
@@ -262,7 +262,7 @@ Do simpler baselines do as well? & Sonnet, 36 held-out issues & First patch 18, 
 What does the reviewer do? & Sonnet, 36 held-out issues & Without it B2 gets 33, but correct patches are rejected two to four times as often \\
 How many wrong patches are rejected? & Sonnet, 340 wrong and 340 correct & Wrong: B1 64\%, B2 73\%, P 68\%. Correct: about 7\% for all \\
 Repositories not in the pilot? & Sonnet, 21 issues & B0 13, B1 17, B2 19, P 18 \\
-Coverage-driven tests? & Sonnet, 282 issues & \pt{pending, Wed Dec 2, 8:30pm} \\
+Coverage-driven tests? & Sonnet, 258 decisive issues & Worse than B2: COV 196, B2 217, P 206, B1 201 ($p<0.001$ against B2) \\
 Seeded faults? & 364 issues & \pt{pending, Wed Dec 2, 9:30pm} \\
 \bottomrule
 \end{tabularx}
@@ -624,7 +624,14 @@ B1 and B2 39 times each and P 41 times.
 The brief also asked for a coverage-driven baseline. In the COV arm, the model sees the same issue, code and two patches
 as B2, but its goal is to run every line that either patch adds or changes. After the first round it gets a coverage
 report, measured with a line tracer inside the container, that lists the changed lines no test ran. It has the same
-budget, reviewer and selection rule as the other arms. \pending{COV results on 282 Sonnet issues, ETA Wed Dec 2, 8:30pm}
+budget, reviewer and selection rule as the other arms. We ran COV on the same 282 Sonnet issues as the
+held-out set and the two new pairs. On the 258 decisive issues, COV picked correctly 196 times, against 217 for B2, 206
+for P, 201 for B1 and 116 for always picking C1. B2 beat COV on 24 of the 27 issues where they disagreed (sign test
+$p<0.001$). Against P and B1 the differences are small (17 losses and 7 wins against P, $p=0.06$, and 18 losses and 13
+wins against B1). On the 36 pre-registered held-out issues, COV got 28, the same as B2. COV's tests failed 61.0\% of
+the wrong patches and 8.2\% of the correct ones, so they reject fewer wrong patches than B2's tests (73.2\%) and
+slightly more correct ones. Tests written to run the changed code pick worse than tests written to find where the two
+patches behave differently.
 
 \para{Seeded faults.}
 Our candidates are natural faults. The brief also asked for seeded faults, so we made up to four small mutants of each
@@ -757,8 +764,10 @@ interpretation. The original pipeline, the proposal and the midterm report were 
 \emph{Models we studied.} Claude Sonnet 5.5 (\texttt{claude-sonnet-5-5}), Qwen3-Coder-30B-A3B-Instruct-FP8,
 Devstral-Small-2507 and gpt-oss-120b were the subjects of the experiments, not writing aids.
 \emph{Prompts and traces.} Every prompt, response, token count, review decision and test result from the experiments is
-saved per issue on the \texttt{final-study} branch and in the run archive. The authors keep the transcript of the
-assistant session. \pending{location of the archived Claude Code transcript}
+saved per issue on the \texttt{final-study} branch and in the run archive. The full transcript of the assistant session,
+including every instruction we gave it, is archived on the university cluster in the project's
+\texttt{final-study/transcripts} folder. It is not public because it contains personal account details, and we can
+share it with the course staff on request.
 \emph{Checking.} Every number in the tables and figures comes from scripts in the repository (\texttt{analyze.py} and
 \texttt{scripts/}) run on those records. \pending{authors: confirm you re-ran the scripts and checked each claim before
 submission}

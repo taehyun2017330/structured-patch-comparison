@@ -1,0 +1,4 @@
+/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs/heldout_cov|/fs/nexus-projects/Generative_Detection/workspace/courses/structured-patch-comparison/final_study/data/cases.jsonl|django__django-13033
+/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs/heldout_cov|/fs/nexus-projects/Generative_Detection/workspace/courses/structured-patch-comparison/final_study/data/cases.jsonl|matplotlib__matplotlib-26208
+/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs/pair4_cov|/fs/nexus-projects/Generative_Detection/workspace/courses/structured-patch-comparison/final_study/data/cases_pair4.jsonl|django__django-13810
+/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs/pair4_cov|/fs/nexus-projects/Generative_Detection/workspace/courses/structured-patch-comparison/final_study/data/cases_pair4.jsonl|django__django-16560

@@ -42,7 +42,8 @@
   "12:55 Validity: 97.2% of P's admitted Sonnet tests pass on the developer's fix, 96.2% for B2, 94.8% for B1. Withheld tests pass less often.",
   "12:55 Report and slides updated. No pending results remain.",
   "Dec 2, 7pm: added the brief's measures; launched the coverage-driven arm and the seeded-fault runs.",
-  "Dec 2, 7:15pm: report moved to the course ICML template. Curated cases and the SymPy explanation added."
+  "Dec 2, 7:15pm: report moved to the course ICML template. Curated cases and the SymPy explanation added.",
+  "Dec 2, 7:50pm: coverage-driven arm finished on all 282 issues. It picks worse than B2."
  ],
  "eta": {
   "pilot": "done",
@@ -131,15 +132,15 @@
   },
   {
    "item": "Brief: coverage-driven baseline (COV arm)",
-   "detail": "Same inputs and budget as B2, aims to run every changed line, gets a coverage report after round 1. 282 Sonnet issues.",
-   "status": "run",
-   "eta": "Wed Dec 2, 8:30pm"
+   "detail": "On 258 decisive Sonnet issues: COV 196, B2 217, P 206, B1 201, first patch 116. B2 beats COV 24 to 3 (p < 0.001).",
+   "status": "done",
+   "eta": ""
   },
   {
    "item": "Brief: seeded faults",
    "detail": "Up to 4 mutants of each developer fix. Which arms' tests catch them. 364 issues.",
    "status": "run",
-   "eta": "Wed Dec 2, 9:30pm"
+   "eta": "Wed Dec 2, 8:30pm"
   },
   {
    "item": "Brief: wrong and correct patches rejected, bugs per test",
