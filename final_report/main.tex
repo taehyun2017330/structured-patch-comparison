@@ -243,12 +243,20 @@ voters in the voting baselines. We could not include CodeMonkeys' own patches, s
 submissions for SWE-bench Verified and we could not find another public copy.
 
 \para{Test sets.}
-With a fixed random seed we drew a 24-issue pilot and a separate 60-issue held-out set from the main pair. The pilot has
-12, 6 and 6 issues with one, two and zero correct candidates, and the held-out set has 36, 12 and 12. We used the pilot
-to check the pipeline and then froze the protocol. With the frozen protocol we also ran Sonnet on two more sets. The \emph{extension set} is the other 58 issues of the main pair with one correct patch. The second set is every issue with one correct patch in two other pairs: SWE-agent and Agentless (108 issues), and OpenHands and Moatless (114 issues). For these pairs the voters are the three systems not
-in the pair. The held-out set, the extension set and the two other pairs give 316 \emph{test issues}, all with one correct patch.
-
-
+We used four sets of issues. We drew the pilot and the held-out set from the main pair with a fixed random seed.
+\begin{description}[leftmargin=1em,itemsep=1pt,topsep=2pt]
+\item[Pilot.] 24 issues: 12 with one correct candidate, 6 with two and 6 with none. We used it to check the pipeline
+before freezing the protocol, so we do not count it as evidence.
+\item[Held-out set.] 60 different issues: 36 with one correct candidate, 12 with two and 12 with none. It holds the
+pre-registered test. The issues with two or zero correct candidates show how often tests reject a correct patch.
+\item[Extension set.] The other 58 issues of the main pair with one correct candidate. It adds issues from the same pair
+of systems, since 36 issues give a wide interval.
+\item[Other pairs.] Every issue with one correct candidate in two more pairs: SWE-agent and Agentless (108 issues), and
+OpenHands and Moatless (114). They test whether the result holds when the candidates come from other systems. For these
+pairs the voters are the three systems not in the pair.
+\end{description}
+All but the pilot ran with the frozen protocol. Together they give 316 \emph{test issues} with one correct candidate,
+which we pool for the larger comparison.
 
 \para{Methods.}
 Table~\ref{tab:methods} lists every method. We planned BND and PALL in writing before
