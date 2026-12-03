@@ -159,3 +159,11 @@ Revise the module so that it executes more of the changed lines that are listed 
 broken tests. Do not change an expected value just to make a candidate pass. Return the complete revised module
 in one ```python block, or reply exactly KEEP if no change is needed.
 """
+
+# Ablation of P's skip rule: same analysis, but ambiguous differences are tested with a stated best guess.
+TASK_PALL = TASK_P.replace(
+    "If nothing determines it, mark it\n   AMBIGUOUS and do not test it.",
+    "If nothing determines it, mark it\n   AMBIGUOUS, say which behavior is more plausible and why, and test that behavior anyway.").replace(
+    "3. TESTS: write tests only for the justified scenarios, most decisive first.",
+    "3. TESTS: write tests for every difference, the justified ones first, then the ambiguous ones.")
+assert TASK_PALL != TASK_P and "test that behavior anyway" in TASK_PALL and "every difference" in TASK_PALL

@@ -402,10 +402,10 @@ def _main(iid, outdir):
             rec = {"arm": arm}
             base = issue_block + ("" if arm == "B1" else cand_block) + rules
             task = {"B1": PR.TASK_B1, "B2": PR.TASK_B2_N if POOL5 else PR.TASK_B2,
-                    "P": PR.TASK_P_N if POOL5 else PR.TASK_P, "COV": PR.TASK_COV, "BND": PR.TASK_BND}[arm]
+                    "P": PR.TASK_P_N if POOL5 else PR.TASK_P, "COV": PR.TASK_COV, "BND": PR.TASK_BND, "PALL": PR.TASK_PALL}[arm]
             r1 = llm(base + task, acct, f"{arm}.gen1", outdir)
             mod = extract(r1, "python")
-            if arm == "P":
+            if arm in ("P", "PALL"):
                 rec["analysis"] = extract(r1, "json")
             rec["module_r1"] = mod
             if mod and test_names(mod) and arm == "COV":

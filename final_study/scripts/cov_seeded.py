@@ -10,7 +10,7 @@ from analyze import select_tests, usable_tests
 
 R = str(_P.RUNS)
 X = os.environ.get("ARM", "COV"); x = X.lower()
-PAIRS = {f"heldout_{x}": "heldout", f"pair3_{x}": "pair3_sonnet", f"pair4_{x}": "pair4_sonnet"}
+PAIRS = {f"heldout_{x}": "heldout", f"ext_{x}": "ext", f"pair3_{x}": "pair3_sonnet", f"pair4_{x}": "pair4_sonnet"}
 BOUNDARY = {"<=", ">=", "(?<![<>=!])<(?![<=])", "(?<![<>=!-])>(?![>=])"}
 ARMS = ["B1", "B2", "P"]
 out = {"cov": {}, "seeded": {}}
