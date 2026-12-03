@@ -1,0 +1,170 @@
+{
+ "cov": {
+  "heldout": {
+   "decisive": 13,
+   "correct": {
+    "COV": 12,
+    "B0": 8,
+    "B1": 11,
+    "B2": 11,
+    "P": 12
+   },
+   "disagreements": {
+    "COV_vs_B2_win": 2,
+    "COV_vs_B1_win": 1,
+    "COV_vs_B2_loss": 1
+   }
+  },
+  "pair3_sonnet": {
+   "decisive": 40,
+   "correct": {
+    "COV": 34,
+    "B0": 19,
+    "B1": 32,
+    "B2": 36,
+    "P": 35
+   },
+   "disagreements": {
+    "COV_vs_B1_win": 2,
+    "COV_vs_P_win": 2,
+    "COV_vs_B2_loss": 3,
+    "COV_vs_P_loss": 3,
+    "COV_vs_B2_win": 1
+   }
+  },
+  "pair4_sonnet": {
+   "decisive": 43,
+   "correct": {
+    "COV": 34,
+    "B0": 22,
+    "B1": 36,
+    "B2": 37,
+    "P": 33
+   },
+   "disagreements": {
+    "COV_vs_P_win": 1,
+    "COV_vs_B1_loss": 3,
+    "COV_vs_B2_loss": 3,
+    "COV_vs_B1_win": 1
+   }
+  },
+  "all": {
+   "decisive": 96,
+   "correct": {
+    "B0": 49,
+    "B1": 79,
+    "B2": 84,
+    "P": 80,
+    "COV": 80
+   },
+   "disagreements": {
+    "COV_vs_B2_win": 3,
+    "COV_vs_B1_win": 4,
+    "COV_vs_B2_loss": 7,
+    "COV_vs_P_win": 3,
+    "COV_vs_P_loss": 3,
+    "COV_vs_B1_loss": 3
+   },
+   "sign_p": {
+    "B1": 1.0,
+    "B2": 0.34375,
+    "P": 1.0
+   },
+   "wrong_rejected_pct": 64.7,
+   "correct_rejected_pct": 8.3,
+   "median_tokens": 23905,
+   "issues": 105
+  }
+ },
+ "seeded": {
+  "issues": 59,
+  "mutants": 152,
+  "caught_pct": {
+   "B1": 60.5,
+   "B2": 63.2,
+   "P": 62.5,
+   "COV": 0.0,
+   "any": 68.4
+  },
+  "by_op": {
+   "\\bor\\b": {
+    "n": 5,
+    "B1": 4,
+    "B2": 5,
+    "P": 4,
+    "COV": 0
+   },
+   "(?<![\\w.])(\\d+)(?![\\w.])": {
+    "n": 21,
+    "B1": 17,
+    "B2": 17,
+    "P": 17,
+    "COV": 0
+   },
+   "\\bnot\\s+": {
+    "n": 9,
+    "B1": 7,
+    "B2": 7,
+    "P": 7,
+    "COV": 0
+   },
+   "delete-statement": {
+    "n": 69,
+    "B1": 46,
+    "B2": 46,
+    "P": 47,
+    "COV": 0
+   },
+   "\\band\\b": {
+    "n": 15,
+    "B1": 9,
+    "B2": 9,
+    "P": 9,
+    "COV": 0
+   },
+   "\\bTrue\\b": {
+    "n": 14,
+    "B1": 3,
+    "B2": 4,
+    "P": 4,
+    "COV": 0
+   },
+   "\\bFalse\\b": {
+    "n": 4,
+    "B1": 0,
+    "B2": 1,
+    "P": 1,
+    "COV": 0
+   },
+   "!=": {
+    "n": 3,
+    "B1": 2,
+    "B2": 1,
+    "P": 2,
+    "COV": 0
+   },
+   "==": {
+    "n": 7,
+    "B1": 4,
+    "B2": 6,
+    "P": 4,
+    "COV": 0
+   },
+   "(?<![<>=!-])>(?![>=])": {
+    "n": 1,
+    "B1": 0,
+    "B2": 0,
+    "P": 0,
+    "COV": 0
+   },
+   "<=": {
+    "n": 4,
+    "B1": 0,
+    "B2": 0,
+    "P": 0,
+    "COV": 0
+   }
+  },
+  "cov_issues_with_seeded": 0
+ }
+}
