@@ -157,7 +157,7 @@ someone asks.
 - **Does this work with more than two patches?** On 97 issues with five candidates, B1, B2 and P were right 80, 80 and
   79 times, against 42 for picking the first patch.
 - **What would you try next?** We already tried tests aimed at boundary values (BND). They picked about as well as B2,
-  208 against 213 of 253 issues. Whether they catch more planted boundary bugs is still running.
+  211 against 217 of 258 issues. Whether they catch more planted boundary bugs is still running.
 - **What does it cost?** With Sonnet, about two minutes per issue for all three methods, and roughly 22k to 27k tokens
   per method per issue.
 - **Is there a better tie-breaker?** If the tests tie, picking the patch most like other agents' patches gets B2 from 28

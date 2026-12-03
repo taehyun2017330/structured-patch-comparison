@@ -1,0 +1,5 @@
+/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs/seeded/pair3_bnd|/fs/nexus-projects/Generative_Detection/workspace/courses/structured-patch-comparison/final_study/data/cases.jsonl|matplotlib__matplotlib-14623
+/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs/seeded/pair3_bnd|/fs/nexus-projects/Generative_Detection/workspace/courses/structured-patch-comparison/final_study/data/cases.jsonl|pydata__xarray-3993
+/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs/seeded/pair3_bnd|/fs/nexus-projects/Generative_Detection/workspace/courses/structured-patch-comparison/final_study/data/cases.jsonl|sympy__sympy-24066
+/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs/seeded/pair4_bnd|/fs/nexus-projects/Generative_Detection/workspace/courses/structured-patch-comparison/final_study/data/cases.jsonl|sympy__sympy-13757
+/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs/seeded/pair4_bnd|/fs/nexus-projects/Generative_Detection/workspace/courses/structured-patch-comparison/final_study/data/cases.jsonl|sympy__sympy-15809
