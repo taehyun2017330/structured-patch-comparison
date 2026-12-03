@@ -21,6 +21,22 @@ Model: Claude Sonnet 5.5 via the `claude` CLI (no tools, custom system prompt). 
 are the official per-patch SWE-bench reports and are never shown to generators or the reviewer.
 Environment: conda env `patchsel` (Python 3.11).
 
+## Run settings
+
+These are the settings for every run in the report. Each can be changed with the environment variable shown.
+
+| Setting | Value | Where |
+|---|---|---|
+| Main model | Claude Sonnet 5.5 (`claude-sonnet-5-5`) through the `claude` CLI on a subscription login, no tools | `SEL_MODEL`, `run_issue.py` |
+| Open-weights models | Qwen3-Coder-30B-A3B-Instruct-FP8, Devstral-Small-2507, gpt-oss-120b, served with vLLM on H100s, temperature 0.2, 64k context | `slurm/model_server.sbatch` |
+| Token cap per method per issue | 60,000 (20k and 35k in the budget sweep) | `SEL_TOKEN_CAP` |
+| Tests per method | at most 3, one repair round after running them | `MAX_TESTS`, `run_issue.py` |
+| Test runs | each kept test runs twice on each candidate in a fresh process, 60 s timeout | `REPEATS`, `FN_TIMEOUT` |
+| Code context | up to 48,000 characters of the original code around every changed hunk | `CTX_CHARS` |
+| Methods | `B1`, `B2`, `P`, and the extra methods `COV`, `BND`, `PALL` | `SEL_ARMS`, `prompts.py` |
+| Execution | official `swebench/sweb.eval.x86_64.*` images in rootless podman | `container_runner.py` |
+| Splits | pilot 24, held-out 60 (`data/heldout_ids.txt`), extension and two more pairs | `data/`, `PREREGISTRATION.md` |
+
 ## Reproduce every number in the report
 
 ### From a fresh clone (no cluster access needed)
@@ -30,7 +46,7 @@ git clone -b final-study https://github.com/taehyun2017330/structured-patch-comp
 cd structured-patch-comparison/final_study
 curl -LO https://github.com/taehyun2017330/structured-patch-comparison/releases/download/final-study-records-final/records.tar.zst
 tar -I zstd -xf records.tar.zst      # 27 MB: unpacks records/ (every per-issue record) and data/*.jsonl
-python -m venv .venv && . .venv/bin/activate && pip install matplotlib   # the analysis uses only the standard library and matplotlib
+python3.11 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt   # Python 3.11, matplotlib only
 python analyze.py                    # then any script in the table below
 ```
 

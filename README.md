@@ -1,5 +1,11 @@
 # Structured patch comparison
 
+> **Final project (CMSC 848N, Fall 2026):** the final study, *Tests That Break Plausible Patches*, is in
+> [`final_study/`](final_study/README.md). Its README has the setup, the run settings and one command per number in the
+> report. The report source is in [`final_report/`](final_report/), and the per-issue records are the `records.tar.zst`
+> asset of the [`final-study-records-final`](https://github.com/taehyun2017330/structured-patch-comparison/releases/tag/final-study-records-final)
+> release. The rest of this README describes the midterm pipeline on one SymPy case.
+
 Two fixes can pass the same tests and still behave differently. This pipeline checks whether comparing the fixes helps generate a test that distinguishes them. The repository includes a curated SymPy case where two fixes change how `sinc` is printed as C code.
 
 ## What’s implemented
