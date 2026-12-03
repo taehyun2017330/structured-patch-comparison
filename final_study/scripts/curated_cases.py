@@ -14,7 +14,7 @@ SPLITS = ["heldout", "pair3_sonnet", "pair4_sonnet"]
 ARMS = ["B1", "B2", "P"]
 MAX = 3
 WHY_WRONG = {"no_tests": "wrote no tests", "broken": "no test ran cleanly",
-             "no_separation": "no admitted test told the patches apart, so C1 was picked",
+             "no_separation": "no admitted test told the patches apart, so C1 was chosen",
              "withheld": "the reviewer withheld the test that told them apart",
              "misled": "an admitted test favored the wrong patch"}
 
@@ -65,12 +65,12 @@ tex = (r"""\begin{table*}[t]
 \centering\scriptsize
 \begin{tabularx}{\linewidth}{@{}lccc X@{}}
 \toprule
-Issue & B1 & B2 & P & Why each method picked as it did \\
+Issue & B1 & B2 & P & Why each method chose as it did \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
 \end{tabularx}
-\caption{The table lists curated cases, which are decisive Sonnet issues from the held-out set and the two new pairs where the methods disagree or all pick wrong. It shows up to three per pattern, chosen in order of issue id. The reasons come from the recorded test results.}
+\caption{The table lists curated cases, which are decisive Sonnet issues from the held-out set and the two new pairs where the methods disagree or all choose wrong. It shows up to three per pattern, chosen in order of issue id. The reasons come from the recorded test results.}
 \label{tab:curated}
 \end{table*}
 """)
