@@ -579,7 +579,7 @@ The reviewer withheld 204 of PALL's 915 tests against 137 of P's 892, and 93.7\%
 developer's fix against 96.5\% for P.
 
 \para{Other models and ties.}
-Over 396 Qwen issues from four pairs, P and B2 split their disagreements 15 to 13 ($p=0.85$). Over all 784 issue-runs, P won 27 and B2 won 33 ($p=0.52$), and the interval comes from a bootstrap that resamples whole issues. Breaking ties with
+Over 396 Qwen issues from four pairs, P and B2 split their disagreements 15 to 13 ($p=0.85$). Over all 784 issue-runs, P won 27 and B2 won 33 ($p=0.52$). The 95\% CI of $-2.7$ to $+1.2$ points comes from a bootstrap that resamples whole issues. Breaking ties with
 a vote over the voter patches raised B2 from 28 to 32 and P from 29 to 32 on the Sonnet held-out set. On the two other Sonnet pairs
 it raised P from 177 to 185 and left B2 at 189.
 
@@ -592,8 +592,7 @@ BND's 62.0\%. BND chose correctly on 211 of 258 issues against 217 for B2.
 Table~\ref{tab:curated} lists cases that show where the tests succeed and fail. Among the 258 Sonnet issues with one correct patch in
 the held-out set and the two other pairs, the three methods disagree or all choose wrong on 73. All three choose wrong on
 29. B2 and P are right while B1 is wrong on 16. Only B2 is right on 9, only B1 on 7, and B1 and B2 but not P on 7. P
-alone is right on 3, and B1 and P on 2. The table shows up to three issues of each kind. The reasons repeat. When a method
-is right, one of its admitted tests failed on the wrong patch. When it is wrong, the reviewer usually withheld the test
+alone is right on 3, and B1 and P on 2. The table shows up to three issues of each kind. When a method is right, one of its admitted tests failed on the wrong patch. When it is wrong, the reviewer usually withheld the test
 that would have told the patches apart, or none of the admitted tests told them apart. An admitted test that favors the
 wrong patch is rare.
 
@@ -617,9 +616,8 @@ run. Sonnet's admitted tests ran cleanly on both candidates for 55 or 56 of the 
 and Devstral's for 34 to 39. A test that told the candidates apart existed on about half of Sonnet's issues but on fewer
 than a quarter of the open models' issues. Most of the failures were Django tests that used database tables that had not
 been created, and imports of modules that do not exist. gpt-oss-120b wrote usable admitted tests on only 7 to 11 of 60
-issues. P was right on 22 of 36 issues with one correct patch and B2 on 18 (4 to 0, $p=0.13$), so gpt-oss is the only model where P is ahead, but with usable tests on so few issues this is weak evidence. Since each open model was also its own reviewer, we checked whether the reviewer
-explains the gap. For Qwen and Devstral, removing the reviewer changes accuracy by at most one issue, so the problem is
-writing the tests, not filtering them.
+issues. P was right on 22 of 36 issues with one correct patch and B2 on 18 (4 to 0, $p=0.13$), so gpt-oss is the only model where P is ahead on the held-out set. With usable tests on so few issues, this is weak evidence. Since each open model was also its own reviewer, we checked whether the reviewer
+explains the gap. For Qwen and Devstral, removing the reviewer changes accuracy by at most one issue, so the problem lies in writing the tests.
 
 \begin{figure}[!htbp]
 \centering
@@ -651,7 +649,7 @@ All                     & 396 & 184 & 237 & 231 & 222 & 224 & 15--13 \\
 \end{tabular}
 \caption{\textbf{Correct choices with Qwen per pair of systems.} Each cell counts the issues with one correct patch on which a method
 chose the correct candidate with Qwen3-Coder-30B. ``P vs B2'' gives the issues P won and lost where the two methods chose
-differently.  These runs were not pre-registered, but we planned
+differently. These runs were not pre-registered, but we planned
 them before running them.}
 \label{tab:pairs}
 \end{table}
@@ -684,8 +682,7 @@ the counts were 29 against 44 for gpt-oss and 25 against 29 for Qwen.
 
 \subsection{Voting on ties}
 This rule keeps the admitted tests but uses a vote over the voter patches instead of C1 when they tie, so it keeps the reviewer's
-protection for correct patches. Section~\ref{sec:models} gives the Sonnet results. It also helped every open model. Over
-396 Qwen issues, B2 went from 222 to 228 and P from 224 to 228, and with gpt-oss P went from 22 to 24 of 36. On the two
+protection for correct patches. Section~\ref{sec:models} gives the Sonnet results. It also helped every open model. Over 396 Qwen issues, B2 went from 222 to 228 and P from 224 to 228. On the 36 held-out issues, gpt-oss went from 18 to 22 with B2 and from 22 to 24 with P, and Devstral from 18 to 20 with both. On the two
 other Sonnet pairs, it raised B1 from 171 to 176.
 
 \section{Rejected Patches, Held-out Repositories and Seeded Faults}\label{app:faults}
@@ -698,11 +695,10 @@ looked at the 21 held-out and extension issues with one correct patch from repos
 scikit-learn and sphinx). B0 was right 13 times, B1 17, B2 19 and P 18, the same pattern as on all issues.
 
 \para{Existing tests.}
-We did not require both candidates to pass the existing tests. On the 47 of 94 issues with one correct patch where both candidates
-pass the existing tests we ran, B0 was right 20 times, B1 and B2 39 times each and P 41 times.
+We did not require both candidates to pass the existing tests. On the 47 of the 94 held-out and extension issues with one correct patch where both candidates pass the existing tests we ran, B0 was right 20 times, B1 and B2 39 times each and P 41 times.
 
 \para{Seeded faults.}
-Our candidates contain natural faults. We also made up to four small mutants of each developer fix, each changing one
+The wrong candidates contain real faults. To test the methods on controlled faults, we also made up to four small mutants of each developer fix, each changing one
 added line: a flipped comparison, \texttt{and} and \texttt{or} swapped, a dropped \texttt{not}, \texttt{True} and
 \texttt{False} swapped, a constant increased by one, or a statement replaced by \texttt{pass}. A mutant counts as caught
 by a method if one of its admitted tests passes on the developer fix and fails on the mutant. We ran this on all 364
@@ -711,7 +707,7 @@ caught 57.3\% of them, B2's 60.3\% and P's 59.1\%. To compare with COV fairly, w
 COV ran (597 mutants). There B1 caught 57.1\%, B2 60.3\%, P 58.8\% and COV 57.0\%, and at least one method caught 66.3\%.
 Deleting a statement was caught most often (72\% to 73\% for B1, B2 and P). Swapping \texttt{True} and \texttt{False}
 was caught about a quarter of the time. Moving a boundary, such as changing \texttt{<=} to \texttt{<} or \texttt{>} to
-\texttt{>=}, was almost never caught. Of 35 such mutants, no method caught more than 2. 
+\texttt{>=}, was almost never caught. Of 35 such mutants, no method caught more than 2.
 
 \para{Boundary-value tests.}
 Since the tests almost never caught a fault that moves a boundary, we added BND after seeing the seeded-fault results.
@@ -719,8 +715,8 @@ Everything except its extra instruction matches B2. We ran it on the same 282 So
 start their container on one cluster node, and we reran them unchanged on another. On the 258 issues with one correct patch, BND and B2 split their
 disagreements 8 to 14 (sign test $p=0.29$), and BND and P split theirs 13 to 8 ($p=0.38$). On the 36 held-out issues, BND
 got 29, the same as P and one more than B2. On these issues BND's tests failed 70.9\% of the wrong patches and 9.9\% of
-the correct ones, and the median BND run used 24.2k tokens.  On the 597 seeded faults, with BND included, at least one method caught 68.2\%. Of the 31 faults in this set that move a
-boundary, BND caught 4 and B1, B2 and P caught 1 each. 
+the correct ones, and the median BND run used 24.2k tokens. On the 597 seeded faults, with BND included, at least one method caught 68.2\%. Of the 31 faults in this set that move a
+boundary, BND caught 4 and B1, B2 and P caught 1 each.
 
 \para{Stability.}
 Every final test ran twice on each candidate. Over about 700 repeated runs per method on the Sonnet held-out and
