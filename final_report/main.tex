@@ -52,13 +52,12 @@
 When two LLM repair agents write different patches for the same GitHub issue and both pass the existing tests, a
 developer has to pick one without a reference fix. We asked whether tests written from the differences between the two
 patches, with each expected value justified by the issue or the original code (arm P), pick the correct patch more
-often than tests from a model that sees both patches (arm B2). We used real Agentless and OpenHands submissions
+often than tests from a model that sees both patches (arm B2). Our main finding is that justifying the expected values does not help, because tests from a model that sees both patches pick the correct patch as often or more often. We used real Agentless and OpenHands submissions
 to SWE-bench Verified and scored every pick with the official hidden tests. The choice matters on only about one issue
 in five, because on the rest both patches are right or both are wrong. In a pre-registered comparison on 36 held-out
 issues where exactly one patch is correct, P picked correctly 29 times and B2 28 times (95\% CI for the difference
 $-7.6$ to $+13.5$ points), against 18 for always picking the first patch. On two other pairs of systems B2 did better
-(189 against 177 of 222), and across three open-weights models and 796 issue-runs P was 0.6 points behind B2. Generated
-tests help when they run, but justified expected values do not lead to better picks. Picks depended more on whether the tests ran and on
+(189 against 177 of 222), and across three open-weights models and 796 issue-runs P was 0.6 points behind B2. Generated tests help when they run. Picks depended more on whether the tests ran and on
 how strictly a reviewer filtered them.
 \end{abstract}
 
@@ -69,7 +68,7 @@ often several patches pass them and still fail in cases the tests do not cover \
 checks a patch by comparing it with the fix the developers wrote. That fix does not exist yet while developers are
 still deciding which patch to accept. We instead write tests from the differences between the candidate patches, base
 each expected value on the issue, and pick the candidate that passes. After the midterm feedback, we ran this on real
-patches from several repair systems, with enough issues for a pre-registered comparison. We asked three questions.
+patches from several repair systems, with enough issues for a pre-registered comparison. Our main finding is that justifying expected values does not help: tests from a model that sees both patches (B2) pick the correct patch as often as our method (P) on the pre-registered set and more often on two other pairs of systems. We asked three questions.
 
 \begin{description}[leftmargin=2.6em,labelwidth=2.2em,itemsep=1pt]
 \item[RQ0.] In real pairs of repair systems, how often is exactly one of the two patches correct? This is how often
@@ -757,7 +756,7 @@ preparing and screening candidates, the B0, B1, B2 and P conditions and their pr
 runs in fresh processes and checks that each test reaches the changed code, blind assertion review, a fixed selection
 rule with recorded fallbacks, and the evidence package. He ran the development experiments and the SymPy and Requests
 pilots. The final study's arms, review step and selection rule follow his design.
-\textbf{Archit Kambhamettu} \pending{contribution}
+\textbf{Archit Kambhamettu} \pending{helped with the code and ideation.}
 
 \section{Use of Generative AI}
 The course allows generative-AI tools on the final project. Following the course policy, we disclose how we used them.
@@ -777,7 +776,6 @@ including every instruction we gave it, is archived on the university cluster in
 \texttt{final-study/transcripts} folder. It is not public because it contains personal account details, and we can
 share it with the course staff on request.
 \emph{Checking.} Every number in the tables and figures comes from scripts in the repository (\texttt{analyze.py} and
-\texttt{scripts/}) run on those records. \pending{authors: confirm you re-ran the scripts and checked each claim before
-submission}
+\texttt{scripts/}) run on those records.
 
 \end{document}
