@@ -87,8 +87,7 @@ written by a model that sees both patches at the same budget, and voting methods
 \noindent \emph{Hypothesis.} Before running the held-out set, we committed one hypothesis to our public repository, so it
 could not change after we saw the results (it was \emph{pre-registered}). On held-out issues where
 exactly one candidate is correct, P chooses the correct candidate more often than B2 at the same model, budget, reviewer
-and selection rule. B2 is the strongest baseline we know of for this setting, so the comparison isolates the one
-component we add, which is justifying each expected value. After the study we also pooled every issue with exactly one correct patch that ran after the protocol was frozen, which gives 316 issues. The 24-issue pilot, which we used to build the method, is excluded. We chose to
+and selection rule. B2 is the strongest baseline we know of for this setting, so the comparison isolates the component we add, which is justifying each expected value. After the study we also pooled every issue with exactly one correct patch that ran after the protocol was frozen, which gives 316 issues. The 24-issue pilot, which we used to build the method, is excluded. We chose to
 pool after seeing the results of each set, so it was not pre-registered, but it is our largest test set.
 
 \noindent We call an issue \emph{decisive} when exactly one of the two candidates passes the hidden tests. We call a
@@ -123,8 +122,7 @@ apart and chooses one from the results, including when the candidates come from 
 \citep{ehrlich2025codemonkeys}. For code generation, CodeT ranks programs by how well they agree with generated tests
 \citep{chen2023codet}, and S* generates inputs on which programs differ and lets the execution results decide
 \citep{li2025sstar}. Our B2 method is closest to CodeMonkeys. These papers report gains for the whole pipeline of
-generating tests and selecting with them. They do not test how the expected values in the tests are chosen, which is
-the one thing we change between B2 and P. We also compare against votes that use no expected values at all. The idea
+generating tests and selecting with them. They do not test how the expected values in the tests are chosen, which is the only part we change between B2 and P. We also compare against votes that use no expected values at all. The idea
 of comparing implementations on the same inputs comes from differential testing \citep{mckeeman1998differential}, and
 choosing the right assertion is an instance of the test oracle problem, which is deciding what output a test should expect \citep{barr2015oracle}.
 
@@ -219,7 +217,7 @@ the issues where the two methods choose different patches and asks whether one w
 \para{Pre-registration.}
 Before any held-out issue ran, we committed the protocol to the repository (commit \texttt{b620b3a}, at 03:33 ET on
 December 2). The one primary metric is how often a method chooses the correct candidate on the 36 held-out issues where
-exactly one candidate is correct. Only on these issues can a selector change the outcome. The primary comparison is P
+exactly one candidate is correct. A selector can change the outcome only on these issues. The primary comparison is P
 against B2, tested with an exact two-sided sign test on the issues where they disagree. Everything else is secondary or supporting. We report those results without correcting for multiple comparisons, and we do not base any claim on a
 single secondary $p$-value. The same commit declared the Qwen replication and the 58-issue extension set as supporting analyses.
 Table~\ref{tab:status} lists every analysis and its status.
@@ -285,8 +283,7 @@ Table~\ref{tab:headroom} in Appendix~\ref{app:models} counts, for ten pairs of r
 correct patches. Exactly one patch is correct on 16.8\% to 25.6\% of issues, with a mean of 21.3\%. Over all 9,045 pairs
 of the 135 systems submitted to Verified, the median is 26.8\%, and 80\% of pairs fall between 16.2\% and 48.6\%. Among
 the 103 systems that resolve at least 40\% of issues, the median is 23.0\%. For our Agentless and OpenHands pair, a
-perfect selector would resolve 61.8\% of the eligible issues and always choosing C1 resolves 49.8\%. So the most any
-selector can gain is about 12 points, and all of it comes from 106 issues (Figure~\ref{fig:headroom}).
+perfect selector would resolve 61.8\% of the eligible issues and always choosing C1 resolves 49.8\%. Of the 106 issues with exactly one correct patch, C1 is already correct on 51. A selector can improve the result only on the other 55, which are 12\% of the 458 issues (Figure~\ref{fig:headroom}).
 
 \begin{figure*}[t]
 \centering
@@ -528,10 +525,10 @@ changed to \texttt{<}, were caught. An extra method that asks B2 for boundary te
 In real pools of candidates, the choice matters on only about one issue in five. On the rest, both candidates are right
 or both are wrong, and no test can change the outcome. When the choice does matter, tests from a strong model that sees both patches choose
 correctly 85\% of the time over 316 issues, 40 points above choosing C1 and 6 points above tests that do not see the
-patches. So the gain comes from aiming the tests at where the patches disagree. Writing out justified expected values
+patches. Tests that target the differences between the patches account for this gain. Writing out justified expected values
 did not add to this, and on the largest test set it cost correct choices. Justified tests were right 81\% of the time. On
 the held-out set alone the three LLM methods were within two issues of each other. Most of the gap comes from the two
-other pairs, where P wrote fewer tests that told the patches apart. Two other things mattered more. One is whether the tests run, since the weaker models lose most of the gain when their tests crash. The other is how strictly the tests are filtered. The blind reviewer
+other pairs, where P wrote fewer tests that told the patches apart. Whether the tests run mattered more, since the weaker models lose most of the gain when their tests crash. How strictly the tests are filtered also mattered more. The blind reviewer
 withholds the tests that tell the candidates apart more often than other tests, which costs correct choices, but it also
 stops correct patches from being rejected. Justified expected values help in the cases where they get a deciding test past
 this filter (Figure~\ref{fig:example}), but these cases are rare, and the same caution makes P skip other deciding tests.
@@ -589,8 +586,7 @@ When two real repair agents disagree, tests from a model that sees both patches 
 decisive issues, against 45\% for always taking
 the first patch and 79\% for tests that do not see the patches. Our hypothesis, that justifying each expected value
 would help further, was not supported. Justified tests chose correctly 81\% of the time, the pre-registered comparison
-on 36 issues agreed within noise, and with three open-weights models there was no difference. What limits these tests
-is whether they run and how strictly they are filtered. Our pre-registered set is small, and we chose to pool the larger set after seeing the results. We release
+on 36 issues agreed within noise, and with three open-weights models there was no difference. The results depend more on whether the tests run and how strictly they are filtered. Our pre-registered set is small, and we chose to pool the larger set after seeing the results. We release
 the code, the pre-registration and every per-issue record.
 
 
