@@ -160,7 +160,7 @@ if rbp.exists():
     for yv, a, c in ends:
         ax.text(caps[-1] + 1.5, yv, a, va="center", fontsize=8, color=c)
     ax.axhline(50, color=INK2, lw=0.8, ls=(0, (3, 3)))
-    ax.set_xlabel("Token cap per arm (k)"); ax.set_ylabel(f"% correct (n = {bud[str(caps[0])]['n']})"); ax.set_ylim(30, 80)
+    ax.set_xlabel("Token cap per method (k)"); ax.set_ylabel(f"% correct (n = {bud[str(caps[0])]['n']})"); ax.set_ylim(30, 80)
     ax.set_xticks(caps); ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True)
     save(fig, "fig_budget")
 print("figures written to", [str(o) for o in OUTS])

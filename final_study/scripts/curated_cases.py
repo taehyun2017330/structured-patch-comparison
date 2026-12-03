@@ -1,4 +1,4 @@
-"""Curated cases (project brief): decisive Sonnet issues where the arms disagree, with the reason each arm
+"""Curated cases (project brief): decisive Sonnet issues where the methods disagree, with the reason each method
 succeeded or failed, taken mechanically from the recorded runs. Writes results/curated_cases.json and a LaTeX table
 (results/curated_cases.tex) for the report appendix. Selection is deterministic: issues sorted by id, then up to
 MAX per pattern of (B1, B2, P) correctness."""
@@ -65,12 +65,12 @@ tex = (r"""\begin{table*}[t]
 \centering\scriptsize
 \begin{tabularx}{\linewidth}{@{}lccc X@{}}
 \toprule
-Issue & B1 & B2 & P & Why each arm picked as it did \\
+Issue & B1 & B2 & P & Why each method picked as it did \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
 \end{tabularx}
-\caption{Curated cases: decisive Sonnet issues (held-out set and the two new pairs) where the arms disagree or all pick
+\caption{Curated cases: decisive Sonnet issues (held-out set and the two new pairs) where the methods disagree or all pick
 wrong, up to three per pattern, chosen in order of issue id. The reasons come from the recorded test results.}
 \label{tab:curated}
 \end{table*}
