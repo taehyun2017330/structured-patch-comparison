@@ -110,10 +110,11 @@ stay near chance, mostly because their tests don't run.
 We checked the main result with more issues, other pairs of agents, repeated runs and, for Qwen, smaller budgets. None of them put
 P ahead of B2.
 
-**Slide 17, what the brief asked for (0:25).**
+**Slide 17, what the brief asked for (0:35).**
 The project brief also asked for a few specific measures. B2's tests rejected the most wrong patches, about 73%, and
 every method rejected around 7% of the correct ones. A coverage-driven baseline did worse than B2. And when we planted
-small bugs in the real fixes, every method caught about 60% of them, but almost none of the ones that move a boundary.
+small bugs in the real fixes, every method caught about 60% of them, but almost none of the ones that move a boundary. So we added a version of B2 that is told to test boundary
+values. It picked about as well as B2, and whether it catches more boundary bugs is still running.
 
 **Slide 18, limitations (0:45).**
 Our conclusions have some limits. The held-out set is small, so one issue moves accuracy by almost 3 points.
@@ -155,8 +156,8 @@ someone asks.
   tests passed, 96% of B2's and 95% of B1's.
 - **Does this work with more than two patches?** On 97 issues with five candidates, B1, B2 and P were right 80, 80 and
   79 times, against 42 for picking the first patch.
-- **What would you try next?** Tests aimed at boundary values, since almost none of the planted boundary bugs were
-  caught. That run is going now for the final report.
+- **What would you try next?** We already tried tests aimed at boundary values (BND). They picked about as well as B2,
+  208 against 213 of 253 issues. Whether they catch more planted boundary bugs is still running.
 - **What does it cost?** With Sonnet, about two minutes per issue for all three methods, and roughly 22k to 27k tokens
   per method per issue.
 - **Is there a better tie-breaker?** If the tests tie, picking the patch most like other agents' patches gets B2 from 28
