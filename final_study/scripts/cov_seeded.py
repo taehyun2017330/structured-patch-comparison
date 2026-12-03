@@ -1,14 +1,16 @@
 """Coverage-driven arm (COV) and seeded faults.
 COV: correct picks on decisive Sonnet issues, next to B1/B2/P on the same issues, plus rejection rates and tokens.
 Seeded: share of compiling mutants caught by each arm's admitted tests that pass on the developer fix.
-Writes results/cov_seeded.json."""
-import collections, glob, json, pathlib, sys
+Writes results/cov_seeded.json. With ARM=BND it does the same for the boundary-value arm (results/bnd_seeded.json)."""
+import collections, glob, json, os, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 from analyze import select_tests, usable_tests
 
 R = "/fs/nexus-projects/Generative_Detection/workspace/courses/final-study/runs"
-PAIRS = {"heldout_cov": "heldout", "pair3_cov": "pair3_sonnet", "pair4_cov": "pair4_sonnet"}
+X = os.environ.get("ARM", "COV"); x = X.lower()
+PAIRS = {f"heldout_{x}": "heldout", f"pair3_{x}": "pair3_sonnet", f"pair4_{x}": "pair4_sonnet"}
+BOUNDARY = {"<=", ">=", "(?<![<>=!])<(?![<=])", "(?<![<>=!-])>(?![>=])"}
 ARMS = ["B1", "B2", "P"]
 out = {"cov": {}, "seeded": {}}
 
@@ -28,7 +30,7 @@ for cs, base in PAIRS.items():
     for f in glob.glob(f"{R}/{cs}/*/result.json"):
         r = json.load(open(f)); iid = r["instance_id"]
         bf = pathlib.Path(f"{R}/{base}/{iid}/result.json")
-        cov = r["arms"].get("COV", {})
+        cov = r["arms"].get(X, {})
         tok.append((cov.get("acct") or {}).get("tokens", 0))
         fin = cov.get("final") or {}
         tests = usable_tests(fin, cov.get("admitted") or [])
@@ -39,23 +41,23 @@ for cs, base in PAIRS.items():
         if r["n_correct"] != 1 or not bf.exists():
             continue
         b = json.load(open(bf)); n += 1
-        ok = {"COV": r["labels"][select_tests(cov, True)[0]], "B0": r["labels"]["C1"]}
+        ok = {X: r["labels"][select_tests(cov, True)[0]], "B0": r["labels"]["C1"]}
         for a in ARMS:
             ok[a] = b["labels"][select_tests(b["arms"].get(a, {}), True)[0]]
         for a, v in ok.items():
             acc[a] += v
         for a in ARMS:
-            if ok["COV"] != ok[a]:
-                w[f"COV_vs_{a}_" + ("win" if ok["COV"] else "loss")] += 1
+            if ok[X] != ok[a]:
+                w[f"{X}_vs_{a}_" + ("win" if ok[X] else "loss")] += 1
     out["cov"][base] = {"decisive": n, "correct": dict(acc), "disagreements": dict(w)}
     tot["decisive"] += n
     for a, v in acc.items():
         tot[a] += v
     for k, v in w.items():
         disc[k] += v
-out["cov"]["all"] = {"decisive": tot["decisive"], "correct": {a: tot[a] for a in ["B0", "B1", "B2", "P", "COV"]},
+out["cov"]["all"] = {"decisive": tot["decisive"], "correct": {a: tot[a] for a in ["B0", "B1", "B2", "P", X]},
                      "disagreements": dict(disc),
-                     "sign_p": {a: sign_p(disc[f"COV_vs_{a}_win"], disc[f"COV_vs_{a}_loss"]) for a in ARMS},
+                     "sign_p": {a: sign_p(disc[f"{X}_vs_{a}_win"], disc[f"{X}_vs_{a}_loss"]) for a in ARMS},
                      "wrong_rejected_pct": round(100 * rej["wrong_rejected"] / max(1, rej["wrong_total"]), 1),
                      "correct_rejected_pct": round(100 * rej["correct_rejected"] / max(1, rej["correct_total"]), 1),
                      "median_tokens": sorted(tok)[len(tok) // 2] if tok else None, "issues": len(tok)}
@@ -79,16 +81,16 @@ for (sp, iid), ds in seed.items():
         arms = dict(m["caught"])
         if covd and i < len(covd["mutants"]) and covd["mutants"][i]["compiles"]:
             arms.update(covd["mutants"][i]["caught"])
-        for a in ARMS + ["COV"]:
+        for a in ARMS + [X]:
             c = bool(arms.get(a))
             caught[a] += c; by_op[m["op"]][a] += c
         caught["any"] += any(bool(v) for v in arms.values())
 out["seeded"] = {"issues": issues, "mutants": total,
-                 "caught_pct": {a: round(100 * caught[a] / max(1, total), 1) for a in ARMS + ["COV", "any"]},
+                 "caught_pct": {a: round(100 * caught[a] / max(1, total), 1) for a in ARMS + [X, "any"]},
                  "by_op": {op: dict(v) for op, v in by_op.items()},
                  "cov_issues_with_seeded": sum(1 for ds in seed.values() if len(ds) > 1)}
 # Fair comparison with COV: only issues where COV was run (held-out and the two new pairs)
-c = collections.Counter(); n = 0; iss = 0
+c = collections.Counter(); n = 0; iss = 0; ops = collections.defaultdict(collections.Counter)
 for cs, base in PAIRS.items():
     for f in glob.glob(f"{R}/seeded/{cs}/*/seeded.json"):
         cv = json.load(open(f)); bf = f.replace(f"/{cs}/", f"/{base}/")
@@ -104,10 +106,13 @@ for cs, base in PAIRS.items():
             n += 1; arms = dict(m["caught"])
             if i < len(cv["mutants"]) and cv["mutants"][i]["compiles"]:
                 arms.update(cv["mutants"][i]["caught"])
-            for a in ARMS + ["COV"]:
-                c[a] += bool(arms.get(a))
+            kind = "boundary" if m["op"] in BOUNDARY else m["op"]
+            ops[kind]["n"] += 1
+            for a in ARMS + [X]:
+                c[a] += bool(arms.get(a)); ops[kind][a] += bool(arms.get(a))
             c["any"] += any(map(bool, arms.values()))
 out["seeded_common"] = {"issues": iss, "mutants": n, "caught": dict(c),
-                        "caught_pct": {k: round(100 * v / max(1, n), 1) for k, v in c.items()}}
-(HERE / "results" / "cov_seeded.json").write_text(json.dumps(out, indent=1))
+                        "caught_pct": {k: round(100 * v / max(1, n), 1) for k, v in c.items()},
+                        "by_op": {k: dict(v) for k, v in ops.items()}}
+(HERE / "results" / f"{x}_seeded.json").write_text(json.dumps(out, indent=1))
 print(json.dumps({"cov_all": out["cov"]["all"], "seeded": {k: v for k, v in out["seeded"].items() if k != "by_op"}}, indent=1))
