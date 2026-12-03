@@ -50,7 +50,7 @@
     "P": false
    },
    "why": {
-    "B1": "no admitted test told the patches apart, so C1 was picked",
+    "B1": "no admitted test told the patches apart, so C1 was chosen",
     "B2": "the reviewer withheld the test that told them apart",
     "P": "the reviewer withheld the test that told them apart"
    }
@@ -65,8 +65,8 @@
     "P": false
    },
    "why": {
-    "B1": "no admitted test told the patches apart, so C1 was picked",
-    "B2": "no admitted test told the patches apart, so C1 was picked",
+    "B1": "no admitted test told the patches apart, so C1 was chosen",
+    "B2": "no admitted test told the patches apart, so C1 was chosen",
     "P": "the reviewer withheld the test that told them apart"
    }
   },
@@ -81,8 +81,8 @@
    },
    "why": {
     "B1": "its test test_base_form_requires_fields failed on the wrong patch",
-    "B2": "no admitted test told the patches apart, so C1 was picked",
-    "P": "no admitted test told the patches apart, so C1 was picked"
+    "B2": "no admitted test told the patches apart, so C1 was chosen",
+    "P": "no admitted test told the patches apart, so C1 was chosen"
    }
   },
   {
@@ -112,7 +112,7 @@
    "why": {
     "B1": "its test test_vertical_interactive_keeps_ylim failed on the wrong patch",
     "B2": "the reviewer withheld the test that told them apart",
-    "P": "no admitted test told the patches apart, so C1 was picked"
+    "P": "no admitted test told the patches apart, so C1 was chosen"
    }
   },
   {
@@ -155,7 +155,7 @@
     "P": false
    },
    "why": {
-    "B1": "no admitted test told the patches apart, so C1 was picked",
+    "B1": "no admitted test told the patches apart, so C1 was chosen",
     "B2": "its test test_random_forest_multioutput_missing_class_in_fold failed on the wrong patch",
     "P": "the reviewer withheld the test that told them apart"
    }
@@ -170,7 +170,7 @@
     "P": true
    },
    "why": {
-    "B1": "no admitted test told the patches apart, so C1 was picked",
+    "B1": "no admitted test told the patches apart, so C1 was chosen",
     "B2": "its test test_dedent_not_applied_to_prepend_append failed on the wrong patch",
     "P": "its test test_prepend_append_inserted_verbatim_without_auto_indent failed on the wrong patch"
    }
@@ -185,7 +185,7 @@
     "P": true
    },
    "why": {
-    "B1": "no admitted test told the patches apart, so C1 was picked",
+    "B1": "no admitted test told the patches apart, so C1 was chosen",
     "B2": "its test test_unique_constraint_condition_nested_q_no_table_qualifier failed on the wrong patch",
     "P": "its test test_unique_constraint_condition_nested_q_has_no_qualified_columns failed on the wrong patch"
    }
@@ -202,7 +202,7 @@
    "why": {
     "B1": "the reviewer withheld the test that told them apart",
     "B2": "its test test_dbshell_database_option_used failed on the wrong patch",
-    "P": "no admitted test told the patches apart, so C1 was picked"
+    "P": "no admitted test told the patches apart, so C1 was chosen"
    }
   },
   {
@@ -245,9 +245,9 @@
     "P": false
    },
    "why": {
-    "B1": "no admitted test told the patches apart, so C1 was picked",
+    "B1": "no admitted test told the patches apart, so C1 was chosen",
     "B2": "its test test_missing_anchor_still_reported_ok_and_redirect failed on the wrong patch",
-    "P": "no admitted test told the patches apart, so C1 was picked"
+    "P": "no admitted test told the patches apart, so C1 was chosen"
    }
   },
   {
@@ -275,7 +275,7 @@
     "P": true
    },
    "why": {
-    "B1": "no admitted test told the patches apart, so C1 was picked",
+    "B1": "no admitted test told the patches apart, so C1 was chosen",
     "B2": "the reviewer withheld the test that told them apart",
     "P": "its test test_check_constraint_custom_code failed on the wrong patch"
    }
@@ -290,7 +290,7 @@
     "P": true
    },
    "why": {
-    "B1": "no admitted test told the patches apart, so C1 was picked",
+    "B1": "no admitted test told the patches apart, so C1 was chosen",
     "B2": "the reviewer withheld the test that told them apart",
     "P": "its test test_escapeseq_does_not_double_escape_safe_items failed on the wrong patch"
    }
@@ -306,7 +306,7 @@
    },
    "why": {
     "B1": "the reviewer withheld the test that told them apart",
-    "B2": "no admitted test told the patches apart, so C1 was picked",
+    "B2": "no admitted test told the patches apart, so C1 was chosen",
     "P": "its test test_dictionary_learning_transform_unchanged failed on the wrong patch"
    }
   }
