@@ -53,7 +53,7 @@ python analyze.py                    # then any script in the table below
 ### Demo: replay one issue
 
 ```bash
-python scripts/demo_issue.py                         # heldout django__django-11333, the worked example (Figure 6 of the report)
+python scripts/demo_issue.py                         # heldout django__django-11333, the worked example (Figure 5 of the report)
 python scripts/demo_issue.py heldout <instance_id>   # any other recorded issue
 ```
 
@@ -75,19 +75,19 @@ scripts read only the recorded runs.
 |---|---|---|
 | Fig. 3 (how often the choice matters) | `python scripts/a0_oracle_headroom.py` | `results/a0_headroom.json` |
 | Model-free baselines (B0, SIM) | `python scripts/a1_static_baselines.py` | `results/a1_static_baselines.json` |
-| Table 2, Fig. 4, held-out CIs, Table 3 (what the tests did) | `python analyze.py` | `results/selection_results.json` |
+| Table 2, Fig. 6, held-out CIs, Table 3 (what the tests did) | `python analyze.py` | `results/selection_results.json` |
 | Paired-difference CIs, RQ1, no-review, compute | `python scripts/review_stats.py` | `results/review_stats.json` |
-| Table 6 (Qwen pairs), Fig. 7 (models) | `python analyze.py` | same |
-| Fig. 5 (failure causes), cost per correct choice | `python scripts/failure_analysis.py` | `results/failure_analysis.json` |
+| Table 5 (Qwen pairs), Fig. 7 (models) | `python analyze.py` | same |
+| Fig. 4 (failure causes), cost per correct choice | `python scripts/failure_analysis.py` | `results/failure_analysis.json` |
 | Run-to-run variation, Fig. 8 (budget) | `python scripts/repeats_budget.py` | `results/repeats_budget.json` |
 | Voting on ties | `python scripts/hybrid_selectors.py` | `results/hybrid_selectors.json` |
 | Five-candidate pools (reused tests) | `python scripts/pool5.py` | `results/pool5.json` |
 | P − B2 pooled over all models | `python scripts/pooled.py` | `results/pooled.json` |
-| Main result on all 316 Sonnet test issues (Table 2 last column, Fig. 4) | `python scripts/pooled_sonnet.py` | `results/pooled_sonnet.json` |
+| Main result on all 316 Sonnet test issues (Table 2 last column, Fig. 6) | `python scripts/pooled_sonnet.py` | `results/pooled_sonnet.json` |
 | Coverage-driven method (COV) and seeded faults | `python scripts/cov_seeded.py` | `results/cov_seeded.json` |
 | Boundary-value method (BND) | `ARM=BND python scripts/cov_seeded.py` | `results/bnd_seeded.json` |
 | P without its skip rule (PALL), plan in `data/pall_plan.md` | `python scripts/pall_extra.py` | `results/pall.json` |
-| Curated cases (Table 5) | `python scripts/curated_cases.py` | `results/curated_cases.tex` |
+| Curated cases (Table 4) | `python scripts/curated_cases.py` | `results/curated_cases.tex` |
 | Replay one issue (demo) | `python scripts/demo_issue.py` | printed |
 | Contamination probe (model calls) | `python scripts/contamination_probe.py` | `results/contamination_probe.json` |
 | Image equivalence (containers) | `python scripts/image_equivalence.py` | `results/image_equivalence.json` |
