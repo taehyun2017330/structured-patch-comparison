@@ -1,18 +1,22 @@
 # Talk script: Tests That Break Plausible Patches
 
-Thursday Dec 3, 12:20 to 12:30. The script runs about 9 minutes, which leaves a little time for questions.
+Thursday Dec 3, 12:20 to 12:30. The script runs about 9 minutes, which leaves a minute for questions.
 
 | Part | Speaker | Slides | Time |
 |---|---|---|---|
-| Motivation, goal, related work, and the conclusion | Tanushree | 1 to 5, then 18 and 19 | about 3:10 |
-| Method and the main result | Taehyun | 6 to 11 | about 3:20 |
-| What the tests did, and the other checks | Archit | 12 to 17 | about 2:40 |
+| Motivation, goal, related work, conclusion and who did what | Tanushree | 1 to 5, then 19 and 20 | about 3:00 |
+| Method, main result, example and demo | Taehyun | 6 to 12 | about 3:20 |
+| What the tests did, other checks and limitations | Archit | 13 to 18 | about 2:40 |
 
 Tanushree has the easiest part: the story, why it matters, related work and the wrap-up, with no statistics.
-Taehyun has the hardest part: the method, the baselines, the pre-registered result and the worked example.
-Archit covers why picks go wrong and the extra checks.
+Taehyun has the hardest part: the method, the baselines, the pre-registered result, the example and the demo.
+Archit covers why picks go wrong, the extra checks and the limitations.
 
 If you're running long, say just the first sentence of slides 15, 16 and 17.
+
+The grading rubric for the talk gives 20 points to problem and approach, 40 to evidence, 20 to limitations and
+questions, and 20 to communication and contributions. Slide 18 covers limitations, slide 20 says who did what, and
+backup slides 21 to 25 answer likely questions.
 
 ---
 
@@ -39,27 +43,26 @@ value from the issue or the original code? We compared that with a simpler appro
 patches and writes tests. Before running the held-out set, we committed to one metric, which is how often each method
 picks the correct patch on the 36 held-out issues where exactly one patch is correct.
 
-**Slide 5, related work (0:40).**
-A few lines of work are close to ours. SWE-bench gives us real issues and hidden tests, and we only use those tests to
-score the picks. PatchDiff finds where a patch differs from the developer's fix, but in our setting that fix doesn't
-exist yet. Agentless votes over many patches, and our baselines without a model come from that idea. CodeMonkeys is the
-closest. There, a model writes tests that tell candidates apart, which is basically our B2 arm. What nobody had tested
-is how the expected values in those tests get chosen, and that's the one thing we change. Taehyun will now walk you
-through how we did it.
+**Slide 5, related work (0:30).**
+The closest work is CodeMonkeys, where a model writes tests that tell candidate patches apart. That's basically our B2
+baseline. PatchDiff does something similar, but it needs the developer's fix, which doesn't exist yet in our setting.
+Agentless votes over many patches, and our baselines without a model come from that idea. None of these papers vary how
+the expected values in the tests are chosen, and that's the one thing we change. Taehyun will now walk you through how
+we did it.
 
 ## Taehyun
 
-**Slide 6, what changed since the midterm (0:20).**
+**Slide 6, what changed since the midterm (0:15).**
 Thanks. At the midterm we only had one SymPy issue that we picked by hand. Based on the feedback, we moved to real
-patches from real agents, gave every method the same budget of 60,000 tokens, added baselines that don't use a model,
-and fixed one metric in advance.
+patches from real agents, gave every method the same budget, added baselines without a model, and fixed one metric in
+advance.
 
 **Slide 7, method (0:45).**
 We compare three ways of writing tests. B1 sees only the issue and the code. B2 also sees both patches. P, which is our
-method, sees the same thing as B2, but it has to list how the patches differ, quote what decides the right behavior,
-and only test what it can justify. Everything else is the same for all three. Each one gets a round to fix its tests,
-and then a separate reviewer, which never sees the patches, decides which tests to keep. We run the kept tests on both
-patches and pick the one with fewer failures. If it's a tie, we just take the first patch.
+method, sees the same thing as B2, but it has to quote what decides each expected value and only test what it can
+justify. Everything else is the same for all three. Each one gets a round to fix its tests, and then a separate
+reviewer, which never sees the patches, decides which tests to keep. We run the kept tests on both patches and pick the
+one with fewer failures. If it's a tie, we take the first patch.
 
 **Slide 8, data and metric (0:20).**
 Our data is 458 issues where Agentless and OpenHands both submitted a patch to SWE-bench Verified. The official hidden
@@ -71,77 +74,85 @@ First, how well can you do without a model at all? Picking the first patch is a 
 barely helps, because both patches already pass them. The best simple trick is picking the patch that looks most like
 other agents' patches, and that's right about 60% of the time. That's the bar a model has to beat.
 
-**Slide 10, main result (0:55).**
+**Slide 10, main result (0:50).**
 Here's our pre-registered result. On the 36 held-out issues, P picked correctly 29 times and B2 28 times. They only
 disagreed on three issues, so that one-issue gap is just noise. The confidence interval on the difference runs from
 about minus 8 to plus 14 points. Both are far above the 18 you get by always taking the first patch. Then on two other
 pairs of systems, with 222 issues, B2 actually did better, 189 against 177. So our main finding is that making the model
 justify its expected values didn't help. A model that simply sees both patches does at least as well.
 
-**Slide 11, an example (0:35).**
-This example shows the case where P did help. In this Django issue, the Agentless patch breaks a function called
-clear_url_caches. B2 had actually written the right test, but the reviewer threw it out because the issue doesn't
-mention that function. P explained that it's a public function the fix shouldn't break, so the reviewer kept P's test,
-and P picked correctly. It's a nice story, but it only happened twice in the held-out set, and once it went the other
-way. Archit will take it from here.
+**Slide 11, an example (0:25).**
+Here's one case where P did help. The Agentless patch breaks a function called clear_url_caches. B2 wrote the right
+test, but the reviewer dropped it because the issue doesn't mention that function. P explained why the function has to
+keep working, so the reviewer kept P's test, and P picked correctly. This happened on only two held-out issues, and once
+it went the other way.
+
+**Slide 12, demo (0:20).**
+Every pick in the study can be replayed like this from our saved records, without calling a model. This is the same
+issue. You can see B2's deciding test being dropped, which makes it a tie, so B2 falls back to the wrong patch. P keeps
+two tests that fail on the wrong patch and picks the right one. Archit will take it from here.
 
 ## Archit
 
-**Slide 12, what the tests did (0:30).**
+**Slide 13, what the tests did (0:30).**
 Thanks, Taehyun. So what did the tests actually do? Almost every method wrote a test that reproduces the bug, but only
 about half of the issues got a test that tells the two patches apart. The reviewer turned out to be a real trade-off.
 If we remove it, B2 goes from 28 to 33 out of 36, but correct patches get rejected twice as often.
 
-**Slide 13, why picks go wrong (0:30).**
+**Slide 14, why picks go wrong (0:25).**
 We went through every wrong pick and sorted it by cause. With Sonnet, the right test usually existed, and the reviewer
-filtered it out. With the open models, the tests either crashed or never separated the patches. A test that pointed to
-the wrong patch was rare for every model, so the expected values themselves were mostly fine.
+dropped it. With the open models, the tests either crashed or never separated the patches. A test that pointed to the
+wrong patch was rare for every model.
 
-**Slide 14, other models (0:25).**
+**Slide 15, other models (0:20).**
 We also ran three open-weights models. With Sonnet, the tests take you from 50% to about 80%. With the open models you
-stay near chance, mostly because their tests don't run. A lot of those were Django tests that needed database tables
-that didn't exist.
+stay near chance, mostly because their tests don't run.
 
-**Slide 15, other checks (0:25).**
-We checked the main result in a few other ways, with more issues, other pairs of agents, repeated runs and smaller
-budgets. None of them put P ahead of B2. On the other pairs, P actually lost most of the issues where the two disagreed.
+**Slide 16, other checks (0:15).**
+We checked the main result with more issues, other pairs of agents, repeated runs and, for Qwen, smaller budgets. None of them put
+P ahead of B2.
 
-**Slide 16, what the brief asked for (0:30).**
+**Slide 17, what the brief asked for (0:25).**
 The project brief also asked for a few specific measures. B2's tests rejected the most wrong patches, about 73%, and
-every method rejected around 7% of the correct ones. A coverage-driven baseline that tries to run every changed line did
-worse than B2. And when we planted small bugs in the real fixes, every method caught about 60% of them, but almost none
-of the ones that move a boundary, like changing less-than-or-equal to less-than.
+every method rejected around 7% of the correct ones. A coverage-driven baseline did worse than B2. And when we planted
+small bugs in the real fixes, every method caught about 60% of them, but almost none of the ones that move a boundary.
 
-**Slide 17, breaking ties (0:20).**
-One tweak did help. If we keep the reviewer but break ties with the similarity vote instead of the first patch, B2 gets
-32 of 36. On the new pairs it didn't help B2, but it did help P, so we see it as a reasonable tie-breaker rather than a
-general fix. Tanushree will wrap up.
+**Slide 18, limitations (0:45).**
+There are some limits to what we can claim. The held-out set is small, so one issue moves accuracy by almost 3 points.
+Sonnet can partly write the developer's fix from memory, but its picks were about as accurate on those issues as on the
+rest. The hidden tests also miss some wrong patches, so a few labels may be off. We also checked other explanations for
+why P didn't help. It isn't the token cap, because with Qwen a smaller cap gave the same result. It isn't just Sonnet, because
+the open models didn't show a reliable gain either. And on the other pairs it isn't noise, because P lost 15 of the 18
+issues where the two disagreed. Tanushree will wrap up.
 
 ## Tanushree
 
-**Slide 18, conclusion (0:40).**
+**Slide 19, conclusion (0:35).**
 So, to wrap up. The choice between two patches only matters on about one issue in five. When it does, tests from a
-strong model help a lot, with around 80% correct picks against 50% for guessing. But our structured method, where the
-model justifies every expected value, didn't beat a model that simply sees both patches. And the reviewer trades some
-correct picks for not rejecting good patches. Everything is on GitHub, including the pre-registration and every run.
+strong model help a lot, with around 80% correct picks against 50% for guessing. But our method, where the model
+justifies every expected value, didn't beat a model that simply sees both patches. And the reviewer trades some correct
+picks for not rejecting good patches.
 
-**Slide 19, thank you (0:05).**
-Thank you for listening. We're happy to take questions.
+**Slide 20, thank you and who did what (0:20).**
+Quickly, on who did what. Taehyun came up with the project and built the original pipeline. I ran the final study,
+the experiments and the analysis. Archit helped with the code and ideation. We also used Claude Code for much of the
+final-study code and drafting, and the report has the details. Thank you, and we're happy to take questions.
 
 ---
 
 ## Likely questions
 
-These are on backup slides 20 to 23, after the thank-you slide. Show one only if someone asks.
+These are on backup slides 21 to 24 after the thank-you slide. Slide 25 is the tie-breaking result. Show one only if
+someone asks.
 
-- **Why didn't P help?** P wrote a few fewer tests that tell the patches apart, because it skips differences it can't
-  justify. Its justifications changed the reviewer's decision on only a handful of issues, in both directions.
+- **Why didn't P help?** P skips differences it can't justify, so it wrote a few fewer tests that tell the patches
+  apart. Its justifications changed the reviewer's decision on only a handful of issues, in both directions.
 - **Isn't 36 issues too few?** Yes, the interval is wide. That's why we also ran 58 more issues, two other pairs of
   systems with 222 issues, three repeat runs and three open models. P never came out clearly ahead.
-- **Does Sonnet just remember the fixes?** It partly does, but accuracy is about the same on the issues it remembers
-  and the ones it doesn't.
+- **Does Sonnet just remember the fixes?** Partly, but accuracy is about the same on the issues it remembers and the
+  ones it doesn't.
 - **Why keep the reviewer if it costs correct picks?** Without it, twice as many correct patches fail a test. Rejecting
-  a good fix is costly in practice, and breaking ties with the vote gets most of the lost picks back.
+  a good fix is costly, and breaking ties with the vote gets most of the lost picks back.
 - **Are the tests' expected values right?** After the study, we ran every kept test on the developer's fix. 97% of P's
   tests passed, 96% of B2's and 95% of B1's.
 - **Does this work with more than two patches?** On 97 issues with five candidates, B1, B2 and P were right 80, 80 and
@@ -150,3 +161,5 @@ These are on backup slides 20 to 23, after the thank-you slide. Show one only if
   caught. That run is going now for the final report.
 - **What does it cost?** With Sonnet, about two minutes per issue for all three methods, and roughly 22k to 27k tokens
   per method per issue.
+- **Is there a better tie-breaker?** If the tests tie, picking the patch most like other agents' patches gets B2 from 28
+  to 32 of 36. On new pairs it helped P but not B2 (backup slide 25).

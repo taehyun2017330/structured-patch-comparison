@@ -33,6 +33,17 @@ python -m venv .venv && . .venv/bin/activate && pip install matplotlib   # the a
 python analyze.py                    # then any script in the table below
 ```
 
+### Demo: replay one issue
+
+```bash
+python scripts/demo_issue.py                         # heldout django__django-11333, the example in the talk
+python scripts/demo_issue.py heldout <instance_id>   # any other recorded issue
+```
+
+It prints the two candidates and their hidden-test labels, then for B1, B2 and P each test, whether the reviewer kept
+it (with the reason when it was dropped), its result on both candidates, the pick, and whether the pick was right. It
+reads only the records, so it needs no model, container or network.
+
 `records.tar.zst` holds every per-issue record (`result.json`, `llm_calls.jsonl` with each prompt, response and token
 count, `seeded.json`, `exvote.json`), the case files and the SWE-bench results the headroom analysis reads.
 `paths.py` finds them in `records/` automatically. To use another location, set `SEL_RUNS` and `SEL_EXPERIMENTS`.

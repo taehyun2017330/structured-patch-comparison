@@ -80,6 +80,11 @@ them?
 written by a model that sees both patches at the same budget, and voting methods that use no model?
 \end{description}
 
+\noindent \emph{Hypothesis.} Before running the held-out set, we committed to one hypothesis. On held-out issues where
+exactly one candidate is correct, P picks the correct candidate more often than B2 at the same model, budget, reviewer
+and selection rule. B2 is the strongest baseline we know of for this setting, so the comparison isolates the one
+component we add, which is justifying each expected value.
+
 \noindent We call an issue \emph{decisive} when exactly one of the two candidates passes the hidden tests. We call a
 generated test \emph{usable} when it gives the same pass or fail result on repeated runs on both candidates. The report
 makes three contributions.
@@ -87,7 +92,9 @@ makes three contributions.
 \item We measure how often the choice between two real patches matters. Across ten pairs of repair systems on
 SWE-bench Verified, exactly one patch is correct on about 21\% of issues.
 \item We compare P with candidate-aware (B2) and issue-only (B1) test generation in a pre-registered study with the same
-budget for every arm, plus voting baselines that use no model or no expected values.
+budget for every arm, plus voting baselines that use no model or no expected values. Relative to CodeMonkeys, the closest prior work, this
+holds the rest of the pipeline fixed and changes only how expected values are chosen, so it tests that step on its
+own. We also report an ablation without the reviewer and a budget sweep.
 \item Across four models and four pairs of systems, we show that what decides the result is whether the tests run and
 how strictly assertions are filtered. Justified expected values make the tests slightly more often correct, but they do
 not lead to better picks, and on two pairs of systems they led to worse ones.
@@ -549,6 +556,15 @@ the model to justify each expected value. It costs extra tokens and leads to few
 The one place it may help is when a single test result will be used to reject a patch, because its tests were
 slightly more often correct.
 
+\para{Other explanations we checked.}
+We tested four other explanations for why P did not help. \emph{Budget.} P's prompt asks for more work, so the token cap might hold
+it back. With Qwen, caps of 20k and 35k gave the same accuracy as 60k, so the cap was not what limited the arms.
+\emph{Model strength.} P might help only weaker models that need more structure, or only Sonnet. With the three
+open-weights models P was not reliably better than B2 either. \emph{Noise.} On the held-out set the difference is within
+noise. On the two other Sonnet pairs it is not, since P lost 15 of the 18 issues where it disagreed with B2
+($p = 0.008$, sign test). \emph{The reviewer.} P's justifications might help only if the reviewer reads them. Without
+the reviewer, P and B2 were again within one issue (32 against 33 of 36), so the reviewer does not hide a gain.
+
 \para{Limitations.}\label{sec:limits}
 \emph{Power.} The pre-registered comparison has 36 decisive issues. One issue changes accuracy by 2.8 points, and the
 interval on P minus B2 is wide. The pooled Qwen comparison is tighter, but Qwen is a weaker model.
@@ -594,7 +610,11 @@ We checked this on a fresh clone: every analysis script runs and reproduces the 
 public: SWE-bench Verified, the SWE-bench experiments repository with its public submission logs, and the evaluation
 images. The Sonnet calls ran on a Claude Pro subscription, and the open models ran on university GPUs (vLLM on up to
 four H100s). \pending{total model calls, Sonnet calls and tokens, recounted after the BND runs} A Sonnet issue took a
-median of 126 seconds for all three arms. Open-model issues took longer because many issues shared each model server.
+median of 126 seconds for all three arms. \texttt{python scripts/demo\_issue.py} replays one recorded issue (by default
+the example in Figure~\ref{fig:example}): each arm's tests, the reviewer's decisions, the results on both candidates
+and the pick, with no model calls. We reuse the SWE-bench evaluation harness and images (and Epoch AI's rebuild of
+the images), the public submissions in the SWE-bench experiments repository, and the original pipeline from our
+midterm. All are cited above or released with this report. Open-model issues took longer because many issues shared each model server.
 
 \bibliographystyle{icml2027}
 \bibliography{references}
