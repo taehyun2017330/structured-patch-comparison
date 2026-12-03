@@ -91,8 +91,7 @@ written by a model that sees both patches at the same budget, and voting methods
 could not change after we saw the results (it was \emph{pre-registered}). On held-out issues where
 exactly one candidate is correct, P picks the correct candidate more often than B2 at the same model, budget, reviewer
 and selection rule. B2 is the strongest baseline we know of for this setting, so the comparison isolates the one
-component we add, which is justifying each expected value. After the study we also pooled every decisive issue that
-ran after the protocol was frozen, which gives 316 issues. The 24-issue pilot, which we used to build the method, is excluded. We chose to
+component we add, which is justifying each expected value. After the study we also pooled every issue with exactly one correct patch that ran after the protocol was frozen, which gives 316 issues. The 24-issue pilot, which we used to build the method, is excluded. We chose to
 pool after seeing the results of each set, so it was not pre-registered, but it is our largest test set.
 
 \noindent We call an issue \emph{decisive} when exactly one of the two candidates passes the hidden tests. We call a
@@ -104,7 +103,7 @@ SWE-bench Verified, exactly one patch is correct on about 21\% of issues.
 \item We compare P with candidate-aware (B2) and issue-only (B1) test generation in a pre-registered study with the same
 budget for every method, plus voting baselines that use no model or no expected values. Relative to CodeMonkeys, the closest prior work, this
 holds the rest of the pipeline fixed and changes only how expected values are chosen, so it tests that step on its
-own. We also report ablations without the reviewer and without P's rule to skip unclear cases, and a budget sweep.
+own. We also report versions without the reviewer and without P's rule to skip unclear cases, and a budget sweep.
 \item We show that disagreement-guided tests from a strong model pick the correct patch 85\% of the time on 316 test
 issues, 40 points above the default and 6 points above tests that do not see the patches. Justified expected values
 did not add to this. Across four models and four pairs of systems, what decides the result is whether the tests run and
@@ -130,7 +129,7 @@ apart and picks one from the results, including when the candidates come from di
 generating tests and selecting with them. They do not test how the expected values in the tests are chosen, which is
 the one thing we change between B2 and P. We also compare against votes that use no expected values at all. The idea
 of comparing implementations on the same inputs comes from differential testing \citep{mckeeman1998differential}, and
-choosing the right assertion is an instance of the test oracle problem \citep{barr2015oracle}.
+choosing the right assertion is an instance of the test oracle problem, which is deciding what output a test should expect \citep{barr2015oracle}.
 
 
 \section{Methodology}
@@ -249,7 +248,7 @@ P without its skip rule (PALL) & 316 decisive Sonnet test issues & supporting, p
 Contamination probe, image check, validity audit & recorded runs and extra checks & checks on the setup \\
 \bottomrule
 \end{tabularx}
-\caption{This table gives the status of every analysis. Only the first row supports a confirmatory claim.}
+\caption{This table gives the status of every analysis. Only the first row was planned in advance as a test of our main claim.}
 \label{tab:status}
 \end{table*}
 
@@ -316,8 +315,8 @@ VOTE-P                & P's inputs, no expected values   & 11 & 29 & 46 & 148 & 
 B1 issue-only tests   & LLM                              & 11 & 30 & 50 & 171 & 251 (79.4\%) \\
 B2 candidate-aware    & LLM and both diffs               & 11 & 28 & 52 & 189 & \textbf{269 (85.1\%)} \\
 \textbf{P justified expectations} & LLM, both diffs and analysis & \textbf{11} & \textbf{29} & \textbf{51} & \textbf{177} & \textbf{257 (81.3\%)} \\
-B2 without review     & ablation                         & 12 & 33 & 52 & 197 & 282 (89.2\%) \\
-P without review      & ablation                         & 12 & 32 & 50 & 190 & 272 (86.1\%) \\
+B2 without review     & variant                         & 12 & 33 & 52 & 197 & 282 (89.2\%) \\
+P without review      & variant                         & 12 & 32 & 50 & 190 & 272 (86.1\%) \\
 \bottomrule
 \end{tabular}
 \caption{The table counts correct picks with Claude Sonnet 5.5 on issues where exactly one candidate passes the hidden tests (chance is 50\%). P against B2 on the held-out set is the pre-registered result. The last column pools every decisive issue
@@ -558,7 +557,7 @@ noise. Over all 316 test issues it is not, since P lost 18 of the 24 issues wher
 the reviewer, B2 was still ahead of P over all 316 issues (282 against 272), so the reviewer does not hide a gain.
 
 \emph{The skip rule.} Our explanation for P's loss is that it marks some differences as ambiguous and does not
-test them. To test this, we ran an ablation (PALL) where P still justifies each expected value but must test the
+test them. To test this, we ran a version (PALL) where P still justifies each expected value but must test the
 ambiguous differences with its best guess. We wrote the plan before running it (\texttt{data/pall\_plan.md}).
 PALL picked correctly 258 times out of 316 (81.6\%, CI 77.0\% to 85.5\%), against 257 for P and 269 for B2. It won 15
 and lost 14 of the issues where it disagreed with P ($p=1.0$), and won 8 and lost 19 against B2 ($p=0.052$, difference
@@ -860,7 +859,7 @@ pre-registration. She built the larger execution pipeline (SWE-bench containers,
 without a model) and ran every experiment on the university cluster, including the open-weights models and the extra
 pairs of systems. She also did the analysis and is co-leading the writing of this report with Archit.
 \textbf{Taehyun Yang} came up with the project and its research questions and led the work through the midterm,
-including the proposal and the midterm report. He built the original test bench: the B0, B1, B2 and P conditions,
+including the proposal and the midterm report. He built the original test bench: the B0, B1, B2 and P methods,
 sandboxed execution with repeated runs, and the fixed selection rule. He ran the SymPy and Requests development pilots and made the figures, slides and animations for the final presentation.
 \textbf{Archit Kambhamettu} built the comparison framework: the difference records, the rules for what counts as
 evidence for an expected value, the prompts for writing tests and the blind reviewer. He is co-leading the writing of this report with Tanushree.
