@@ -14,7 +14,7 @@ SPLITS = ["heldout", "pair3_sonnet", "pair4_sonnet"]
 ARMS = ["B1", "B2", "P"]
 MAX = 3
 WHY_WRONG = {"no_tests": "wrote no tests", "broken": "no test ran cleanly",
-             "no_separation": "no admitted test told the patches apart, so C1 was picked",
+             "no_separation": "no admitted test told the patches apart, so C1 was chosen",
              "withheld": "the reviewer withheld the test that told them apart",
              "misled": "an admitted test favored the wrong patch"}
 
@@ -56,7 +56,7 @@ CHECK, CROSS = r"\checkmark", r"$\times$"
 esc = lambda s: s.replace("_", r"\_")
 rows = []
 for c in picked:
-    why = "; ".join(f"{a}: {esc(c['why'][a])}" for a in ARMS)
+    why = ". ".join(f"{a}: {esc(c['why'][a])}" for a in ARMS) + "."
     cells = " & ".join(CHECK if c["correct"][a] else CROSS for a in ARMS)
     why = why.replace("its test ", "its test \\texttt{").replace(" failed on", "} failed on")
     why = why.replace("\\_", "\\_\\allowbreak{}")  # let long test names wrap
@@ -65,13 +65,12 @@ tex = (r"""\begin{table*}[t]
 \centering\scriptsize
 \begin{tabularx}{\linewidth}{@{}lccc X@{}}
 \toprule
-Issue & B1 & B2 & P & Why each method picked as it did \\
+Issue & B1 & B2 & P & Why each method chose as it did \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
 \end{tabularx}
-\caption{Curated cases: decisive Sonnet issues (held-out set and the two new pairs) where the methods disagree or all pick
-wrong, up to three per pattern, chosen in order of issue id. The reasons come from the recorded test results.}
+\caption{\textbf{Curated cases.} Each row is a decisive Sonnet issue from the held-out set or the two other pairs on which the methods disagree or all choose wrong. A check mark means the method chose the correct candidate and a cross means it did not. The table shows up to three issues per pattern of right and wrong methods, taken in order of issue id. The reasons come from the recorded test results.}
 \label{tab:curated}
 \end{table*}
 """)

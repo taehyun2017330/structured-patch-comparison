@@ -62,9 +62,9 @@ ax.legend(h, ["Exactly one correct", "Both correct", "Neither correct"], ncol=3,
 save(fig, "fig_headroom")
 
 # 2. held-out (pre-registered) accuracy with Wilson CIs
-order = [("B0", "Fixed order (B0)"), ("SIM", "Patch consensus (SIM)"), ("B1", "Issue-only tests (B1)"),
-         ("B2", "Candidate-aware tests (B2)"), ("P", "Justified expectations (P)"),
-         ("VOTE-B2", "Behavior vote, B2 inputs"), ("B2-norev", "B2 without reviewer"), ("P-norev", "P without reviewer")]
+order = [("B0", "Fixed order (B0)"), ("SIM", "Patch similarity (SIM)"), ("B1", "Issue-only tests (B1)"),
+         ("B2", "Candidate-aware tests (B2)"), ("P", "Justified expected values (P)"),
+         ("VOTE-B2", "Vote on B2's test inputs"), ("B2-norev", "B2 without reviewer"), ("P-norev", "P without reviewer")]
 if SLIDE:  # plainer labels for the talk
     order = [("B0", "Always pick the first patch"), ("SIM", "Most like other agents' patches"),
              ("B1", "Issue-only tests"), ("B2", "Both-patch tests"),
@@ -86,7 +86,7 @@ for i, (m, lab) in enumerate(order[::-1]):
 ax.axvline(50, color=LGREY, lw=1, ls=(0, (3, 3))); ax.text(50.5, len(order) - 0.45, "chance", fontsize=7, color=INK2)
 ax.set_yticks(range(len(order)), [l for _, l in order[::-1]], fontsize=8); ax.tick_params(axis="y", length=0)
 ax.set_xlim(25, 108); ax.set_xlabel("% correct picks, with 95% interval" if SLIDE else
-                                     "Correct picks on decisive issues (%, 95% Wilson CI)")
+                                     "Correct choices on decisive issues (%, with 95% Wilson interval)")
 from matplotlib.lines import Line2D
 ax.legend([Line2D([], [], marker="o", color=INK, lw=2, ms=6), Line2D([], [], marker="o", color=INK, mfc="white", lw=1, alpha=0.6, ms=5)],
           ["all 316 test issues", "pre-registered 36 held-out issues"], loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2,
@@ -95,9 +95,9 @@ ax.grid(axis="x", color=GRID, lw=0.6); ax.set_axisbelow(True)
 save(fig, "fig_heldout")
 
 PLAIN = {"B0": "First patch", "B1": "Issue-only", "B2": "Both-patch", "P": "Justified (ours)"}
-# 3. why picks go wrong: stacked bars per arm, Sonnet held-out vs Qwen (pooled over all its decisive sets)
-cats = [("withheld", "Separating test withheld by reviewer"), ("misled", "Admitted test favored wrong patch"),
-        ("no_separation", "No test separates patches"), ("broken", "Tests do not run"), ("no_tests", "No tests generated")]
+# 3. why choices go wrong: stacked bars per arm, Sonnet held-out vs Qwen (pooled over all its decisive sets)
+cats = [("withheld", "Reviewer withheld the deciding test"), ("misled", "Admitted test favored wrong patch"),
+        ("no_separation", "No test told the patches apart"), ("broken", "Tests did not run"), ("no_tests", "No tests written")]
 groups = [("Sonnet 5.5", ["heldout"]), ("Qwen3-Coder-30B", ["heldout_qwen", "ext_qwen", "pair2_qwen", "pair3_qwen", "pair4_qwen"]),
           ("Devstral-Small", ["heldout_devstral-small"])]
 if fa:
@@ -118,7 +118,7 @@ if fa:
             ylabels.append((y, f"{gname} · {PLAIN[a] if SLIDE else a}")); y += 1
         y += 0.6
     ax.set_yticks([t for t, _ in ylabels], [l for _, l in ylabels], fontsize=7.5); ax.tick_params(axis="y", length=0)
-    ax.invert_yaxis(); ax.set_xlabel("Wrong picks as % of decisive issues, by cause"); ax.set_xlim(0, 60)
+    ax.invert_yaxis(); ax.set_xlabel("Wrong choices as % of decisive issues, by cause"); ax.set_xlim(0, 60)
     h = [plt.Rectangle((0, 0), 1, 1, color=CAT[j]) for j in range(len(cats))]
     ax.legend(h, [l for _, l in cats], fontsize=7, loc="upper left", bbox_to_anchor=(0, -0.2), ncol=3,
               handlelength=1, columnspacing=1.0)
@@ -139,7 +139,7 @@ for i, (m, s) in enumerate(models):
         ax.plot([i + (j - 1.5) * w] * 2, [100 * lo, 100 * hi], color=INK2, lw=0.8)
 ax.axhline(50, color=INK2, lw=0.8, ls=(0, (3, 3)))
 ax.set_xticks(range(len(models)), [f"{m}\nn = {sel['by'][s + '/1']['B0']['n']}" for m, s in models])
-ax.set_ylim(0, 100); ax.set_ylabel("% correct picks")
+ax.set_ylim(0, 100); ax.set_ylabel("% correct choices")
 ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True); ax.tick_params(axis="x", length=0)
 ax.legend(ncol=4, loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=8, handlelength=1)
 save(fig, "fig_models")
@@ -161,7 +161,7 @@ if rbp.exists():
     for yv, a, c in ends:
         ax.text(caps[-1] + 1.5, yv, a, va="center", fontsize=8, color=c)
     ax.axhline(50, color=INK2, lw=0.8, ls=(0, (3, 3)))
-    ax.set_xlabel("Token cap per method (k)"); ax.set_ylabel(f"% correct (n = {bud[str(caps[0])]['n']})"); ax.set_ylim(30, 80)
+    ax.set_xlabel("Token cap per method (k)"); ax.set_ylabel(f"% correct choices (n = {bud[str(caps[0])]['n']})"); ax.set_ylim(30, 80)
     ax.set_xticks(caps); ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True)
     save(fig, "fig_budget")
 print("figures written to", [str(o) for o in OUTS])

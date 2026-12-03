@@ -21,18 +21,15 @@
   \node[stage, right=7mm of b2] (rev) {Run round 1,\\revise once};
   \node[stage, right=of rev] (review) {Blind reviewer\\{\scriptsize no candidates, no outcomes}};
   \node[stage, right=of review] (exec) {Run admitted tests\\$\times 2$ on C1, C2\\{\scriptsize SWE-bench image}};
-  \node[stage, right=of exec, draw=pblue, fill=pblue!8] (sel) {\textbf{Select}\\fewer failures;\\tie $\rightarrow$ C1};
+  \node[stage, right=of exec, draw=pblue, fill=pblue!8] (sel) {\textbf{Select}\\fewer failures,\\tie $\rightarrow$ C1};
   \draw (b1.east) -- (rev.west); \draw (b2.east) -- (rev.west); \draw (p.east) -- (rev.west);
   \draw (rev) -- (review); \draw (review) -- (exec); \draw (exec) -- (sel);
-  % bottom row (below the budget frame): baselines and evaluation
-  \node[data, anchor=north, minimum width=24mm] (vote) at ([yshift=-7mm]p.south -| rev) {\textbf{VOTE}: same inputs on\\3 other systems' patches,\\majority behavior};
-  \node[data, anchor=north, minimum width=24mm] (sim) at ([yshift=-7mm]p.south -| exec) {\textbf{B0} fixed order\\\textbf{SIM} patch consensus};
+  % bottom row (below the budget frame): evaluation
   \node[data, anchor=north, minimum width=24mm] (eval) at ([yshift=-7mm]p.south -| sel) {Official hidden tests\\{\scriptsize labels never shown}};
-  \draw[dashed] (rev.south) -- (vote.north);
   \draw[dashed] (sel.south) -- node[lab, right] {score} (eval.north);
   % budget bracket
   \begin{scope}[on background layer]
     \node[draw=gray!40, dashed, rounded corners, fit=(b1)(p)(rev)(review), inner sep=4pt,
-          label={[lab]above:same model, $\leq$3 calls, 60k-token cap per arm}] {};
+          label={[lab]above:same model, $\leq$3 calls, 60k-token cap per method}] {};
   \end{scope}
 \end{tikzpicture}
