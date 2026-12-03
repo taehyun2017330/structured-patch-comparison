@@ -179,8 +179,7 @@ C1.
 
 \para{Model and budget.}
 All methods use Claude Sonnet 5.5 through the \texttt{claude} command-line tool, with no tools enabled. Each method gets
-at most three calls (generate, revise and review) and at most 60,000 tokens per issue, which we check against the usage
-reported for each call. The code excerpts and the two diffs are long, and 43\% of the Sonnet held-out method runs used
+at most three calls (generate, revise and review) and at most 60,000 tokens per issue, which we check against the usage reported for each call. The tool does not let us set the temperature, so Sonnet uses its default sampling, and we measure the run-to-run variation by repeating the held-out set. The code excerpts and the two diffs are long, and 43\% of the Sonnet held-out method runs used
 more than 24k tokens, so a much lower cap would have cut the revision or the review on many issues. With Qwen, caps of
 20k and 35k gave the same accuracy as 60k (Appendix~\ref{app:models}). We used Sonnet since a Claude subscription was the
 only model access we could use without new spending.
@@ -275,7 +274,7 @@ and its status.
 
 
 \section{Results}
-Table~\ref{tab:glance} summarizes the results. The subsections below give the details.
+Table~\ref{tab:glance} summarizes the results. We report RQ2 before RQ1, since it holds the main result.
 
 \begin{table*}[t]
 \centering\small
@@ -771,7 +770,7 @@ and P were right on all 12.
 
 \subsection{Other models}
 We repeated B1, B2 and P with three open-weights models served with vLLM \citep{kwon2023vllm} on H100 GPUs:
-Qwen3-Coder-30B-A3B in FP8 \citep{qwen2025coder}, Devstral-Small-2507 and gpt-oss-120b. We used the same prompts, budget
+Qwen3-Coder-30B-A3B in FP8 \citep{qwen2025coder}, Devstral-Small-2507 and gpt-oss-120b, at temperature 0.2 with a 64k context. We used the same prompts, budget
 and selection rule, and each model also acted as its own reviewer. Figure~\ref{fig:models} shows the held-out results.
 With Sonnet, the generated tests raise correct choices from 50\% to about 80\%. With Qwen and Devstral the choices stay
 near chance (Qwen: B2 20 and P 19 of 36. Devstral: 18 of 36 for both). The main reason is that their tests often do not
