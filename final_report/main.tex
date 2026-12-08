@@ -242,7 +242,7 @@ of systems, since 36 issues give a wide interval.
 OpenHands and Moatless (114). They test whether the result holds when the candidates come from other systems. For these
 pairs the voters are the three systems not in the pair.
 \end{description}
-All but the pilot ran with the frozen protocol. Together they give 316 \emph{test issues} with one correct candidate,
+With Qwen we also ran a third pair, SWE-agent and Moatless (80 issues), described in Appendix~\ref{app:models}. All but the pilot ran with the frozen protocol. Together they give 316 \emph{test issues} with one correct candidate,
 which we pool for the larger comparison.
 
 \para{Methods.}
@@ -701,13 +701,10 @@ We did not require both candidates to pass the existing tests. On the 47 of the 
 The wrong candidates contain real faults. To test the methods on controlled faults, we also made up to four small mutants of each developer fix, each changing one
 added line: a flipped comparison, \texttt{and} and \texttt{or} swapped, a dropped \texttt{not}, \texttt{True} and
 \texttt{False} swapped, a constant increased by one, or a statement replaced by \texttt{pass}. A mutant counts as caught
-by a method if one of its admitted tests passes on the developer fix and fails on the mutant. We ran this on all 364
-Sonnet issues. 304 developer fixes had at least one line we could mutate, which gave 773 mutants that compile. B1's tests
-caught 57.3\% of them, B2's 60.3\% and P's 59.1\%. To compare with COV fairly, we also counted only the 236 issues where
+by a method if one of its admitted tests passes on the developer fix and fails on the mutant. We ran this on all 340 Sonnet test issues. 285 developer fixes had at least one line we could mutate, which gave 727 mutants that compile. B1's tests caught 57.6\% of them, B2's 60.7\% and P's 59.3\%. To compare with COV fairly, we also counted only the 236 issues where
 COV ran (597 mutants). There B1 caught 57.1\%, B2 60.3\%, P 58.8\% and COV 57.0\%, and at least one method caught 66.3\%.
-Deleting a statement was caught most often (72\% to 73\% for B1, B2 and P). Swapping \texttt{True} and \texttt{False}
-was caught about a quarter of the time. Moving a boundary, such as changing \texttt{<=} to \texttt{<} or \texttt{>} to
-\texttt{>=}, was almost never caught. Of 35 such mutants, no method caught more than 2.
+Deleting a statement was caught most often (73\% to 75\% for B1, B2 and P). Swapping \texttt{True} and \texttt{False} was caught 28\% to 34\% of the time. Moving a boundary, such as changing \texttt{<=} to \texttt{<} or \texttt{>} to
+\texttt{>=}, was almost never caught. Of 33 such mutants, B1, B2, P and COV each caught 1.
 
 \para{Boundary-value tests.}
 Since the tests almost never caught a fault that moves a boundary, we added BND after seeing the seeded-fault results.

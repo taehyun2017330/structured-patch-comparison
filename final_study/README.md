@@ -4,6 +4,37 @@ The study uses real candidate pairs from several repair systems, grouped by how 
 tests, a pilot (24 issues), a pre-registered held-out set (60 issues), the same budget for every method, baselines
 without a model, and one pre-registered metric.
 
+## Quick start
+
+Everything in the report can be reproduced from the recorded runs, with no model, container or GPU. Python 3.11 is
+needed. From the repository root:
+
+```bash
+cd final_study
+curl -LO https://github.com/taehyun2017330/structured-patch-comparison/releases/download/final-study-records-final/records.tar.zst
+tar -I zstd -xf records.tar.zst                  # unpacks records/ (27 MB). Skip the curl in the submission zip.
+python3.11 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt notebook         # matplotlib for the figures, notebook for the demo
+
+python scripts/check_artifact.py                 # 1. check that the code works (about 3 minutes)
+jupyter notebook demo.ipynb                      # 2. demo: main results, worked example, replay any issue
+python scripts/demo_issue.py                     # or replay the worked example in the terminal
+```
+
+1. **Check.** `scripts/check_artifact.py` compiles every Python file, imports the pipeline modules, reruns every
+   analysis script that reads only the records and compares each regenerated result file with the committed one, replays
+   the worked example and redraws the figures. It restores the committed result files afterwards and ends with
+   `All checks passed.` or the list of failed steps.
+2. **Demo.** `demo.ipynb` recomputes Figure 3 and Table 2 from the per-issue records, plots the selection accuracy,
+   replays the worked example (Figure 5) and any other issue, draws the failure-cause figure (Figure 4) and runs the check.
+   It runs top to bottom in about a minute. The committed copy shows its outputs, so it can also be read on GitHub.
+3. **Every number.** The table under "Reproduce every number in the report" gives one command per table, figure and
+   analysis.
+4. **New runs from scratch.** "Run new experiments" below covers what new model calls need: rootless podman with the
+   SWE-bench images, and the `claude` CLI or an OpenAI-compatible model server.
+
+## Files
+
 | Step | Script | Output |
 |---|---|---|
 | How often is exactly one candidate correct? | `scripts/a0_oracle_headroom.py` | `results/a0_headroom.json` |
@@ -39,16 +70,7 @@ These are the settings for every run in the report. Each can be changed with the
 
 ## Reproduce every number in the report
 
-### From a fresh clone (no cluster access needed)
-
-```bash
-git clone https://github.com/taehyun2017330/structured-patch-comparison.git
-cd structured-patch-comparison/final_study
-curl -LO https://github.com/taehyun2017330/structured-patch-comparison/releases/download/final-study-records-final/records.tar.zst
-tar -I zstd -xf records.tar.zst      # 27 MB: unpacks records/ (every per-issue record) and data/*.jsonl
-python3.11 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt   # Python 3.11, matplotlib only
-python analyze.py                    # then any script in the table below
-```
+Set up as in the Quick start above, then run any command in the table below from `final_study/`.
 
 ### Demo: replay one issue
 
@@ -64,7 +86,7 @@ reads only the records, so it needs no model, container or network.
 `records.tar.zst` (a release asset, not in the git tree) holds every per-issue record, including the COV, BND and PALL runs and the seeded-fault runs (`result.json`, `llm_calls.jsonl` with each prompt, response and token
 count, `seeded.json`, `exvote.json`), the case files and the SWE-bench results the headroom analysis reads.
 `paths.py` finds them in `records/` automatically. To use another location, set `SEL_RUNS` and `SEL_EXPERIMENTS`.
-We checked this on a fresh clone: every analysis script runs, and the regenerated results match the committed ones.
+`python scripts/check_artifact.py` checks that every analysis script runs and that the regenerated results match the committed ones.
 Two parts need more than the records: new runs need the SWE-bench images and a model, and
 `scripts/contamination_probe.py` and `scripts/image_equivalence.py` make model calls or run containers.
 
@@ -89,6 +111,8 @@ scripts read only the recorded runs.
 | P without its skip rule (PALL), plan in `data/pall_plan.md` | `python scripts/pall_extra.py` | `results/pall.json` |
 | Curated cases (Table 4) | `python scripts/curated_cases.py` | `results/curated_cases.tex` |
 | Replay one issue (demo) | `python scripts/demo_issue.py` | printed |
+| Demo notebook | `jupyter notebook demo.ipynb` | in the notebook |
+| Check the whole artifact | `python scripts/check_artifact.py` | printed |
 | Contamination probe (model calls) | `python scripts/contamination_probe.py` | `results/contamination_probe.json` |
 | Image equivalence (containers) | `python scripts/image_equivalence.py` | `results/image_equivalence.json` |
 | All figures | `python scripts/figures.py <out_dir>` | `fig_*.pdf` |

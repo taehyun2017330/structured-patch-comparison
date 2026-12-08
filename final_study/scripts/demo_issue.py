@@ -43,4 +43,4 @@ for arm in ("B1", "B2", "P"):
     pick = "C2" if fails["C2"] < fails["C1"] else "C1"
     tie = " (a tie, so the first patch)" if fails["C1"] == fails["C2"] else ""
     ok = "right" if r["labels"][pick] else "wrong"
-    print(f"  kept tests failed: {short['C1']} {fails['C1']}, {short['C2']} {fails['C2']}  ->  picks {short[pick]}{tie}, which is {ok}")
+    print(f"  kept tests failed: {short['C1']} {fails['C1']}, {short['C2']} {fails['C2']}  ->  chooses {short[pick]}{tie}, which is {ok}")

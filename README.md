@@ -1,8 +1,8 @@
 # Structured patch comparison
 
 > **Final project (CMSC 848N, Fall 2026):** the final study, *Tests That Break Plausible Patches*, is in
-> [`final_study/`](final_study/README.md). Its README has the setup, the run settings and one command per number in the
-> report. The report source is in [`final_report/`](final_report/), and the per-issue records are the `records.tar.zst`
+> [`final_study/`](final_study/README.md). Its README has a quick start (setup, a check that the code works and a
+> demo notebook, `final_study/demo.ipynb`), the run settings and one command per number in the report. The report source is in [`final_report/`](final_report/), and the per-issue records are the `records.tar.zst`
 > asset of the [`final-study-records-final`](https://github.com/taehyun2017330/structured-patch-comparison/releases/tag/final-study-records-final)
 > release. The rest of this README describes the original pipeline on one SymPy case.
 

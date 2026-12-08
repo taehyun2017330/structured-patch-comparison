@@ -69,6 +69,8 @@ for f in glob.glob(f"{R}/seeded/*/*/seeded.json"):
     sp = pathlib.Path(f).parent.parent.name
     if sp not in PAIRS and sp.rsplit("_", 1)[-1] in ("cov", "bnd", "pall"):
         continue  # another extra method's seeded runs; counting them would double the base mutants
+    if sp == "pilot":
+        continue  # the pilot only checked the pipeline; the report gives no results from it
     d = json.load(open(f))
     seed[(PAIRS.get(sp, sp), d["instance_id"])][sp] = d
 caught = collections.Counter(); total = 0; issues = 0; by_op = collections.defaultdict(collections.Counter)
