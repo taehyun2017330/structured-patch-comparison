@@ -10,7 +10,8 @@ cases = {json.loads(l)["instance_id"]: json.loads(l) for l in open(HERE / "data"
 done = [f for f in sorted(R.glob("*/result.json")) if "ghcr" not in json.loads(f.read_text()).get("image", "")]
 random.Random(7).shuffle(done)
 agree = total = 0; details = []
-tmp = pathlib.Path("/tmp/tbanerje/imgeq"); tmp.mkdir(parents=True, exist_ok=True)
+import tempfile
+tmp = pathlib.Path(tempfile.mkdtemp(prefix="imgeq_"))
 for f in done[:10]:
     r = json.loads(f.read_text()); iid = r["instance_id"]
     C = {c["id"]: c["patch"] for c in cases[iid]["candidates"]}

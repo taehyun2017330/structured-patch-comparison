@@ -30,7 +30,12 @@ python scripts/demo_issue.py                     # or replay the worked example 
    It runs top to bottom in about a minute. The committed copy shows its outputs, so it can also be read on GitHub.
 3. **Every number.** The table under "Reproduce every number in the report" gives one command per table, figure and
    analysis.
-4. **New runs from scratch.** "Run new experiments" below covers what new model calls need: rootless podman with the
+4. **One issue live (optional).** Section 7 of the notebook reruns the whole pipeline on one issue with new model
+   calls, when `RUN_LIVE = True`. It needs Linux with rootless podman and the `claude` CLI logged in with a claude.ai
+   subscription (`claude auth login`). It never uses an API key: `run_issue.py` refuses to start without a subscription
+   login. One issue takes 2 to 5 minutes and about 80k tokens, plus a 3 GB image download the first time. The terminal
+   equivalent is `python run_issue.py django__django-11333 runs_live/live/django__django-11333`.
+5. **New runs from scratch.** "Run new experiments" below covers what new model calls need: rootless podman with the
    SWE-bench images, and the `claude` CLI or an OpenAI-compatible model server.
 
 ## Files

@@ -10,6 +10,7 @@ set -u
 : "${LIST:?}" "${OUT:?}"
 export XDG_RUNTIME_DIR=/scratch0/$USER/xdg-$SLURM_JOB_ID; mkdir -p $XDG_RUNTIME_DIR; chmod 700 $XDG_RUNTIME_DIR
 export SEL_PODROOT=/scratch0/$USER/podroot-$SLURM_JOB_ID SEL_PODRUN=$XDG_RUNTIME_DIR/run SEL_CGROUPFS=1
+export SEL_VLLM_URL_DIR=${SEL_VLLM_URL_DIR:-/fs/nexus-scratch/tbanerje/patchsel/vllm_urls}  # where slurm/model_server.sbatch registers server URLs
 FS=/fs/nexus-projects/Generative_Detection/workspace/courses/structured-patch-comparison/final_study
 PY=/fs/nexus-projects/Generative_Detection/miniconda3/envs/patchsel/bin/python
 N=${SLURM_ARRAY_TASK_COUNT:-1}; K=${SLURM_ARRAY_TASK_ID:-0}

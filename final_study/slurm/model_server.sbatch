@@ -9,7 +9,7 @@
 # Registers its URL at vllm_urls/$NAME/$SLURM_JOB_ID.url once healthy; removed on exit.
 set -u
 : "${HF_MODEL:?}" "${NAME:?}"; EXTRA=${EXTRA:-}
-ROOT=/fs/nexus-scratch/tbanerje/patchsel
+ROOT=${SEL_ROOT:-/fs/nexus-scratch/tbanerje/patchsel}  # cluster folder for models and server URLs
 mkdir -p $ROOT/vllm_urls/$NAME; URL=$ROOT/vllm_urls/$NAME/$SLURM_JOB_ID.url; trap "rm -f $URL" EXIT
 PORT=$((20000 + RANDOM % 20000))
 # weights go to the GPU node's local disk (shared scratch quota is full)

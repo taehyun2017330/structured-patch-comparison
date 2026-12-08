@@ -11,7 +11,7 @@
 # OpenAI-compatible server for the open-weights generator (Qwen3-Coder-30B-A3B-Instruct-FP8).
 # Writes its base URL to $BASE_FILE so the pipeline on the head node can find it.
 set -eu
-ROOT=/fs/nexus-scratch/tbanerje/patchsel
+ROOT=${SEL_ROOT:-/fs/nexus-scratch/tbanerje/patchsel}  # cluster folder for models and server URLs
 BASE_FILE=$ROOT/vllm_base_url
 PORT=$((20000 + RANDOM % 20000))
 export HF_HUB_CACHE=$ROOT/models HF_HUB_OFFLINE=1

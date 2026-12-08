@@ -11,7 +11,7 @@ B0 fixed order, SIM patch-consensus, VOTE behavioral consensus over 3 other syst
 
 Usage: python run_issue.py <instance_id> <out_dir>
 """
-import concurrent.futures as cf, hashlib, json, os, pathlib, re, subprocess, sys, time, uuid
+import concurrent.futures as cf, hashlib, json, os, pathlib, re, subprocess, sys, time, uuid, getpass
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -48,8 +48,9 @@ def changed_new_lines(patch):
     return out  # exploratory: generators see and tests run on all five candidates
 REPEATS = 2
 FN_TIMEOUT = 60
-PODMAN = ["podman", "--root", os.environ.get("SEL_PODROOT", "/tmp/tbanerje/podroot"),
-          "--runroot", os.environ.get("SEL_PODRUN", "/tmp/tbanerje/podrun"),
+_TMP = f"/tmp/{getpass.getuser()}"  # podman storage defaults to a per-user folder; override with SEL_PODROOT/SEL_PODRUN
+PODMAN = ["podman", "--root", os.environ.get("SEL_PODROOT", f"{_TMP}/podroot"),
+          "--runroot", os.environ.get("SEL_PODRUN", f"{_TMP}/podrun"),
           "--storage-opt", "overlay.ignore_chown_errors=true"]  # images with UIDs outside subuid range
 if os.environ.get("SEL_CGROUPFS"):  # compute nodes without a systemd user session
     PODMAN += ["--cgroup-manager=cgroupfs"]
@@ -132,7 +133,8 @@ def llm_openai(prompt, acct, label, outdir):
     d, err = None, None
     for attempt in range(8):
         # any live vLLM replica (one URL file per Slurm job) or the original single server
-        urls = [open(f).read().strip() for f in glob.glob(f"/fs/nexus-scratch/tbanerje/patchsel/vllm_urls/{MODEL}/*.url")]
+        url_dir = os.environ.get("SEL_VLLM_URL_DIR")  # optional folder of <model>/*.url files written by slurm/model_server.sbatch
+        urls = [open(f).read().strip() for f in glob.glob(f"{url_dir}/{MODEL}/*.url")] if url_dir else []
         if os.environ.get("SEL_OPENAI_BASE_FILE") and os.path.exists(os.environ["SEL_OPENAI_BASE_FILE"]):
             urls.append(open(os.environ["SEL_OPENAI_BASE_FILE"]).read().strip())
         base = random.choice(urls or [os.environ.get("SEL_OPENAI_BASE", "")])
