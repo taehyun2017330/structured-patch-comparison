@@ -1,0 +1,934 @@
+{
+ "instance_id": "django__django-11333",
+ "repo": "django/django",
+ "split": "heldout",
+ "n_correct": 1,
+ "model": "claude-sonnet-5-5",
+ "token_cap": 60000,
+ "labels": {
+  "C1": false,
+  "C2": true
+ },
+ "systems": {
+  "C1": "20241202_agentless-1.5_claude-3.5-sonnet-20241022",
+  "C2": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022"
+ },
+ "voter_systems": {
+  "V1": "20250225_sweagent_claude-3-7-sonnet",
+  "V2": "20250122_autocoderover-v2.1-claude-3-5-sonnet-20241022",
+  "V3": "20250611_moatless_claude-4-sonnet-20250514"
+ },
+ "pool5": false,
+ "apply_ok": {
+  "orig": true,
+  "C1": true,
+  "C2": true,
+  "V1": true,
+  "V2": true,
+  "V3": true,
+  "gold": true
+ },
+ "arms": {
+  "B1": {
+   "arm": "B1",
+   "module_r1": "import django\nfrom django.conf import settings\nif not settings.configured:\n    settings.configure(\n        INSTALLED_APPS=[\"django.contrib.contenttypes\", \"django.contrib.auth\"],\n        DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}},\n        USE_TZ=True,\n        ROOT_URLCONF=\"django.contrib.auth.urls\",\n    )\ndjango.setup()\n\nfrom django.urls import resolvers, base, set_urlconf, get_resolver, reverse, clear_url_caches\n\n\ndef test_get_resolver_same_for_none_and_root_urlconf():\n    clear_url_caches()\n    r1 = get_resolver(None)\n    r2 = get_resolver(settings.ROOT_URLCONF)\n    assert r1 is r2, (repr(r1), repr(r2))\n\n\ndef test_get_resolver_no_arg_same_as_root_urlconf():\n    clear_url_caches()\n    r1 = get_resolver()\n    r2 = get_resolver(settings.ROOT_URLCONF)\n    assert r1 is r2, (repr(r1), repr(r2))\n\n\ndef test_reverse_before_and_after_set_urlconf_populates_once():\n    clear_url_caches()\n    calls = []\n    orig = resolvers.URLResolver._populate\n\n    def counting(self):\n        calls.append(self)\n        return orig(self)\n\n    resolvers.URLResolver._populate = counting\n    try:\n        set_urlconf(None)\n        reverse(\"login\")\n        set_urlconf(settings.ROOT_URLCONF)\n        reverse(\"login\")\n        set_urlconf(None)\n    finally:\n        resolvers.URLResolver._populate = orig\n    ids = {id(c) for c in calls}\n    assert len(ids) == 1, \"populated %d distinct resolvers\" % len(ids)\n",
+   "feedback_r1": {
+    "test_get_resolver_same_for_none_and_root_urlconf": {
+     "orig": {
+      "status": "fail",
+      "exc_type": "AssertionError",
+      "msg": "(\"<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>\", \"<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>\")"
+     }
+    },
+    "test_get_resolver_no_arg_same_as_root_urlconf": {
+     "orig": {
+      "status": "fail",
+      "exc_type": "AssertionError",
+      "msg": "(\"<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>\", \"<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>\")"
+     }
+    },
+    "test_reverse_before_and_after_set_urlconf_populates_once": {
+     "orig": {
+      "status": "fail",
+      "exc_type": "AssertionError",
+      "msg": "populated 2 distinct resolvers"
+     }
+    }
+   },
+   "module_final": "import django\nfrom django.conf import settings\nif not settings.configured:\n    settings.configure(\n        INSTALLED_APPS=[\"django.contrib.contenttypes\", \"django.contrib.auth\"],\n        DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}},\n        USE_TZ=True,\n        ROOT_URLCONF=\"django.contrib.auth.urls\",\n    )\ndjango.setup()\n\nfrom django.urls import resolvers, base, set_urlconf, get_resolver, reverse, clear_url_caches\n\n\ndef test_get_resolver_same_for_none_and_root_urlconf():\n    clear_url_caches()\n    r1 = get_resolver(None)\n    r2 = get_resolver(settings.ROOT_URLCONF)\n    assert r1 is r2, (repr(r1), repr(r2))\n\n\ndef test_get_resolver_no_arg_same_as_root_urlconf():\n    clear_url_caches()\n    r1 = get_resolver()\n    r2 = get_resolver(settings.ROOT_URLCONF)\n    assert r1 is r2, (repr(r1), repr(r2))\n\n\ndef test_reverse_before_and_after_set_urlconf_populates_once():\n    clear_url_caches()\n    calls = []\n    orig = resolvers.URLResolver._populate\n\n    def counting(self):\n        calls.append(self)\n        return orig(self)\n\n    resolvers.URLResolver._populate = counting\n    try:\n        set_urlconf(None)\n        reverse(\"login\")\n        set_urlconf(settings.ROOT_URLCONF)\n        reverse(\"login\")\n        set_urlconf(None)\n    finally:\n        resolvers.URLResolver._populate = orig\n    ids = {id(c) for c in calls}\n    assert len(ids) == 1, \"populated %d distinct resolvers\" % len(ids)\n",
+   "review": [
+    {
+     "name": "test_get_resolver_same_for_none_and_root_urlconf",
+     "decision": "ADMIT",
+     "reason": "The issue says get_resolver(None) and get_resolver(settings.ROOT_URLCONF) build separate resolvers. A correct fix normalizes None to ROOT_URLCONF before the cached call, so both calls must return the same object."
+    },
+    {
+     "name": "test_get_resolver_no_arg_same_as_root_urlconf",
+     "decision": "ADMIT",
+     "reason": "This is the same behavior as the first test, using the default argument. Any fix that looks up settings.ROOT_URLCONF before memoization makes the two calls share one cached resolver."
+    },
+    {
+     "name": "test_reverse_before_and_after_set_urlconf_populates_once",
+     "decision": "ADMIT",
+     "reason": "This reproduces the issue scenario of reverse before and after set_urlconf. The auth urls are flat, so only one resolver is populated, and a correct fix must populate exactly one distinct resolver. Counting distinct resolver ids, not calls, avoids depending on how many times _populate runs."
+    }
+   ],
+   "admitted": [
+    "test_get_resolver_same_for_none_and_root_urlconf",
+    "test_get_resolver_no_arg_same_as_root_urlconf",
+    "test_reverse_before_and_after_set_urlconf_populates_once"
+   ],
+   "final": {
+    "test_get_resolver_same_for_none_and_root_urlconf": {
+     "orig": [
+      {
+       "status": "fail",
+       "exc_type": "AssertionError",
+       "msg": "(\"<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>\", \"<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>\")"
+      },
+      {
+       "status": "fail",
+       "exc_type": "AssertionError",
+       "msg": "(\"<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>\", \"<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>\")"
+      }
+     ],
+     "C1": [
+      {
+       "status": "error",
+       "exc_type": "AttributeError",
+       "msg": "'function' object has no attribute 'cache_clear'",
+       "tb": "Traceback (most recent call last):\n  File \"/selwork/runner.py\", line 32, in <module>\n    getattr(m, fn)()\n  File \"/selwork/B1_final.py\", line 16, in test_get_resolver_same_for_none_and_root_urlconf\n    clear_url_caches()\n  File \"/testbed/django/urls/base.py\", line 95, in clear_url_caches\n    get_resolver.cache_clear()\nAttributeError: 'function' object has no attribute 'cache_clear'\n"
+      },
+      {
+       "status": "error",
+       "exc_type": "AttributeError",
+       "msg": "'function' object has no attribute 'cache_clear'",
+       "tb": "Traceback (most recent call last):\n  File \"/selwork/runner.py\", line 32, in <module>\n    getattr(m, fn)()\n  File \"/selwork/B1_final.py\", line 16, in test_get_resolver_same_for_none_and_root_urlconf\n    clear_url_caches()\n  File \"/testbed/django/urls/base.py\", line 95, in clear_url_caches\n    get_resolver.cache_clear()\nAttributeError: 'function' object has no attribute 'cache_clear'\n"
+      }
+     ],
+     "C2": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      },
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    },
+    "test_get_resolver_no_arg_same_as_root_urlconf": {
+     "orig": [
+      {
+       "status": "fail",
+       "exc_type": "AssertionError",
+       "msg": "(\"<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>\", \"<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>\")"
+      },
+      {
+       "status": "fail",
+       "exc_type": "AssertionError",
+       "msg": "(\"<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>\", \"<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>\")"
+      }
+     ],
+     "C1": [
+      {
+       "status": "error",
+       "exc_type": "AttributeError",
+       "msg": "'function' object has no attribute 'cache_clear'",
+       "tb": "Traceback (most recent call last):\n  File \"/selwork/runner.py\", line 32, in <module>\n    getattr(m, fn)()\n  File \"/selwork/B1_final.py\", line 23, in test_get_resolver_no_arg_same_as_root_urlconf\n    clear_url_caches()\n  File \"/testbed/django/urls/base.py\", line 95, in clear_url_caches\n    get_resolver.cache_clear()\nAttributeError: 'function' object has no attribute 'cache_clear'\n"
+      },
+      {
+       "status": "error",
+       "exc_type": "AttributeError",
+       "msg": "'function' object has no attribute 'cache_clear'",
+       "tb": "Traceback (most recent call last):\n  File \"/selwork/runner.py\", line 32, in <module>\n    getattr(m, fn)()\n  File \"/selwork/B1_final.py\", line 23, in test_get_resolver_no_arg_same_as_root_urlconf\n    clear_url_caches()\n  File \"/testbed/django/urls/base.py\", line 95, in clear_url_caches\n    get_resolver.cache_clear()\nAttributeError: 'function' object has no attribute 'cache_clear'\n"
+      }
+     ],
+     "C2": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      },
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    },
+    "test_reverse_before_and_after_set_urlconf_populates_once": {
+     "orig": [
+      {
+       "status": "fail",
+       "exc_type": "AssertionError",
+       "msg": "populated 2 distinct resolvers"
+      },
+      {
+       "status": "fail",
+       "exc_type": "AssertionError",
+       "msg": "populated 2 distinct resolvers"
+      }
+     ],
+     "C1": [
+      {
+       "status": "error",
+       "exc_type": "AttributeError",
+       "msg": "'function' object has no attribute 'cache_clear'",
+       "tb": "Traceback (most recent call last):\n  File \"/selwork/runner.py\", line 32, in <module>\n    getattr(m, fn)()\n  File \"/selwork/B1_final.py\", line 30, in test_reverse_before_and_after_set_urlconf_populates_once\n    clear_url_caches()\n  File \"/testbed/django/urls/base.py\", line 95, in clear_url_caches\n    get_resolver.cache_clear()\nAttributeError: 'function' object has no attribute 'cache_clear'\n"
+      },
+      {
+       "status": "error",
+       "exc_type": "AttributeError",
+       "msg": "'function' object has no attribute 'cache_clear'",
+       "tb": "Traceback (most recent call last):\n  File \"/selwork/runner.py\", line 32, in <module>\n    getattr(m, fn)()\n  File \"/selwork/B1_final.py\", line 30, in test_reverse_before_and_after_set_urlconf_populates_once\n    clear_url_caches()\n  File \"/testbed/django/urls/base.py\", line 95, in clear_url_caches\n    get_resolver.cache_clear()\nAttributeError: 'function' object has no attribute 'cache_clear'\n"
+      }
+     ],
+     "C2": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      },
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    }
+   },
+   "voters": {
+    "test_get_resolver_same_for_none_and_root_urlconf": {
+     "V1": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ],
+     "V2": [
+      {
+       "status": "fail",
+       "exc_type": "AssertionError",
+       "msg": "(\"<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>\", \"<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>\")"
+      }
+     ],
+     "V3": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    },
+    "test_get_resolver_no_arg_same_as_root_urlconf": {
+     "V1": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ],
+     "V2": [
+      {
+       "status": "fail",
+       "exc_type": "AssertionError",
+       "msg": "(\"<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>\", \"<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>\")"
+      }
+     ],
+     "V3": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    },
+    "test_reverse_before_and_after_set_urlconf_populates_once": {
+     "V1": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ],
+     "V2": [
+      {
+       "status": "fail",
+       "exc_type": "AssertionError",
+       "msg": "populated 2 distinct resolvers"
+      }
+     ],
+     "V3": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    }
+   },
+   "acct": {
+    "tokens": 22400,
+    "calls": 3,
+    "list_usd": 0.099548,
+    "skipped": []
+   },
+   "gold": {
+    "test_get_resolver_same_for_none_and_root_urlconf": {
+     "gold": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    },
+    "test_get_resolver_no_arg_same_as_root_urlconf": {
+     "gold": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    },
+    "test_reverse_before_and_after_set_urlconf_populates_once": {
+     "gold": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    }
+   }
+  },
+  "B2": {
+   "arm": "B2",
+   "module_r1": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(\n        INSTALLED_APPS=[\"django.contrib.contenttypes\", \"django.contrib.auth\"],\n        DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}},\n        USE_TZ=True,\n        ROOT_URLCONF=\"django.contrib.auth.urls\",\n    )\ndjango.setup()\n\nfrom django.urls import clear_url_caches, set_urlconf\nfrom django.urls.resolvers import get_resolver\n\n\ndef test_none_and_root_urlconf_share_resolver():\n    clear_url_caches()\n    r1 = get_resolver(None)\n    r2 = get_resolver(settings.ROOT_URLCONF)\n    assert r1 is r2, (r1, r2)\n\n\ndef test_default_call_and_after_set_urlconf_share_resolver():\n    clear_url_caches()\n    r_before = get_resolver()\n    set_urlconf(settings.ROOT_URLCONF)\n    try:\n        from django.urls.base import get_urlconf\n        r_after = get_resolver(get_urlconf())\n    finally:\n        set_urlconf(None)\n    assert r_before is r_after, (r_before, r_after)\n\n\ndef test_clear_url_caches_resets_resolver():\n    r1 = get_resolver(None)\n    clear_url_caches()\n    r2 = get_resolver(None)\n    r3 = get_resolver(settings.ROOT_URLCONF)\n    assert r1 is not r2, (r1, r2)\n    assert r2 is r3, (r2, r3)\n",
+   "feedback_r1": {
+    "test_none_and_root_urlconf_share_resolver": {
+     "orig": {
+      "status": "fail",
+      "exc_type": "AssertionError",
+      "msg": "(<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>, <URLResolver 'django.contrib.auth.urls' (None:None) '^/'>)"
+     },
+     "C1": {
+      "status": "error",
+      "exc_type": "AttributeError",
+      "msg": "'function' object has no attribute 'cache_clear'",
+      "tb": "Traceback (most recent call last):\n  File \"/selwork/runner.py\", line 32, in <module>\n    getattr(m, fn)()\n  File \"/selwork/B2_r1.py\", line 18, in test_none_and_root_urlconf_share_resolver\n    clear_url_caches()\n  File \"/testbed/django/urls/base.py\", line 95, in clear_url_caches\n    get_resolver.cache_clear()\nAttributeError: 'function' object has no attribute 'cache_clear'\n"
+     },
+     "C2": {
+      "status": "pass",
+      "exc_type": null,
+      "msg": ""
+     }
+    },
+    "test_default_call_and_after_set_urlconf_share_resolver": {
+     "orig": {
+      "status": "fail",
+      "exc_type": "AssertionError",
+      "msg": "(<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>, <URLResolver 'django.contrib.auth.urls' (None:None) '^/'>)"
+     },
+     "C1": {
+      "status": "error",
+      "exc_type": "AttributeError",
+      "msg": "'function' object has no attribute 'cache_clear'",
+      "tb": "Traceback (most recent call last):\n  File \"/selwork/runner.py\", line 32, in <module>\n    getattr(m, fn)()\n  File \"/selwork/B2_r1.py\", line 25, in test_default_call_and_after_set_urlconf_share_resolver\n    clear_url_caches()\n  File \"/testbed/django/urls/base.py\", line 95, in clear_url_caches\n    get_resolver.cache_clear()\nAttributeError: 'function' object has no attribute 'cache_clear'\n"
+     },
+     "C2": {
+      "status": "pass",
+      "exc_type": null,
+      "msg": ""
+     }
+    },
+    "test_clear_url_caches_resets_resolver": {
+     "orig": {
+      "status": "fail",
+      "exc_type": "AssertionError",
+      "msg": "(<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>, <URLResolver 'django.contrib.auth.urls' (None:None) '^/'>)"
+     },
+     "C1": {
+      "status": "error",
+      "exc_type": "AttributeError",
+      "msg": "'function' object has no attribute 'cache_clear'",
+      "tb": "Traceback (most recent call last):\n  File \"/selwork/runner.py\", line 32, in <module>\n    getattr(m, fn)()\n  File \"/selwork/B2_r1.py\", line 38, in test_clear_url_caches_resets_resolver\n    clear_url_caches()\n  File \"/testbed/django/urls/base.py\", line 95, in clear_url_caches\n    get_resolver.cache_clear()\nAttributeError: 'function' object has no attribute 'cache_clear'\n"
+     },
+     "C2": {
+      "status": "pass",
+      "exc_type": null,
+      "msg": ""
+     }
+    }
+   },
+   "module_final": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(\n        INSTALLED_APPS=[\"django.contrib.contenttypes\", \"django.contrib.auth\"],\n        DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}},\n        USE_TZ=True,\n        ROOT_URLCONF=\"django.contrib.auth.urls\",\n    )\ndjango.setup()\n\nfrom django.urls import clear_url_caches, set_urlconf\nfrom django.urls.resolvers import get_resolver\n\n\ndef test_none_and_root_urlconf_share_resolver():\n    clear_url_caches()\n    r1 = get_resolver(None)\n    r2 = get_resolver(settings.ROOT_URLCONF)\n    assert r1 is r2, (r1, r2)\n\n\ndef test_default_call_and_after_set_urlconf_share_resolver():\n    clear_url_caches()\n    r_before = get_resolver()\n    set_urlconf(settings.ROOT_URLCONF)\n    try:\n        from django.urls.base import get_urlconf\n        r_after = get_resolver(get_urlconf())\n    finally:\n        set_urlconf(None)\n    assert r_before is r_after, (r_before, r_after)\n\n\ndef test_clear_url_caches_resets_resolver():\n    r1 = get_resolver(None)\n    clear_url_caches()\n    r2 = get_resolver(None)\n    r3 = get_resolver(settings.ROOT_URLCONF)\n    assert r1 is not r2, (r1, r2)\n    assert r2 is r3, (r2, r3)\n",
+   "review": [
+    {
+     "name": "test_none_and_root_urlconf_share_resolver",
+     "decision": "ADMIT",
+     "reason": "This is the issue's core claim: get_resolver(None) and get_resolver(settings.ROOT_URLCONF) must return the same cached resolver instead of building two. A correct fix has to pass it."
+    },
+    {
+     "name": "test_default_call_and_after_set_urlconf_share_resolver",
+     "decision": "ADMIT",
+     "reason": "It reproduces the issue's scenario: a call before set_urlconf (urlconf None) and a call after it (urlconf set to ROOT_URLCONF). The issue says these should not produce two resolvers. It uses only public APIs and the cleanup is correct."
+    },
+    {
+     "name": "test_clear_url_caches_resets_resolver",
+     "decision": "ADMIT",
+     "reason": "After clear_url_caches a new resolver object is built, so r1 is not r2 for any implementation. Afterwards None and ROOT_URLCONF must map to the same resolver, which follows from the issue. It uses only the public clear_url_caches, so it does not depend on how the fix caches internally."
+    }
+   ],
+   "admitted": [
+    "test_none_and_root_urlconf_share_resolver",
+    "test_default_call_and_after_set_urlconf_share_resolver",
+    "test_clear_url_caches_resets_resolver"
+   ],
+   "final": {
+    "test_none_and_root_urlconf_share_resolver": {
+     "orig": [
+      {
+       "status": "fail",
+       "exc_type": "AssertionError",
+       "msg": "(<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>, <URLResolver 'django.contrib.auth.urls' (None:None) '^/'>)"
+      },
+      {
+       "status": "fail",
+       "exc_type": "AssertionError",
+       "msg": "(<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>, <URLResolver 'django.contrib.auth.urls' (None:None) '^/'>)"
+      }
+     ],
+     "C1": [
+      {
+       "status": "error",
+       "exc_type": "AttributeError",
+       "msg": "'function' object has no attribute 'cache_clear'",
+       "tb": "Traceback (most recent call last):\n  File \"/selwork/runner.py\", line 32, in <module>\n    getattr(m, fn)()\n  File \"/selwork/B2_final.py\", line 18, in test_none_and_root_urlconf_share_resolver\n    clear_url_caches()\n  File \"/testbed/django/urls/base.py\", line 95, in clear_url_caches\n    get_resolver.cache_clear()\nAttributeError: 'function' object has no attribute 'cache_clear'\n"
+      },
+      {
+       "status": "error",
+       "exc_type": "AttributeError",
+       "msg": "'function' object has no attribute 'cache_clear'",
+       "tb": "Traceback (most recent call last):\n  File \"/selwork/runner.py\", line 32, in <module>\n    getattr(m, fn)()\n  File \"/selwork/B2_final.py\", line 18, in test_none_and_root_urlconf_share_resolver\n    clear_url_caches()\n  File \"/testbed/django/urls/base.py\", line 95, in clear_url_caches\n    get_resolver.cache_clear()\nAttributeError: 'function' object has no attribute 'cache_clear'\n"
+      }
+     ],
+     "C2": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      },
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    },
+    "test_default_call_and_after_set_urlconf_share_resolver": {
+     "orig": [
+      {
+       "status": "fail",
+       "exc_type": "AssertionError",
+       "msg": "(<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>, <URLResolver 'django.contrib.auth.urls' (None:None) '^/'>)"
+      },
+      {
+       "status": "fail",
+       "exc_type": "AssertionError",
+       "msg": "(<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>, <URLResolver 'django.contrib.auth.urls' (None:None) '^/'>)"
+      }
+     ],
+     "C1": [
+      {
+       "status": "error",
+       "exc_type": "AttributeError",
+       "msg": "'function' object has no attribute 'cache_clear'",
+       "tb": "Traceback (most recent call last):\n  File \"/selwork/runner.py\", line 32, in <module>\n    getattr(m, fn)()\n  File \"/selwork/B2_final.py\", line 25, in test_default_call_and_after_set_urlconf_share_resolver\n    clear_url_caches()\n  File \"/testbed/django/urls/base.py\", line 95, in clear_url_caches\n    get_resolver.cache_clear()\nAttributeError: 'function' object has no attribute 'cache_clear'\n"
+      },
+      {
+       "status": "error",
+       "exc_type": "AttributeError",
+       "msg": "'function' object has no attribute 'cache_clear'",
+       "tb": "Traceback (most recent call last):\n  File \"/selwork/runner.py\", line 32, in <module>\n    getattr(m, fn)()\n  File \"/selwork/B2_final.py\", line 25, in test_default_call_and_after_set_urlconf_share_resolver\n    clear_url_caches()\n  File \"/testbed/django/urls/base.py\", line 95, in clear_url_caches\n    get_resolver.cache_clear()\nAttributeError: 'function' object has no attribute 'cache_clear'\n"
+      }
+     ],
+     "C2": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      },
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    },
+    "test_clear_url_caches_resets_resolver": {
+     "orig": [
+      {
+       "status": "fail",
+       "exc_type": "AssertionError",
+       "msg": "(<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>, <URLResolver 'django.contrib.auth.urls' (None:None) '^/'>)"
+      },
+      {
+       "status": "fail",
+       "exc_type": "AssertionError",
+       "msg": "(<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>, <URLResolver 'django.contrib.auth.urls' (None:None) '^/'>)"
+      }
+     ],
+     "C1": [
+      {
+       "status": "error",
+       "exc_type": "AttributeError",
+       "msg": "'function' object has no attribute 'cache_clear'",
+       "tb": "Traceback (most recent call last):\n  File \"/selwork/runner.py\", line 32, in <module>\n    getattr(m, fn)()\n  File \"/selwork/B2_final.py\", line 38, in test_clear_url_caches_resets_resolver\n    clear_url_caches()\n  File \"/testbed/django/urls/base.py\", line 95, in clear_url_caches\n    get_resolver.cache_clear()\nAttributeError: 'function' object has no attribute 'cache_clear'\n"
+      },
+      {
+       "status": "error",
+       "exc_type": "AttributeError",
+       "msg": "'function' object has no attribute 'cache_clear'",
+       "tb": "Traceback (most recent call last):\n  File \"/selwork/runner.py\", line 32, in <module>\n    getattr(m, fn)()\n  File \"/selwork/B2_final.py\", line 38, in test_clear_url_caches_resets_resolver\n    clear_url_caches()\n  File \"/testbed/django/urls/base.py\", line 95, in clear_url_caches\n    get_resolver.cache_clear()\nAttributeError: 'function' object has no attribute 'cache_clear'\n"
+      }
+     ],
+     "C2": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      },
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    }
+   },
+   "voters": {
+    "test_none_and_root_urlconf_share_resolver": {
+     "V1": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ],
+     "V2": [
+      {
+       "status": "fail",
+       "exc_type": "AssertionError",
+       "msg": "(<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>, <URLResolver 'django.contrib.auth.urls' (None:None) '^/'>)"
+      }
+     ],
+     "V3": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    },
+    "test_default_call_and_after_set_urlconf_share_resolver": {
+     "V1": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ],
+     "V2": [
+      {
+       "status": "fail",
+       "exc_type": "AssertionError",
+       "msg": "(<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>, <URLResolver 'django.contrib.auth.urls' (None:None) '^/'>)"
+      }
+     ],
+     "V3": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    },
+    "test_clear_url_caches_resets_resolver": {
+     "V1": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ],
+     "V2": [
+      {
+       "status": "fail",
+       "exc_type": "AssertionError",
+       "msg": "(<URLResolver 'django.contrib.auth.urls' (None:None) '^/'>, <URLResolver 'django.contrib.auth.urls' (None:None) '^/'>)"
+      }
+     ],
+     "V3": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    }
+   },
+   "acct": {
+    "tokens": 26172,
+    "calls": 3,
+    "list_usd": 0.11967599999999999,
+    "skipped": []
+   },
+   "gold": {
+    "test_none_and_root_urlconf_share_resolver": {
+     "gold": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    },
+    "test_default_call_and_after_set_urlconf_share_resolver": {
+     "gold": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    },
+    "test_clear_url_caches_resets_resolver": {
+     "gold": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    }
+   }
+  },
+  "P": {
+   "arm": "P",
+   "analysis": "{\"differences\":[\n{\"id\":\"d1\",\"description\":\"Candidate 1 removes lru_cache from get_resolver (renamed to _get_resolver) but leaves base.clear_url_caches() calling get_resolver.cache_clear(), which no longer exists, so clear_url_caches() raises AttributeError. Candidate 2 changes that line to _get_resolver.cache_clear(), so it works.\",\"justification\":\"Original-code contract: clear_url_caches() calls get_resolver.cache_clear() and is a public helper that must keep working (it is also triggered by the setting_changed signal for ROOT_URLCONF). The issue only asks to look up ROOT_URLCONF before the memoized call, not to break cache clearing.\",\"test\":\"test_clear_url_caches_still_works_and_rebuilds_resolver\"},\n{\"id\":\"d2\",\"description\":\"Via the setting_changed handler, override_settings(ROOT_URLCONF=...) calls clear_url_caches(). In Candidate 1 this raises AttributeError, and in Candidate 2 it succeeds and get_resolver() uses the new urlconf.\",\"justification\":\"Original-code contract: after ROOT_URLCONF changes, get_resolver() must return a resolver for the new ROOT_URLCONF, because caches are cleared on the setting change.\",\"test\":\"test_override_settings_root_urlconf_gives_new_resolver\"},\n{\"id\":\"d3\",\"description\":\"Central issue scenario (both candidates): get_resolver(None) and get_resolver(settings.ROOT_URLCONF) should return the same cached object.\",\"justification\":\"Issue: 'Multiple URLResolvers may be constructed ... Initially it will be called with None, and later it will be called with settings.ROOT_URLCONF ... calling it twice and storing those caches twice is wasteful.'\",\"test\":\"test_get_resolver_none_and_root_urlconf_same_object\"}\n]}\n",
+   "module_r1": "import sys\nimport types\n\nimport django\nfrom django.conf import settings\n\n_MOD = \"regress_tmp_urls_a\"\n_MOD2 = \"regress_tmp_urls_b\"\nfor _name in (_MOD, _MOD2):\n    _m = types.ModuleType(_name)\n    _m.urlpatterns = []\n    sys.modules[_name] = _m\n\nif not settings.configured:\n    settings.configure(\n        INSTALLED_APPS=[\"django.contrib.contenttypes\", \"django.contrib.auth\"],\n        DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}},\n        USE_TZ=True,\n        ROOT_URLCONF=_MOD,\n    )\ndjango.setup()\n\n\ndef test_get_resolver_none_and_root_urlconf_same_object():\n    from django.urls.base import clear_url_caches, set_urlconf\n    from django.urls.resolvers import get_resolver\n\n    clear_url_caches()\n    set_urlconf(None)\n    r1 = get_resolver(None)\n    set_urlconf(settings.ROOT_URLCONF)\n    try:\n        r2 = get_resolver(settings.ROOT_URLCONF)\n    finally:\n        set_urlconf(None)\n    assert r1 is r2, \"resolvers differ: %r vs %r\" % (r1, r2)\n\n\ndef test_clear_url_caches_still_works_and_rebuilds_resolver():\n    from django.urls.base import clear_url_caches\n    from django.urls.resolvers import get_resolver\n\n    clear_url_caches()\n    first = get_resolver()\n    again = get_resolver()\n    assert first is again, repr((first, again))\n    try:\n        clear_url_caches()\n    except Exception as e:\n        raise AssertionError(\"clear_url_caches raised %r\" % (e,))\n    after = get_resolver()\n    assert after is not first, repr(after)\n    assert after.urlconf_name == settings.ROOT_URLCONF, repr(after.urlconf_name)\n\n\ndef test_override_settings_root_urlconf_gives_new_resolver():\n    from django.test import override_settings\n    from django.urls.base import clear_url_caches\n    from django.urls.resolvers import get_resolver\n\n    clear_url_caches()\n    orig = get_resolver()\n    assert orig.urlconf_name == _MOD, repr(orig.urlconf_name)\n    try:\n        with override_settings(ROOT_URLCONF=_MOD2):\n            inside = get_resolver()\n            got = inside.urlconf_name\n    except Exception as e:\n        raise AssertionError(\"override_settings failed: %r\" % (e,))\n    assert got == _MOD2, repr(got)\n    assert inside is not orig, repr(inside)\n    after = get_resolver()\n    assert after.urlconf_name == _MOD, repr(after.urlconf_name)\n",
+   "feedback_r1": {
+    "test_get_resolver_none_and_root_urlconf_same_object": {
+     "orig": {
+      "status": "fail",
+      "exc_type": "AssertionError",
+      "msg": "resolvers differ: <URLResolver 'regress_tmp_urls_a' (None:None) '^/'> vs <URLResolver 'regress_tmp_urls_a' (None:None) '^/'>"
+     },
+     "C1": {
+      "status": "error",
+      "exc_type": "AttributeError",
+      "msg": "'function' object has no attribute 'cache_clear'",
+      "tb": "Traceback (most recent call last):\n  File \"/selwork/runner.py\", line 32, in <module>\n    getattr(m, fn)()\n  File \"/selwork/P_r1.py\", line 28, in test_get_resolver_none_and_root_urlconf_same_object\n    clear_url_caches()\n  File \"/testbed/django/urls/base.py\", line 95, in clear_url_caches\n    get_resolver.cache_clear()\nAttributeError: 'function' object has no attribute 'cache_clear'\n"
+     },
+     "C2": {
+      "status": "pass",
+      "exc_type": null,
+      "msg": ""
+     }
+    },
+    "test_clear_url_caches_still_works_and_rebuilds_resolver": {
+     "orig": {
+      "status": "pass",
+      "exc_type": null,
+      "msg": ""
+     },
+     "C1": {
+      "status": "error",
+      "exc_type": "AttributeError",
+      "msg": "'function' object has no attribute 'cache_clear'",
+      "tb": "Traceback (most recent call last):\n  File \"/selwork/runner.py\", line 32, in <module>\n    getattr(m, fn)()\n  File \"/selwork/P_r1.py\", line 43, in test_clear_url_caches_still_works_and_rebuilds_resolver\n    clear_url_caches()\n  File \"/testbed/django/urls/base.py\", line 95, in clear_url_caches\n    get_resolver.cache_clear()\nAttributeError: 'function' object has no attribute 'cache_clear'\n"
+     },
+     "C2": {
+      "status": "pass",
+      "exc_type": null,
+      "msg": ""
+     }
+    },
+    "test_override_settings_root_urlconf_gives_new_resolver": {
+     "orig": {
+      "status": "pass",
+      "exc_type": null,
+      "msg": ""
+     },
+     "C1": {
+      "status": "error",
+      "exc_type": "AttributeError",
+      "msg": "'function' object has no attribute 'cache_clear'",
+      "tb": "Traceback (most recent call last):\n  File \"/selwork/runner.py\", line 32, in <module>\n    getattr(m, fn)()\n  File \"/selwork/P_r1.py\", line 61, in test_override_settings_root_urlconf_gives_new_resolver\n    clear_url_caches()\n  File \"/testbed/django/urls/base.py\", line 95, in clear_url_caches\n    get_resolver.cache_clear()\nAttributeError: 'function' object has no attribute 'cache_clear'\n"
+     },
+     "C2": {
+      "status": "pass",
+      "exc_type": null,
+      "msg": ""
+     }
+    }
+   },
+   "module_final": "import sys\nimport types\n\nimport django\nfrom django.conf import settings\n\n_MOD = \"regress_tmp_urls_a\"\n_MOD2 = \"regress_tmp_urls_b\"\nfor _name in (_MOD, _MOD2):\n    _m = types.ModuleType(_name)\n    _m.urlpatterns = []\n    sys.modules[_name] = _m\n\nif not settings.configured:\n    settings.configure(\n        INSTALLED_APPS=[\"django.contrib.contenttypes\", \"django.contrib.auth\"],\n        DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}},\n        USE_TZ=True,\n        ROOT_URLCONF=_MOD,\n    )\ndjango.setup()\n\n\ndef test_get_resolver_none_and_root_urlconf_same_object():\n    # Central scenario from the issue. Each test runs in a fresh process, so\n    # the resolver cache is empty; no cache clearing is needed here.\n    from django.urls.base import set_urlconf\n    from django.urls.resolvers import get_resolver\n\n    set_urlconf(None)\n    r1 = get_resolver(None)\n    set_urlconf(settings.ROOT_URLCONF)\n    try:\n        r2 = get_resolver(settings.ROOT_URLCONF)\n    finally:\n        set_urlconf(None)\n    assert r1 is r2, \"resolvers differ: %r vs %r\" % (r1, r2)\n\n\ndef test_clear_url_caches_still_works_and_rebuilds_resolver():\n    from django.urls.base import clear_url_caches\n    from django.urls.resolvers import get_resolver\n\n    clear_url_caches()\n    first = get_resolver()\n    again = get_resolver()\n    assert first is again, repr((first, again))\n    try:\n        clear_url_caches()\n    except Exception as e:\n        raise AssertionError(\"clear_url_caches raised %r\" % (e,))\n    after = get_resolver()\n    assert after is not first, repr(after)\n    assert after.urlconf_name == settings.ROOT_URLCONF, repr(after.urlconf_name)\n\n\ndef test_override_settings_root_urlconf_gives_new_resolver():\n    from django.test import override_settings\n    from django.urls.base import clear_url_caches\n    from django.urls.resolvers import get_resolver\n\n    clear_url_caches()\n    orig = get_resolver()\n    assert orig.urlconf_name == _MOD, repr(orig.urlconf_name)\n    try:\n        with override_settings(ROOT_URLCONF=_MOD2):\n            inside = get_resolver()\n            got = inside.urlconf_name\n    except Exception as e:\n        raise AssertionError(\"override_settings failed: %r\" % (e,))\n    assert got == _MOD2, repr(got)\n    assert inside is not orig, repr(inside)\n    after = get_resolver()\n    assert after.urlconf_name == _MOD, repr(after.urlconf_name)\n",
+   "review": [
+    {
+     "name": "test_get_resolver_none_and_root_urlconf_same_object",
+     "decision": "ADMIT",
+     "reason": "This is the issue's central scenario. get_resolver(None) and get_resolver(settings.ROOT_URLCONF) must return the same cached resolver. The original code builds two separate resolvers, so the test would fail before the fix."
+    },
+    {
+     "name": "test_clear_url_caches_still_works_and_rebuilds_resolver",
+     "decision": "ADMIT",
+     "reason": "This checks that the resolver cache still works after the fix: repeated calls return the same object, clear_url_caches drops it, and the rebuilt resolver uses ROOT_URLCONF. Any correct fix must keep this behavior, and the expectations follow directly from the caching semantics, with no implementation-specific assumptions."
+    },
+    {
+     "name": "test_override_settings_root_urlconf_gives_new_resolver",
+     "decision": "ADMIT",
+     "reason": "This checks that resolving the default URLconf before the memoized call keeps tracking ROOT_URLCONF. Inside override_settings(ROOT_URLCONF=...) the resolver must use the new urlconf, and afterwards it must go back to the original one. This is a direct consequence of the proposed change and needs no implementation-specific assumptions."
+    }
+   ],
+   "admitted": [
+    "test_get_resolver_none_and_root_urlconf_same_object",
+    "test_clear_url_caches_still_works_and_rebuilds_resolver",
+    "test_override_settings_root_urlconf_gives_new_resolver"
+   ],
+   "final": {
+    "test_get_resolver_none_and_root_urlconf_same_object": {
+     "orig": [
+      {
+       "status": "fail",
+       "exc_type": "AssertionError",
+       "msg": "resolvers differ: <URLResolver 'regress_tmp_urls_a' (None:None) '^/'> vs <URLResolver 'regress_tmp_urls_a' (None:None) '^/'>"
+      },
+      {
+       "status": "fail",
+       "exc_type": "AssertionError",
+       "msg": "resolvers differ: <URLResolver 'regress_tmp_urls_a' (None:None) '^/'> vs <URLResolver 'regress_tmp_urls_a' (None:None) '^/'>"
+      }
+     ],
+     "C1": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      },
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ],
+     "C2": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      },
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    },
+    "test_clear_url_caches_still_works_and_rebuilds_resolver": {
+     "orig": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      },
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ],
+     "C1": [
+      {
+       "status": "error",
+       "exc_type": "AttributeError",
+       "msg": "'function' object has no attribute 'cache_clear'",
+       "tb": "Traceback (most recent call last):\n  File \"/selwork/runner.py\", line 32, in <module>\n    getattr(m, fn)()\n  File \"/selwork/P_final.py\", line 44, in test_clear_url_caches_still_works_and_rebuilds_resolver\n    clear_url_caches()\n  File \"/testbed/django/urls/base.py\", line 95, in clear_url_caches\n    get_resolver.cache_clear()\nAttributeError: 'function' object has no attribute 'cache_clear'\n"
+      },
+      {
+       "status": "error",
+       "exc_type": "AttributeError",
+       "msg": "'function' object has no attribute 'cache_clear'",
+       "tb": "Traceback (most recent call last):\n  File \"/selwork/runner.py\", line 32, in <module>\n    getattr(m, fn)()\n  File \"/selwork/P_final.py\", line 44, in test_clear_url_caches_still_works_and_rebuilds_resolver\n    clear_url_caches()\n  File \"/testbed/django/urls/base.py\", line 95, in clear_url_caches\n    get_resolver.cache_clear()\nAttributeError: 'function' object has no attribute 'cache_clear'\n"
+      }
+     ],
+     "C2": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      },
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    },
+    "test_override_settings_root_urlconf_gives_new_resolver": {
+     "orig": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      },
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ],
+     "C1": [
+      {
+       "status": "error",
+       "exc_type": "AttributeError",
+       "msg": "'function' object has no attribute 'cache_clear'",
+       "tb": "Traceback (most recent call last):\n  File \"/selwork/runner.py\", line 32, in <module>\n    getattr(m, fn)()\n  File \"/selwork/P_final.py\", line 62, in test_override_settings_root_urlconf_gives_new_resolver\n    clear_url_caches()\n  File \"/testbed/django/urls/base.py\", line 95, in clear_url_caches\n    get_resolver.cache_clear()\nAttributeError: 'function' object has no attribute 'cache_clear'\n"
+      },
+      {
+       "status": "error",
+       "exc_type": "AttributeError",
+       "msg": "'function' object has no attribute 'cache_clear'",
+       "tb": "Traceback (most recent call last):\n  File \"/selwork/runner.py\", line 32, in <module>\n    getattr(m, fn)()\n  File \"/selwork/P_final.py\", line 62, in test_override_settings_root_urlconf_gives_new_resolver\n    clear_url_caches()\n  File \"/testbed/django/urls/base.py\", line 95, in clear_url_caches\n    get_resolver.cache_clear()\nAttributeError: 'function' object has no attribute 'cache_clear'\n"
+      }
+     ],
+     "C2": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      },
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    }
+   },
+   "voters": {
+    "test_get_resolver_none_and_root_urlconf_same_object": {
+     "V1": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ],
+     "V2": [
+      {
+       "status": "fail",
+       "exc_type": "AssertionError",
+       "msg": "resolvers differ: <URLResolver 'regress_tmp_urls_a' (None:None) '^/'> vs <URLResolver 'regress_tmp_urls_a' (None:None) '^/'>"
+      }
+     ],
+     "V3": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    },
+    "test_clear_url_caches_still_works_and_rebuilds_resolver": {
+     "V1": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ],
+     "V2": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ],
+     "V3": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    },
+    "test_override_settings_root_urlconf_gives_new_resolver": {
+     "V1": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ],
+     "V2": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ],
+     "V3": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    }
+   },
+   "acct": {
+    "tokens": 30687,
+    "calls": 3,
+    "list_usd": 0.15788400000000002,
+    "skipped": []
+   },
+   "gold": {
+    "test_get_resolver_none_and_root_urlconf_same_object": {
+     "gold": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    },
+    "test_clear_url_caches_still_works_and_rebuilds_resolver": {
+     "gold": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    },
+    "test_override_settings_root_urlconf_gives_new_resolver": {
+     "gold": [
+      {
+       "status": "pass",
+       "exc_type": null,
+       "msg": ""
+      }
+     ]
+    }
+   }
+  }
+ },
+ "seconds": 124.7,
+ "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.django__django-11333:latest"
+}
