@@ -1,3 +1,4 @@
+%omsairam omsairam omsairam 
 \documentclass{article}
 
 \usepackage{microtype}
@@ -54,54 +55,66 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-When two LLM repair agents write different patches for the same GitHub issue and both pass the existing tests, a
+ When two LLM repair agents write different patches for the same GitHub issue and both pass the existing tests, a
 developer has to choose one without a reference fix. We study disagreement-guided selection, where a model sees both
-patches, writes tests for inputs on which they behave differently, and the patch with fewer failing tests is chosen. We
-used real submissions to SWE-bench Verified from four repair systems and scored every choice with the official hidden
-tests, which the developers wrote and no agent or model saw. The choice matters on about one issue in five, since on the
-rest both patches are right or both are wrong. After freezing the protocol, we ran every method on 316 issues with exactly one correct patch. On these, disagreement-guided tests (B2) chose the correct patch 85.1\% of the time (95\% CI 80.8 to 88.6),
-against 44.6\% for always choosing the first patch, 60.8\% for the best method without a model and 79.4\% for tests
-written from the issue alone ($p=0.008$ against the last). We also tested one addition, requiring each expected value to
-be justified from the issue or the original code (P). It did not help. P chose correctly 81.3\% of the time, 3.8 points
-below B2 (CI 0.8 to 7.0), and the comparison we registered before running it, on 36 of these issues, agreed within
-noise. Most remaining errors came from a reviewer that withheld the deciding test. Open-weights models (models anyone can
-download and run) stayed near chance, since their tests often did not run.
+patches, writes tests for inputs on which they behave differently, and selects the patch with fewer failing tests. We
+used submissions to SWE-bench Verified from four repair systems and filtered out the issues where both patches or neither patch passes the hidden tests. On the remaining 316 issues, we explore three methods for developing tests to indicate the correct patch: tests written from the issue alone
+(B1); disagreement-guided tests, written after seeing both patches (B2); and a variant of B2
+that must also justify each expected value from the issue or the original code (P). We hypothesized that P would select the correct patch more times than B2, and tested this hypothesis on a small subset of data before our large scale experiments. We found that P was right on 29 of 36 issues and B2 on 28, a difference too small to support the hypothesis. %The choice matters on about one issue in five, since on the
+%rest both patches are right or both are wrong. 
+We then ran every method on these 316 issues. With Claude Sonnet 5.5, B2 chose the correct patch 85.1\% of the time (95\% CI 80.8 to 88.6),
+against 44.6\% for always choosing the first patch, 60.8\% for the best method without a model and 79.4\% for B1 ($p=0.008$ against the last). With method P, it chose correctly 81.3\% of the time, 3.8 points
+below B2 (CI 0.8 to 7.0). We found that most remaining errors came from a reviewer that withheld the deciding test, and open-weight models remained near chance, since oftentimes their tests did not run.   %Open-weights models (models anyone can download and run) stayed near chance, since their tests often did not run.
 \end{abstract}
 
+
+
 \section{Introduction}
-LLM-based repair systems can produce several patches for the same bug. The existing tests catch some bad patches, but often several patches pass them and still fail in cases the tests do not cover \citep{wang2025solved}. We call a patch that passes the existing tests \emph{plausible}. Earlier work
-checks a patch by comparing it with the fix the developers wrote. That fix does not exist yet while developers are still
-deciding which patch to accept. We instead write tests for the inputs where the candidate patches behave differently and
-choose the candidate that passes. We call this method B2, and the same method without the patches, which writes tests from the issue alone, B1. A test's \emph{expected value} is the output it asserts is correct. Our method, P, also makes the model justify each expected value from the issue or the original code. In all three, a separate model call, the \emph{blind reviewer}, reads each test without seeing the patches and withholds tests whose expected values it doubts. We score every
-choice with SWE-bench Verified, a set of 500 real GitHub issues from Python projects whose \emph{hidden tests}, written by
-the developers, show which patch is correct. We ask four questions.
+LLM-based repair systems can produce several patches for the same bug. The existing tests catch some bad patches, but
+often several patches pass them and still fail in cases the tests do not cover \citep{wang2025solved}. We call a patch
+that passes the existing tests \emph{plausible}. Some earlier work checks a patch by comparing it with the fix the
+developers wrote \citep{wang2025solved}. In our setting, that fix does not exist yet, since developers are still
+deciding which patch to accept.
+%We instead write tests for the inputs where the candidate patches behave differently and
+%choose the candidate that passes. We call this method B2, and the same method without the patches, which writes tests from the issue alone, B1. 
+We explore three methods for generating tests that choose between two plausible patches. B1 writes tests from the issue
+alone. B2 writes tests aimed at the inputs where the two patches behave differently. Our method, P, works like B2 but
+must also justify each \emph{expected value}, the output a test asserts is correct, from the issue or the original code.
+In all three, a separate model call, the \emph{blind reviewer}, reads each test without seeing the patches and withholds
+tests whose expected values it doubts. We score every choice with SWE-bench Verified, a set of 500 real GitHub issues
+from Python projects whose \emph{hidden tests}, written by the developers, show which patch is correct. We ask four
+questions.
 
 \begin{description}[leftmargin=2.6em,labelwidth=2.2em,itemsep=1pt]
-\item[RQ0.] In real pairs of repair systems, how often is exactly one of the two patches correct? This is how often
+\item[RQ1.] In real pairs of repair systems, how often is exactly one of the two patches correct? This is how often
 any selector can change the outcome.
-\item[RQ1.] How can a model analyze the differences between plausible patches to write tests that help choose between
+\item[RQ2.] How can a model analyze the differences between plausible patches to write tests that help choose between
 them?
-\item[RQ2.] How often do these tests choose the correct patch, compared with tests written from the issue alone, tests
+\item[RQ3.] How often do these tests choose the correct patch, compared with tests written from the issue alone, tests
 written by a model that sees both patches at the same budget, and methods that use no model?
-\item[RQ3.] When the tests choose the wrong patch, why does it happen?
+\item[RQ4.] When the tests choose the wrong patch, why does it happen?
 \end{description}
 
 \para{Hypothesis.}
+\textcolor{red}{Is this really important? i dont get what we're gaining fromt his at all.... unclear tho? Tae/Tanushree lmk}
 Before running the held-out set, we committed one hypothesis to our public repository, so it could not change after we
 saw the results (it was \emph{pre-registered}). On held-out issues where exactly one candidate is correct, P chooses the
 correct candidate more often than B2 at the same model, budget, reviewer and selection rule. B2 is the strongest baseline we know of for this setting, and P differs from it in one component, justifying each expected value.
 
 \para{Terms.}
-We call the two candidate patches C1 and C2. Most results count only the issues where exactly one of the two candidates passes the hidden tests, since only there can the choice change the outcome. A generated test is \emph{usable} when it gives the same pass or fail result on repeated runs on both candidates. It \emph{tells the candidates apart} when it passes on one and fails on the other. We call such a test a \emph{deciding test}. Only the deciding tests that the reviewer admits count toward the choice.
+We call the two candidate patches C1 and C2. Most results count only the issues where exactly one of the two candidates passes the hidden tests, since only the choice can change the outcome. A generated test is \emph{usable} when it gives the same pass or fail result on repeated runs on both candidates. It \emph{tells the candidates apart} when it passes on one and fails on the other. We call such a test a \emph{deciding test}. Only the deciding tests that the reviewer admits count toward the choice.
 
 \para{Contributions.}
 \begin{enumerate}[itemsep=1pt,topsep=2pt]
-\item We measure how often the choice between two real patches matters. Across ten pairs of repair systems on
-SWE-bench Verified, exactly one patch is correct on about 21\% of issues.
-\item We compare P with candidate-aware (B2) and issue-only (B1) test generation in a pre-registered study. Every method has the same budget. We compare against baselines that use no model or no expected values. Relative to CodeMonkeys \citep{ehrlich2025codemonkeys}, the closest prior work, this keeps the rest of the pipeline fixed and changes only how expected values are chosen. We also report versions without the reviewer and without P's rule to skip unclear cases, and runs with lower token caps.
-\item We show that disagreement-guided tests from a strong model choose the correct patch 85\% of the time on 316 issues with one correct patch, 40 points above always choosing the first patch and 6 points above tests that do not see the patches. Justified expected values did
-not add to this. Across four models and four pairs of systems, the result depends mostly on whether the tests run and
-how strictly a reviewer filters them.
+\item We measure how often the choice matters: across ten pairs of repair systems on SWE-bench Verified, exactly one
+patch is correct on about 21\% of issues.
+\item We run a pre-registered comparison of P against B1 and B2 at the same model budget, and against simple
+baselines that use no model. It isolates how expected values are chosen, which prior work such as CodeMonkeys
+\citep{ehrlich2025codemonkeys} does not test.
+\item We find that disagreement-guided tests from a strong model choose the correct patch 85\% of the time on 316
+issues, 40 points above always choosing the first patch and 6 points above issue-only tests. %Justified expected values
+%did not help. Across four models and four pairs of systems, results depend mostly on whether the tests run and how
+%strictly the reviewer filters them.
 \end{enumerate}
 
 \section{Related Work}
@@ -218,32 +231,31 @@ image it used. The rebuild was used for 12 of the 60 Sonnet held-out issues and 
 
 \section{Evaluation Setup}\label{sec:setup}
 \para{Candidates and labels.}
-We used public submissions to SWE-bench Verified \citep{jimenez2024swebench}. In our main pair, the two candidates for
-each issue are the patches submitted by Agentless-1.5 \citep{xia2024agentless} and OpenHands-CodeAct-2.1
-\citep{wang2025openhands}. Both systems use Claude 3.5 Sonnet and resolve about the same share of issues (50.8\% and
-53.0\%). A patch is labeled correct if the official SWE-bench report marks it as resolved. No generator or reviewer ever
-sees these labels. We dropped 11 issues where a patch was missing and 31 where the two patches were identical. That left
-458 issues: 106 with one correct candidate, 177 with both candidates correct and 175 with neither. The candidate order does not depend on
-the labels, since C1 is always the patch with the lower SHA-256 hash. Patches from three other systems, SWE-agent with
-Claude 3.7 Sonnet \citep{yang2024sweagent}, AutoCodeRover v2.1 and Moatless with Claude 4 Sonnet, are used only as
-voters in the voting baselines. We could not include CodeMonkeys' own patches, since they are not among the public
-submissions for SWE-bench Verified and we could not find another public copy.
+We draw candidate patches from public submissions to SWE-bench Verified \citep{jimenez2024swebench}. Our main pair
+consists of Agentless-1.5 \citep{xia2024agentless} and OpenHands-CodeAct-2.1 \citep{wang2025openhands}, which both use
+Claude 3.5 Sonnet and resolve a similar share of issues (50.8\% and 53.0\%). A patch is labeled correct if the official
+SWE-bench report marks it as resolved. These labels are never shown to any generator or reviewer. After removing 11
+issues with a missing patch and 31 where the two patches are identical, 458 issues remain: 106 with exactly one correct
+candidate, 177 with two and 175 with none. Candidates are ordered by patch hash, so the order is independent of the
+labels. For the main pair, patches from three further systems (SWE-agent with Claude 3.7 Sonnet \citep{yang2024sweagent},
+AutoCodeRover v2.1 and Moatless with Claude 4 Sonnet) serve as voters in the voting baselines. CodeMonkeys' patches are
+not publicly available, so we could not include them.
 
 \para{Test sets.}
-We used four sets of issues. We drew the pilot and the held-out set from the main pair with a fixed random seed.
+We use four sets of issues in total. The pilot and held-out sets are sampled from the main pair with a fixed random seed.
 \begin{description}[leftmargin=1em,itemsep=1pt,topsep=2pt]
-\item[Pilot.] 24 issues: 12 with one correct candidate, 6 with two and 6 with none. We used it to check the pipeline
-before freezing the protocol, so we report no results from it.
-\item[Held-out set.] 60 different issues: 36 with one correct candidate, 12 with two and 12 with none. It holds the
-pre-registered test. The issues with two or zero correct candidates show how often tests reject a correct patch.
-\item[Extension set.] The other 58 issues of the main pair with one correct candidate. It adds issues from the same pair
-of systems, since 36 issues give a wide interval.
-\item[Other pairs.] Every issue with one correct candidate in two more pairs: SWE-agent and Agentless (108 issues), and
-OpenHands and Moatless (114). They test whether the result holds when the candidates come from other systems. For these
-pairs the voters are the three systems not in the pair.
+\item[Pilot.] 24 issues (12 with one correct candidate, 6 with two, 6 with none), used only to debug the pipeline before
+the protocol was frozen. We report no results from it.
+\item[Held-out.] 60 disjoint issues (36 with one correct candidate, 12 with two, 12 with none), on which we run the
+pre-registered test. Issues with two correct candidates also measure how often tests reject a correct patch.
+\item[Extension.] The remaining 58 main-pair issues with one correct candidate, added to narrow the confidence intervals.
+\item[Other pairs.] All issues with one correct candidate from two additional pairs, SWE-agent vs.\ Agentless (108) and
+OpenHands vs.\ Moatless (114), to test whether results transfer to other systems. Here the voters are the three systems
+outside the pair.
 \end{description}
-With Qwen we also ran a third pair, SWE-agent and Moatless (80 issues), described in Appendix~\ref{app:models}. All but the pilot ran with the frozen protocol. Together they give 316 \emph{test issues} with one correct candidate,
-which we pool for the larger comparison.
+With Qwen we also ran a third pair, SWE-agent vs.\ Moatless (80 issues), described in Appendix~\ref{app:models}.
+All sets except the pilot were run under the frozen protocol, giving 316 \emph{test issues} with one correct candidate
+that we pool for the larger comparison.
 
 \para{Methods.}
 Table~\ref{tab:methods} lists every method. We planned BND and PALL in writing before
@@ -257,16 +269,18 @@ comparisons between two methods use an exact two-sided sign test. The sign test 
 methods choose different patches and asks whether one wins more of them than chance would give.
 
 \para{Pre-registration.}
-Before any held-out issue ran, we committed the protocol to the repository (commit \texttt{b620b3a}, at 03:33 ET on
-December 2). The primary metric is how often a method chooses the correct candidate on the 36 held-out issues with one correct patch. The primary comparison is P against B2 with an exact two-sided sign test. Everything else is secondary or supporting. We report those
-results without correcting for multiple comparisons, and we do not base any claim on a single secondary $p$-value. The
-same commit declared the Qwen replication and the extension set as supporting analyses. We planned the two other pairs, the repeated runs, the other open models, the lower token caps, BND and PALL before running them. We chose the 316-issue pool, the existing-test baselines, the reviewer and failure analyses, the tie-breaking vote and the five-candidate analysis after seeing earlier results.
+%Before any held-out issue ran, we committed the protocol to the repository(commit \texttt{b620b3a}, at 03:33 ET on
+%December 2)
+The primary metric is how often a method chooses the correct candidate on the 36 held-out issues with one correct patch. The primary comparison is P against B2 with an exact two-sided sign test. Everything else is secondary or supporting. We report those
+results without correcting for multiple comparisons, and we do not base any claim on a single secondary $p$-value. The pre-registration also declared the Qwen replication and the extension set as supporting analyses. We planned the two other pairs, the repeated runs, the other open models, the lower token caps, BND and PALL before running them. We chose the 316-issue pool, the existing-test baselines, the reviewer and failure analyses, the tie-breaking vote and the five-candidate analysis after seeing earlier results.
 
 \section{Results}
-We report RQ2 before RQ1, since it holds the main result. Appendix~\ref{app:details} gives the intervals and test statistics behind each finding.
+%We report RQ2 before RQ1, since it holds the main result. 
+Appendix~\ref{app:details} gives the intervals and test statistics behind each finding.
 
-\subsection{How often the choice matters (RQ0)}
-Most of the time the choice between two plausible patches does not matter. Across ten pairs of real systems, exactly one patch is correct on about one issue in five (Figure~\ref{fig:headroom}). The same holds over all 9,045 pairs of systems submitted to Verified (median 26.8\%). On the other issues both patches are right or both are wrong, so
+\subsection{How often the choice matters (RQ1)}
+%Most of the time the choice between two plausible patches does not matter. 
+Across ten pairs of real systems, exactly one patch is correct on about one issue in five (Figure~\ref{fig:headroom}). The same holds over all 9,045 pairs of systems submitted to Verified (median 26.8\%). On the other issues both patches are right or both are wrong, so
 no test can help. A perfect selector would add 12 points over always taking the first patch on our main pair.
 We therefore measure accuracy only on issues with one correct patch.
 
@@ -279,7 +293,7 @@ blue where both pass and gray where neither passes. A selector can change the ou
 \label{fig:headroom}
 \end{figure*}
 
-\subsection{Selection accuracy (RQ2)}
+\subsection{Selection accuracy (RQ3)}
 \begin{table*}[t]
 \centering\small
 \begin{tabular}{@{}llcc@{}}
@@ -329,14 +343,15 @@ already pass them, and choosing with them stayed near chance (50\% to 54\%).
 Tests aimed at differences beat tests aimed at coverage. COV, which tries to run every changed line, chose correctly on
 196 of 258 issues against 217 for B2 ($p<0.001$), and its tests rejected fewer wrong patches.
 
-\subsection{What the tests contain (RQ1)}\label{sec:rq1}
+\subsection{What the tests contain (RQ2)}\label{sec:rq1}
 \para{P's analysis.}
 P's analysis mostly restates the issue. Nearly two thirds of its expected values quote the issue text, which is also
 where B1 and B2 get theirs. Only 9\% come from what the original code was meant to do, and those are the cases where P
 can add something (Section~\ref{sec:rq3}). It marked 20\% of the differences as ambiguous and left them untested.
 
 \para{Test behavior.}
-Reproducing the bug is easy, and telling the patches apart is the hard part. Nearly every issue got a test that failed
+%Reproducing the bug is easy, and telling the patches apart is the hard part. 
+Nearly every issue got a test that failed
 on the original code, but only about half got one that told the candidates apart (Table~\ref{tab:util} in Appendix~\ref{app:details}). The rest fell back to C1, which is right about half the time on these issues.
 
 \para{The reviewer.}
@@ -349,7 +364,7 @@ With more candidates, or when a single patch must be accepted or rejected, the p
 The expected values were mostly right. On the developer's fix, which no method saw, 95\%
 to 97\% of each method's admitted tests passed, and P's were slightly more accurate than B2's. The reviewer does remove wrong tests, but a wrong expected value is rare and a missing deciding test is common, so removing wrong tests changes few choices.
 
-\subsection{Why choices go wrong (RQ3)}\label{sec:rq3}
+\subsection{Why choices go wrong (RQ4)}\label{sec:rq3}
 \para{Failure causes.}
 Strong and weak models fail for different reasons (Figure~\ref{fig:failures}). With Sonnet, most wrong choices by B2 and
 P came from a deciding test that the reviewer withheld. With the open models, most came from tests that crashed or never
@@ -475,13 +490,12 @@ every per-issue record.
 The code, prompts and pre-registration are in the \texttt{final\_study} folder of
 \url{https://github.com/taehyun2017330/structured-patch-comparison}. Every per-issue record (prompts, responses, token
 usage, reviews and test results) is in \texttt{records.tar.zst}, a 27~MB asset of the repository's
-\texttt{final-study-records-final} release. The file \texttt{final\_study/README.md} explains how to unpack it and gives the command that produces each table and figure. It also lists every run setting (model, token cap, number of tests, repeats and timeouts) and the dependencies (Python 3.11 and matplotlib). We checked this on a fresh clone: every analysis
-script runs and reproduces the committed results. All data sources are public: SWE-bench Verified, the SWE-bench
+\texttt{final-study-records-final} release. The file \texttt{final\_study/README.md} explains how to unpack it and gives the command that produces each table and figure. It also lists every run setting (model, token cap, number of tests, repeats and timeouts) and the dependencies (Python 3.11 and matplotlib). All data sources are public: SWE-bench Verified, the SWE-bench
 experiments repository with its public submission logs, and the evaluation images. The Sonnet calls ran on a Claude Pro
 subscription, and the open models ran on university GPUs (vLLM on up to four H100s). In total the study made 14,300
 model calls with 105.7 million tokens. Of these, 6,949 calls and 60.3 million tokens were Sonnet, and the rest were Qwen
 (5,965 calls), gpt-oss (882) and Devstral (504). A Sonnet issue took a median of 126 seconds for all three methods.
- \texttt{python scripts/demo\_issue.py} replays
+\texttt{python scripts/check\_artifact.py} reruns every analysis script on the records and checks that it reproduces the committed results. It passes on a fresh copy of the code. The notebook \texttt{final\_study/demo.ipynb} recomputes the main results from the records, replays the worked example and any other issue, and can rerun one issue live with new model calls. \texttt{python scripts/demo\_issue.py} replays
 one recorded issue (by default the example in Figure~\ref{fig:example}): each method's tests, the reviewer's decisions,
 the results on both candidates and the choice, with no model calls. We reuse the SWE-bench evaluation harness and images,
 Epoch AI's rebuild of the images and the public submissions in the SWE-bench experiments repository.
