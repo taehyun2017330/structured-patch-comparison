@@ -20,12 +20,25 @@ The table maps each item the course asks for to where it is in this repository.
 |---|---|
 | Report | [`final_report/main.pdf`](final_report/main.pdf), with its LaTeX source in [`final_report/`](final_report/) |
 | Runnable code | `run_issue.py`, `prompts.py` and `container_runner.py` (the pipeline), `analyze.py` and `scripts/` (every analysis and figure) |
-| Dependencies | [`requirements.txt`](final_study/requirements.txt) (Python 3.11 and matplotlib). New model runs also need rootless podman and the `claude` CLI ("Run new experiments" below) |
+| Dependencies and environment setup | "Environment and dependencies" below: Python 3.11, matplotlib ([`requirements.txt`](final_study/requirements.txt)), Jupyter for the demo and `zstd` for the records. New model runs also need rootless podman and the `claude` CLI |
 | Configurations | "Run settings" below lists every setting and where it is set. The issue sets are in `data/*_ids.txt` and `data/cases*.jsonl`, the prompts in `prompts.py`, the GPU jobs in `slurm/*.sbatch`, and the frozen protocol in [`PREREGISTRATION.md`](final_study/PREREGISTRATION.md) |
 | Setup commands | "Quick start" below |
 | Evaluation commands | `python scripts/check_artifact.py` checks that the code reproduces the committed results. "Reproduce every number in the report" gives one command per table, figure and analysis |
 | Supporting evidence | Every prompt, response, token count, review and test result: `records.tar.zst` in the [`final-study-records-final`](https://github.com/taehyun2017330/structured-patch-comparison/releases/tag/final-study-records-final) release. The derived results are in `results/`, and a recorded live run is in `live_example/` |
 | Demo | [`demo.ipynb`](final_study/demo.ipynb), with outputs, and `python scripts/demo_issue.py` |
+
+## Environment and dependencies
+
+| Needed for | What | Version we used |
+|---|---|---|
+| Everything | Python | 3.11 (3.11.18). The pipeline and analysis scripts use only the standard library |
+| Figures | matplotlib, pinned in [`final_study/requirements.txt`](final_study/requirements.txt) | 3.11.2 |
+| Demo notebook | Jupyter `notebook` (installs `ipykernel` and `nbconvert`) | 7.6.6 |
+| Unpacking the records | `zstd`, for `tar -I zstd` (`apt install zstd` or `brew install zstd`) | any |
+| New model runs only | Linux with rootless podman, and the `claude` CLI on a claude.ai subscription or an OpenAI-compatible server such as vLLM | see "Run new experiments" |
+
+Reproducing the report needs only the first four rows: no GPU, container or model. The Quick start below sets up a
+Python 3.11 venv and installs these. We tested it on a fresh copy of the repository (Linux, Python 3.11.18).
 
 ## Quick start
 
@@ -78,7 +91,7 @@ SWE-bench/experiments `results.json`, per-patch `patch.diff`/`report.json` from 
 `swe-bench-submissions` S3 bucket, official `swebench/sweb.eval.x86_64.*` images (rootless podman).
 Model: Claude Sonnet 5.5 via the `claude` CLI (no tools, custom system prompt). Correctness labels
 are the official per-patch SWE-bench reports and are never shown to generators or the reviewer.
-Environment: conda env `patchsel` (Python 3.11).
+Environment: see "Environment and dependencies" above.
 
 ## Run settings
 
