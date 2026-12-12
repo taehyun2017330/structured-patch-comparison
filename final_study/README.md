@@ -4,6 +4,21 @@ The study uses real candidate pairs from several repair systems, grouped by how 
 tests, a pilot (24 issues), a pre-registered held-out set (60 issues), the same budget for every method, baselines
 without a model, and one pre-registered metric.
 
+## Submission contents (research track)
+
+This is a research-track project. The table maps each item the course asks for to where it is in this repository.
+
+| Required item | Where |
+|---|---|
+| Report | [`final_report/main.pdf`](../final_report/main.pdf), with its LaTeX source in [`final_report/`](../final_report/) |
+| Runnable code | `run_issue.py`, `prompts.py` and `container_runner.py` (the pipeline), `analyze.py` and `scripts/` (every analysis and figure) |
+| Dependencies | [`requirements.txt`](requirements.txt) (Python 3.11 and matplotlib). New model runs also need rootless podman and the `claude` CLI ("Run new experiments" below) |
+| Configurations | "Run settings" below lists every setting and where it is set. The issue sets are in `data/*_ids.txt` and `data/cases*.jsonl`, the prompts in `prompts.py`, the GPU jobs in `slurm/*.sbatch`, and the frozen protocol in [`PREREGISTRATION.md`](PREREGISTRATION.md) |
+| Setup commands | "Quick start" below |
+| Evaluation commands | `python scripts/check_artifact.py` checks that the code reproduces the committed results. "Reproduce every number in the report" gives one command per table, figure and analysis |
+| Supporting evidence | Every prompt, response, token count, review and test result: `records.tar.zst` in the [`final-study-records-final`](https://github.com/taehyun2017330/structured-patch-comparison/releases/tag/final-study-records-final) release. The derived results are in `results/`, and a recorded live run is in `live_example/` |
+| Demo | [`demo.ipynb`](demo.ipynb), with outputs, and `python scripts/demo_issue.py` |
+
 ## Quick start
 
 Everything in the report can be reproduced from the recorded runs, with no model, container or GPU. Python 3.11 is
