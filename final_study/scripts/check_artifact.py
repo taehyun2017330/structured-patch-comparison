@@ -65,7 +65,7 @@ def run(cmd, env=None, timeout=1800):
 
 # 0. Records present?
 if not (HERE / "records").is_dir() and not os.environ.get("SEL_RUNS"):
-    print("records/ not found. Unpack records.tar.zst in final_study/ first (see README.md).")
+    print("records/ not found. Unpack records.tar.zst in final_study/ first (see the repository README.md).")
     sys.exit(1)
 
 # 1. Every Python file compiles.
