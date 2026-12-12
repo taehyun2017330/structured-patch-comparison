@@ -649,7 +649,7 @@ could only use the subscription login.
 
 \subsection{Other models}
 We repeated B1, B2 and P with three open-weights models served with vLLM \citep{kwon2023vllm} on H100 GPUs:
-Qwen3-Coder-30B-A3B in FP8 \citep{qwen2025coder}, Devstral-Small-2507 and gpt-oss-120b, at temperature 0.2 with a 64k context. We used the same prompts, budget
+Qwen3-Coder-30B-A3B in FP8 \citep{yang2025qwen3}, Devstral-Small-2507 and gpt-oss-120b, at temperature 0.2 with a 64k context. We used the same prompts, budget
 and selection rule, and each model also acted as its own reviewer. Figure~\ref{fig:models} shows the held-out results.
 With Sonnet, the generated tests raise correct choices from 50\% to about 80\%. With Qwen and Devstral the choices stay
 near chance (Qwen: B2 20 and P 19 of 36. Devstral: 18 of 36 for both). The main reason is that their tests often do not
