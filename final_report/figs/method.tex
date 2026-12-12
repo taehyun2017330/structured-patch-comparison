@@ -13,7 +13,7 @@
   \node[data, below=of issue] (diffs) {Two anonymous\\candidate diffs C1, C2};
   % arms
   \node[arm, right=9mm of issue, yshift=6mm] (b1) {\textbf{B1} issue-only tests};
-  \node[arm, below=2.5mm of b1] (b2) {\textbf{B2} candidate-aware tests};
+  \node[arm, below=2.5mm of b1] (b2) {\textbf{B2} disagreement-guided tests};
   \node[pkey, below=2.5mm of b2] (p) {\textbf{P} list differences $\rightarrow$\\quote what decides each $\rightarrow$\\test justified ones};
   \draw (issue.east) -- (b1.west); \draw (issue.east) -- (b2.west); \draw (issue.east) -- (p.west);
   \draw (diffs.east) -- (b2.west); \draw (diffs.east) -- (p.west);
