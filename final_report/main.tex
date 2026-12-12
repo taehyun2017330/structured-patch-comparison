@@ -281,7 +281,7 @@ methods choose different patches and asks whether one wins more of them than cha
 \para{Pre-registration.}
 %Before any held-out issue ran, we committed the protocol to the repository(commit \texttt{b620b3a}, at 03:33 ET on
 %December 2)
-Before running the held-out set, we committed the primary metric and the primary comparison to our public repository, so
+Before running the held-out set, we recorded the primary metric and the primary comparison in our public repository, so
 they could not change after we saw the results. The primary metric is how often a method chooses the correct candidate
 on the 36 held-out issues with one correct patch, and the primary comparison is P against B2 with an exact two-sided
 sign test. Everything else is secondary or supporting. We report those results without correcting for multiple
@@ -505,7 +505,7 @@ repeats, timeouts) and where it is set. The issue sets are in \texttt{data/}, th
 open-model server jobs in \texttt{slurm/}, and the frozen protocol in \texttt{PREREGISTRATION.md}.
 \item[Setup commands.] The README's ``Quick start'' section.
 \item[Evaluation commands.] \texttt{python scripts/check\_artifact.py} reruns every analysis script on the records and
-checks that it reproduces the committed results. The README's ``Reproduce every number in the report'' section gives one
+checks that it reproduces the result files in the repository. The README's ``Reproduce every number in the report'' section gives one
 command per table, figure and analysis.
 \item[Supporting evidence.] Every per-issue record (prompts, responses, token usage, reviews and test results) is in
 \texttt{records.tar.zst}, an asset of the repository's \texttt{final-study-records-final} release. The derived results

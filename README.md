@@ -23,7 +23,7 @@ The table maps each item the course asks for to where it is in this repository.
 | Dependencies and environment setup | "Environment and dependencies" below: Python 3.11, matplotlib ([`requirements.txt`](final_study/requirements.txt)), Jupyter for the demo and `zstd` for the records. New model runs also need rootless podman and the `claude` CLI |
 | Configurations | "Run settings" below lists every setting and where it is set. The issue sets are in `data/*_ids.txt` and `data/cases*.jsonl`, the prompts in `prompts.py`, the GPU jobs in `slurm/*.sbatch`, and the frozen protocol in [`PREREGISTRATION.md`](final_study/PREREGISTRATION.md) |
 | Setup commands | "Quick start" below |
-| Evaluation commands | `python scripts/check_artifact.py` checks that the code reproduces the committed results. "Reproduce every number in the report" gives one command per table, figure and analysis |
+| Evaluation commands | `python scripts/check_artifact.py` checks that the code reproduces the result files in the repository. "Reproduce every number in the report" gives one command per table, figure and analysis |
 | Supporting evidence | Every prompt, response, token count, review and test result: `records.tar.zst` in the [`final-study-records-final`](https://github.com/taehyun2017330/structured-patch-comparison/releases/tag/final-study-records-final) release. The derived results are in `results/`, and a recorded live run is in `live_example/` |
 | Demo | [`demo.ipynb`](final_study/demo.ipynb), with outputs, and `python scripts/demo_issue.py` |
 
@@ -58,12 +58,12 @@ python scripts/demo_issue.py                     # or replay the worked example 
 ```
 
 1. **Check.** `scripts/check_artifact.py` compiles every Python file, imports the pipeline modules, reruns every
-   analysis script that reads only the records and compares each regenerated result file with the committed one, replays
-   the worked example and redraws the figures. It restores the committed result files afterwards and ends with
+   analysis script that reads only the records and compares each regenerated result file with the one in the repository, replays
+   the worked example and redraws the figures. It restores the original result files afterwards and ends with
    `All checks passed.` or the list of failed steps.
 2. **Demo.** `demo.ipynb` recomputes Figure 3 and Table 2 from the per-issue records, plots the selection accuracy,
    replays the worked example (Figure 5) and any other issue, draws the failure-cause figure (Figure 4) and runs the check.
-   It runs top to bottom in about a minute. The committed copy shows its outputs, so it can also be read on GitHub.
+   It runs top to bottom in about a minute. The copy in the repository shows its outputs, so it can also be read on GitHub.
 3. **Every number.** The table under "Reproduce every number in the report" gives one command per table, figure and
    analysis.
 4. **One issue live (optional).** Section 7 of the notebook reruns the whole pipeline on one issue with new model
@@ -127,7 +127,7 @@ reads only the records, so it needs no model, container or network.
 `records.tar.zst` (a release asset, not in the git tree) holds every per-issue record, including the COV, BND and PALL runs and the seeded-fault runs (`result.json`, `llm_calls.jsonl` with each prompt, response and token
 count, `seeded.json`, `exvote.json`), the case files and the SWE-bench results the headroom analysis reads.
 `paths.py` finds them in `records/` automatically. To use another location, set `SEL_RUNS` and `SEL_EXPERIMENTS`.
-`python scripts/check_artifact.py` checks that every analysis script runs and that the regenerated results match the committed ones.
+`python scripts/check_artifact.py` checks that every analysis script runs and that the regenerated results match the ones in the repository.
 Two parts need more than the records: new runs need the SWE-bench images and a model, and
 `scripts/contamination_probe.py` and `scripts/image_equivalence.py` make model calls or run containers.
 
@@ -184,7 +184,7 @@ python analyze.py                                                      # then th
 A Sonnet issue takes about two minutes for the three methods. On a Slurm cluster, `slurm/issue_worker2.sbatch` runs a task
 list (`outdir|cases|instance_id` per line, set `TASKS`, `K`, `N`, `PAR`) and `slurm/model_server.sbatch` starts a vLLM
 server. Both contain our cluster's paths, which you need to change. The pre-registration is `PREREGISTRATION.md`,
-committed in `b620b3a` before the held-out runs.
+written before the held-out runs.
 
 ## Rest of the repository
 
