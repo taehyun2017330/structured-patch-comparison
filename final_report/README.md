@@ -1,7 +1,4 @@
-# Final report (LaTeX, Overleaf-ready)
+# Final report (LaTeX)
 
-Upload `main.tex` and `references.bib` to Overleaf (New Project → Upload Project → `final_report_overleaf.zip`, or the two files).
-Compiles with pdfLaTeX + BibTeX. `main.pdf` is the current build.
-
-Pending results are marked in orange with an ETA: `\pending{...}` in text, `\pt{...}` in table cells.
-Search for `\pending` and `\pt{` to find every slot still to fill.
+`main.pdf` is the submitted report. `main.tex`, `references.bib`, `figs/` and the ICML 2027 style files build it with
+pdfLaTeX and BibTeX: `pdflatex main && bibtex main && pdflatex main && pdflatex main`.
