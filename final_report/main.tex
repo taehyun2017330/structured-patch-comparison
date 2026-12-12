@@ -107,8 +107,8 @@ model budget and with methods that use no model?
 \begin{enumerate}[itemsep=1pt,topsep=2pt]
 \item We measure how often the choice matters: across ten pairs of repair systems on SWE-bench Verified, exactly one
 patch is correct on about 21\% of issues.
-\item We run a pre-registered comparison of P against B1 and B2 at the same model budget, and against simple
-baselines that use no model. It isolates how expected values are chosen, which prior work such as CodeMonkeys
+\item We run a pre-registered comparison of P against B2 at the same model budget, and also compare both with B1
+and with simple baselines that use no model. It isolates how expected values are chosen, which prior work such as CodeMonkeys
 \citep{ehrlich2025codemonkeys} does not test.
 \item We find that disagreement-guided tests from a strong model choose the correct patch 85\% of the time on 316
 issues, 40 points above always choosing the first patch and 6 points above issue-only tests. %Justified expected values
@@ -159,7 +159,7 @@ Table~\ref{tab:methods} lists the baselines.}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.95\linewidth]{figs/fig_workflow.png}
+\includegraphics[width=0.86\linewidth]{figs/fig_workflow.png}
 \caption{\textbf{How P builds its tests.} This drawing shows the full design of P. The experiments in this
 report use a simpler version without the kinds of difference, the quote check and the reach check. The patches are drawn
 as Patch A and Patch B (C1 and C2 in the text). (a) A model call compares the patches and writes a difference record for
@@ -282,7 +282,8 @@ methods choose different patches and asks whether one wins more of them than cha
 %Before any held-out issue ran, we committed the protocol to the repository(commit \texttt{b620b3a}, at 03:33 ET on
 %December 2)
 Before running the held-out set, we recorded the primary metric and the primary comparison in our public repository, so
-they could not change after we saw the results. The primary metric is how often a method chooses the correct candidate
+they could not change after we saw the results. Our hypothesis was that P chooses the correct candidate more often than
+B2 on held-out issues with one correct candidate, at the same model, budget, reviewer and selection rule. The primary metric is how often a method chooses the correct candidate
 on the 36 held-out issues with one correct patch, and the primary comparison is P against B2 with an exact two-sided
 sign test. Everything else is secondary or supporting. We report those results without correcting for multiple
 comparisons, and we do not base any claim on a single secondary $p$-value. Appendix~\ref{app:details} gives the
