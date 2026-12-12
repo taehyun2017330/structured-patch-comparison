@@ -492,15 +492,28 @@ difference. The results depend more on whether the tests run and how strictly th
 every per-issue record.
 
 \section*{Code and Artifacts}
-This is a research-track project. The first table in \texttt{final\_study/README.md} lists where the repository
-keeps the code, dependencies, configurations, setup and evaluation commands and supporting evidence.
-The code, prompts and pre-registration are in the \texttt{final\_study} folder of
-\url{https://github.com/taehyun2017330/structured-patch-comparison}. Every per-issue record (prompts, responses, token
-usage, reviews and test results) is in \texttt{records.tar.zst}, an asset of the repository's
-\texttt{final-study-records-final} release. The file \texttt{final\_study/README.md} gives the command that produces each
-table and figure and lists every run setting and dependency. \texttt{python scripts/check\_artifact.py} reruns every
-analysis script on the records and checks that it reproduces the committed results, and the notebook
-\texttt{final\_study/demo.ipynb} replays any recorded issue. All data sources are public: SWE-bench Verified with its
+This is a research-track project. Everything is in the public repository
+\url{https://github.com/taehyun2017330/structured-patch-comparison}. Paths below are relative to its
+\texttt{final\_study} folder, and the first table in \texttt{final\_study/README.md} gives the same list.
+\begin{description}[leftmargin=1em,itemsep=1pt,topsep=2pt]
+\item[Code.] The pipeline is in \texttt{run\_issue.py}, \texttt{prompts.py} and \texttt{container\_runner.py}. Every
+analysis and figure comes from \texttt{analyze.py} and \texttt{scripts/}.
+\item[Dependencies.] Python 3.11 and matplotlib, pinned in \texttt{requirements.txt}. New model runs also need rootless
+podman and the \texttt{claude} CLI.
+\item[Configurations.] The README's ``Run settings'' table lists every setting (model, token cap, number of tests,
+repeats, timeouts) and where it is set. The issue sets are in \texttt{data/}, the prompts in \texttt{prompts.py}, the
+open-model server jobs in \texttt{slurm/}, and the frozen protocol in \texttt{PREREGISTRATION.md}.
+\item[Setup commands.] The README's ``Quick start'' section.
+\item[Evaluation commands.] \texttt{python scripts/check\_artifact.py} reruns every analysis script on the records and
+checks that it reproduces the committed results. The README's ``Reproduce every number in the report'' section gives one
+command per table, figure and analysis.
+\item[Supporting evidence.] Every per-issue record (prompts, responses, token usage, reviews and test results) is in
+\texttt{records.tar.zst}, an asset of the repository's \texttt{final-study-records-final} release. The derived results
+are in \texttt{results/}, and a recorded live run is in \texttt{live\_example/}.
+\item[Demo.] The notebook \texttt{demo.ipynb} recomputes the main results and replays any recorded issue.
+\texttt{python scripts/demo\_issue.py} replays the example in Figure~\ref{fig:example}.
+\end{description}
+All data sources are public: SWE-bench Verified with its
 evaluation harness and images, Epoch AI's rebuild of the images, and the public submissions in the SWE-bench experiments
 repository. The Sonnet calls ran on a Claude Pro subscription, and the open-weights models ran on university GPUs (vLLM
 on up to four H100s). In total the study made 14,300 model calls with 105.7 million tokens.
